@@ -226,7 +226,7 @@ export default function PublicSectorHub() {
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <p className="text-sm text-fg-strong truncate">{feature.label}</p>
+              <h1 className="text-sm font-normal text-fg-strong truncate">{feature.label}</h1>
             </div>
             <button
               type="button"

@@ -53,7 +53,7 @@ export default function PublicSectorWorkflow() {
     <div className="p-4 md:p-6 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold text-fg-strong">{workflowData.title}</h1>
+          <h2 className="text-2xl font-semibold text-fg-strong">{workflowData.title}</h2>
           <p className="text-sm text-fg-strong/60 mt-1 max-w-2xl">{workflowData.description}</p>
         </div>
         <p className="text-sm text-fg-strong/70 shrink-0">
