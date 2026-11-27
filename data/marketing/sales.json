@@ -1,49 +1,49 @@
 {
   "pipeline": [
     {
-      "account": "Account A",
-      "deal": "Expansion — 200 seats",
-      "stage": "Prop sent",
-      "arr": "$480k",
+      "account": "Harbour Mart",
+      "deal": "12 new stores, and contract renewal in 5 months",
+      "stage": "Proposal sent",
+      "value": "₹8.4 crore",
       "health": 35,
-      "signals": "FD-2104 P0, INIT-2104",
-      "rec": "Delay 30d. Fix trust first."
+      "signals": "Shipment SH-2104 ran warm today; three late or warm deliveries this month",
+      "rec": "Hold the expansion pitch until SH-2104 is closed. Fix the deliveries first."
     },
     {
-      "account": "Account B Systems",
+      "account": "Bayview Restaurants",
       "deal": "Renewal",
       "stage": "Negotiation",
-      "arr": "$820k",
-      "health": 68,
-      "signals": "FR-338 open",
-      "rec": "Include FR-338 timeline in renewal."
+      "value": "₹0.6 crore",
+      "health": 49,
+      "signals": "Two late deliveries this month",
+      "rec": "Call before the renewal talk and show the route fix."
     },
     {
-      "account": "Account H",
-      "deal": "Expansion — new module",
+      "account": "Sunrise Hotels",
+      "deal": "Supply for a new hotel",
       "stage": "Discovery",
-      "arr": "$310k",
-      "health": 42,
-      "signals": "Delivery slip, 4 P1s",
-      "rec": "Pause. Delivery-first play."
+      "value": "₹0.9 crore",
+      "health": 45,
+      "signals": "New head of purchasing since last month",
+      "rec": "Meet the new buyer. Offer a visit to North DC."
     },
     {
-      "account": "Account I",
-      "deal": "Renewal",
+      "account": "Orchard Lane Stores",
+      "deal": "New customer",
       "stage": "Discovery",
-      "arr": "$540k",
-      "health": 62,
-      "signals": "Champion left",
-      "rec": "Warm new champion. Executive-level QBR."
+      "value": "₹1.1 crore",
+      "health": 70,
+      "signals": "Trial orders start next week",
+      "rec": "Put the trial on the most reliable route."
     },
     {
-      "account": "Account G",
-      "deal": "New logo",
-      "stage": "Prop sent",
-      "arr": "$720k",
-      "health": "—",
-      "signals": "Pilot success",
-      "rec": "Fast-track. Reference from Account A (post-fix)."
+      "account": "Lakeside Markets",
+      "deal": "New customer",
+      "stage": "Proposal sent",
+      "value": "₹1.4 crore",
+      "health": 74,
+      "signals": "All 14 trial orders delivered on time and in full",
+      "rec": "Send the proposal this week."
     }
   ]
 }

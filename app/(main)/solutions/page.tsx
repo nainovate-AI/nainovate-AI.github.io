@@ -2,15 +2,16 @@ import { Metadata } from 'next';
 import SolutionsPageClient from '@/components/pages/SolutionsPageClient';
 
 export const metadata: Metadata = {
-  title: 'AI Solutions for Planning, Procurement & Execution | Nainovate',
-  description: 'Industry-agnostic AI solutions for every business stage. Automate BOQ generation, vendor management, contract analysis. 70% faster delivery, 90% accuracy increase.',
-  keywords: 'AI solutions, business automation, procurement AI, planning automation, execution intelligence, BOQ automation, vendor management AI',
+  title: 'Solutions by team and by kind of work',
+  description: 'How customer success, support, sales, delivery, operations, service and analytics teams use the Nainovate decision platform on their own data.',
+  alternates: { canonical: '/solutions' },
   openGraph: {
-    title: 'Complete AI Solutions for Every Business Stage',
-    description: 'Transform planning, procurement, and execution with intelligent AI agents. Industry-agnostic solutions.'
+    images: ['/images/og-home.jpg'],
+    title: 'Solutions by team and by kind of work | Nainovate',
+    description: 'How customer success, support, sales, delivery, operations, service and analytics teams use the Nainovate decision platform on their own data.',
   },
 };
 
-export default function SolutionsPage() {
+export default function Page() {
   return <SolutionsPageClient />;
 }

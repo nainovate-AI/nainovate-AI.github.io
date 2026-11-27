@@ -15,7 +15,8 @@ const toneMap = {
 export function Eyebrow({
   tone = 'default',
   as: Tag = 'p',
-  withDot = false,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  withDot: _withDot, // kept for older call sites; labels no longer carry a dot
   className = '',
   children,
   ...rest
@@ -25,9 +26,6 @@ export function Eyebrow({
       className={`text-eyebrow inline-flex items-center gap-2 ${toneMap[tone]} ${className}`}
       {...rest}
     >
-      {withDot && (
-        <span className="inline-block w-1.5 h-1.5 rounded-full bg-current opacity-60" aria-hidden="true" />
-      )}
       {children}
     </Tag>
   );

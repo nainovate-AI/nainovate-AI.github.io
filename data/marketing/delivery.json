@@ -1,22 +1,22 @@
 {
   "rescueTimeline": [
-    { "d": "2026-06-10", "e": "wl_delivery_slip fires. Signals: 2 P1s + resource 138% + CSM sentiment down" },
-    { "d": "2026-06-10", "e": "Recommendation rec_delivery_009 drafted. Auto-approved (delivery director policy)" },
-    { "d": "2026-06-11", "e": "Workflow: reassign Consultant 1 from Account I green project, coordinate with Account I CSM" },
-    { "d": "2026-06-11", "e": "Workflow: escalate P1s to engineering, hotfix path negotiated" },
-    { "d": "2026-06-12", "e": "CSM Persona 1 opens re-baseline conversation with Account A PMO" },
-    { "d": "2026-06-14", "e": "New M3 date agreed: 2026-07-09 (8-day slip vs 21-day slip)" },
-    { "d": "2026-06-20", "e": "INIT-2104 coordination opens (support-side sync issue merges into initiative)" },
-    { "d": "2026-07-09", "e": "M3 UAT sign-off ✓" }
+    { "d": "Day 1", "e": "Watchlist “New-store rollout at risk” raises a signal: North DC is four truck slots short for the new routes, chilled drivers are rostered at 112%, and Harbour Mart’s account manager has noted firm opening dates." },
+    { "d": "Day 1", "e": "Recommendation drafts a recovery plan. Ananya R., the operations head, reviews and approves it." },
+    { "d": "Day 2", "e": "Workflow moves two refrigerated trucks from Riverside DC routes with spare capacity, after checking with those customers’ account managers." },
+    { "d": "Day 2", "e": "Workflow books four relief drivers into the roster, bringing it back to 96%." },
+    { "d": "Day 3", "e": "Meera K., the account manager, confirms delivery slots for the first six stores with Harbour Mart’s supply team." },
+    { "d": "Day 5", "e": "Harbour Mart agrees first-delivery dates for all 12 new stores." },
+    { "d": "Day 8", "e": "Truck R-14 goes in for a door-seal repair after the warm delivery on SH-2104 (MT-338). The plan is re-checked with one truck fewer and still holds; the issue joins the same coordinated response." },
+    { "d": "Day 21", "e": "First deliveries to the first six new stores, on time and within temperature." }
   ],
   "portfolio": [
-    { "p": "Account A Phase 2", "m": "M3 UAT", "s": "2026-07-09", "h": "At risk", "c": "watchlist active" },
-    { "p": "Account B Rollout", "m": "M2 Data migration", "s": "2026-08-15", "h": "On track", "c": "clean" },
-    { "p": "Account H Pilot", "m": "Go-live", "s": "2026-07-22", "h": "At risk", "c": "4 P1 tickets open" },
-    { "p": "Account I Expansion", "m": "M1 Discovery", "s": "2026-09-01", "h": "On track", "c": "clean" },
-    { "p": "Account G Onboarding", "m": "Kickoff", "s": "2026-07-20", "h": "On track", "c": "new logo" },
-    { "p": "Account J Phase 3", "m": "M4 Training", "s": "2026-07-30", "h": "At risk", "c": "trainer conflict" },
-    { "p": "Account K Rescue", "m": "Recovery", "s": "2026-08-30", "h": "Blue", "c": "ex-red · recovering" },
-    { "p": "Account L Upgrade", "m": "M2 Config", "s": "2026-08-05", "h": "On track", "c": "clean" }
+    { "p": "Harbour Mart, 12 new stores", "m": "First deliveries, six stores", "s": "Week 3", "h": "Recovering", "c": "Recovery plan approved" },
+    { "p": "Harbour Mart route, truck R-14", "m": "Door-seal repair (MT-338)", "s": "This week", "h": "At risk", "c": "Watchlist signal open on SH-2104" },
+    { "p": "Greenleaf Grocers, morning routes", "m": "New delivery slots", "s": "Week 2", "h": "On track", "c": "No open signals" },
+    { "p": "Coastline Cafés, frozen range", "m": "Trial deliveries", "s": "Week 4", "h": "At risk", "c": "Short deliveries above 2% of cases" },
+    { "p": "North DC, cold room 3", "m": "Racking upgrade", "s": "Week 5", "h": "On track", "c": "No open signals" },
+    { "p": "Riverside DC, night shift", "m": "Roster for the festival peak", "s": "Week 2", "h": "At risk", "c": "Pickers rostered at 108%" },
+    { "p": "Sunrise Hotels, new site", "m": "First delivery", "s": "Week 3", "h": "On track", "c": "New customer site" },
+    { "p": "Metro Fresh, route change", "m": "Recovery plan", "s": "Week 6", "h": "Recovering", "c": "Was at risk last month" }
   ]
 }

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import CorePageClient from "@/components/pages/CorePageClient";
 
+const DESCRIPTION =
+  'How agents are built in GenX: one task per agent, with its data, tools, model and prompt, tested in the Playground and test suites before it is published to Nia.';
+
 export const metadata: Metadata = {
-  title: 'CORE - AI Engine for Intelligent Agents | Nainovate GenX',
-  description: 'Create production-ready AI agents with CORE. Advanced RAG pipelines, RLHF fine-tuning, model optimization. Part of the GenX integrated platform.',
-  keywords: 'CORE AI engine, GenX CORE, AI agent builder, RAG pipeline, RLHF, enterprise AI development',
+  title: 'Agent engine',
+  description: DESCRIPTION,
+  alternates: { canonical: '/platform/core' },
   openGraph: {
-    title: 'CORE - The AI Engine | Nainovate GenX',
-    description: 'Build specialized AI agents for your exact business needs.',
-    images: ['/og-core.png'],
+    title: 'Agent engine in GenX',
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
   },
 };
 

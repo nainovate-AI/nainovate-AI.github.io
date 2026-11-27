@@ -1,60 +1,88 @@
 {
-  "useCases": {
-    "analytics": {
-      "title": "Analytics Dashboards",
-      "problem": "Data is scattered across systems. Building reports takes days. Insights come too late to act on.",
-      "solution": "AI-powered dashboards aggregate data in real-time, answer questions in natural language, and surface insights automatically.",
-      "features": [
-        "Natural language queries",
-        "Real-time data sync",
-        "Automated reporting",
-        "Predictive analytics",
-        "Custom visualizations",
-        "Export capabilities"
-      ],
-      "industries": ["Enterprise", "Finance", "Healthcare", "Manufacturing"]
+  "schemaName": "Analytics and compliance",
+  "kicker": "For managers, analysts, compliance and quality teams",
+  "title": "Ask your data a question and get an answer you can check.",
+  "lead": "Nainovate reads the systems you already run: databases, ERP exports, spreadsheets and documents. It builds dashboards per team, answers questions in plain language with their sources, and watches for the changes you care about.",
+  "useCasesTitle": "Where analytics and compliance teams start",
+  "useCasesLead": "Four common starting points. Each runs on the same platform and on your own data.",
+  "useCases": [
+    {
+      "id": "dashboards",
+      "name": "Dashboards and questions",
+      "title": "Dashboards per team, and a question box over every number",
+      "fits": "Operations heads, managers, analysts",
+      "before": "Every new question means a request to an analyst and a day in spreadsheets. By the time the report arrives, the moment to act has passed.",
+      "after": "Live dashboards built over your databases and spreadsheets, per team and per role. Anyone can ask about a number in plain language and see the data behind the answer.",
+      "example": {
+        "title": "Ask",
+        "question": "Why did deliveries fall short of plan last week?",
+        "answer": [
+          "Deliveries were 8% below plan, mostly in the second half of the week.",
+          "One of three packing lines was down on Thursday for a motor repair, and 40 orders waited for a missing label stock.",
+          "Sources: order register and maintenance log, last 7 days."
+        ],
+        "footnote": "Illustrative. Figures are sample data."
+      }
     },
-    "compliance": {
-      "title": "Compliance Tracking",
-      "problem": "Manual compliance checks are error-prone. Regulations change frequently. Audit trails are incomplete.",
-      "solution": "AI monitors activities 24/7, flags violations instantly, maintains complete audit logs, and adapts to regulatory changes.",
-      "features": [
-        "Automated monitoring",
-        "Violation detection",
-        "Audit trail generation",
-        "Regulatory updates",
-        "Risk scoring",
-        "Compliance reporting"
-      ],
-      "industries": ["Government", "Financial Services", "Healthcare", "Manufacturing"]
+    {
+      "id": "compliance",
+      "name": "Compliance tracking",
+      "title": "Your rules checked on a schedule, with every finding on record",
+      "fits": "Compliance, audit and risk teams",
+      "before": "Checks are run by hand before an audit. Gaps are found late and the evidence is scattered across emails.",
+      "after": "Watchlists check your records against the rules you set, on the schedule you choose. Each finding goes to a review queue, and the full trail of who saw and decided what is kept in Trace and audit.",
+      "example": {
+        "title": "Watchlist signal",
+        "question": "Which suppliers are past their certificate renewal?",
+        "answer": [
+          "Three active suppliers have certificates that expired in the last 30 days. Purchase orders are still open with two of them.",
+          "Recommended: hold new orders to these two until renewed. Waiting for approval from procurement."
+        ],
+        "footnote": "Illustrative. Supplier data is sample data."
+      }
     },
-    "quality": {
-      "title": "Quality Assurance",
-      "problem": "Quality issues discovered after production. Manual inspection is slow and inconsistent. Root causes unclear.",
-      "solution": "AI inspects 100% of output in real-time, identifies defects instantly, tracks trends, and recommends corrective actions.",
-      "features": [
-        "Defect detection",
-        "Real-time inspection",
-        "Trend analysis",
-        "Root cause identification",
-        "Corrective actions",
-        "Performance tracking"
-      ],
-      "industries": ["Manufacturing", "Pharma", "Food & Beverage", "Automotive"]
+    {
+      "id": "quality",
+      "name": "Quality trends",
+      "title": "Quality drift raised while it is still a trend, not a recall",
+      "fits": "Quality heads and operations managers",
+      "before": "Rejection and test results sit in the quality register. A drift is noticed at the monthly review.",
+      "after": "A watchlist follows your quality records, raises a signal when a measure drifts past your limit, and suggests the next step with the evidence behind it.",
+      "example": {
+        "title": "Recommendation",
+        "question": "What changed on packaging line 3 this week?",
+        "answer": [
+          "Seal failures on line 3 rose from 1.2% to 3.1% since Monday, all on one film stock.",
+          "The rise began the day a batch of film stock from a new supplier was loaded.",
+          "Recommended: hold the remaining film stock and test two samples. Assigned to the quality head, waiting for approval."
+        ],
+        "footnote": "Illustrative. Line, film stock and figures are sample data."
+      }
     },
-    "monitoring": {
-      "title": "Process Monitoring",
-      "problem": "Critical processes run blind. Issues escalate before detection. Performance bottlenecks are hidden.",
-      "solution": "AI monitors all processes 24/7, predicts failures before they occur, and optimizes performance automatically.",
-      "features": [
-        "24/7 monitoring",
-        "Anomaly detection",
-        "Predictive maintenance",
-        "Performance optimization",
-        "Alert management",
-        "Capacity planning"
-      ],
-      "industries": ["Manufacturing", "Energy", "Logistics", "IT Operations"]
+    {
+      "id": "monitoring",
+      "name": "Process watchlists",
+      "title": "The questions you ask every morning, asked for you",
+      "fits": "Operations, logistics and service managers",
+      "before": "Someone has to remember to open each report and look. On a busy day, nobody does.",
+      "after": "Scheduled watchlists look at the tables you choose and raise a signal when something moves. The Command Center gives each role a morning brief of what changed and what needs a decision.",
+      "example": {
+        "title": "Command Center",
+        "question": "What needs my decision today?",
+        "answer": [
+          "Three items. Six supplier invoices do not match their purchase orders.",
+          "Stock of two fast-moving items will run out before the next delivery.",
+          "One courier partner has missed three pickups this week. Each item has an owner and a suggested action."
+        ],
+        "footnote": "Illustrative. Site data is sample data."
+      }
     }
-  }
+  ],
+  "stepsTitle": "How a first project runs",
+  "steps": [
+    { "k": "Pick one decision", "d": "The report or check that costs you most when it is late. We map the data behind it with the people who use it." },
+    { "k": "Connect the data", "d": "SQL databases, ERP exports, spreadsheets, documents or any system with an API. Your systems stay the source of truth." },
+    { "k": "Build and test in GenX", "d": "Dashboards, watchlists and agents are built and tested in GenX by our engineers or yours, on your real data." },
+    { "k": "Decide in Nia", "d": "Managers use the dashboards, Ask and the Command Center in Nia. Every answer and approval is recorded." }
+  ]
 }

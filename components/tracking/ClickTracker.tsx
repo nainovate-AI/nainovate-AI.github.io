@@ -30,6 +30,15 @@ export function ClickTracker() {
       const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!anchor) return;
 
+      // "Book a demo" goes straight to the calendar: count it as its own event.
+      if (anchor.hostname.endsWith("calendly.com")) {
+        trackEvent("book_demo_click", {
+          link_text: (anchor.textContent || "").trim().slice(0, 80) || "unlabeled",
+          from: window.location.pathname,
+        });
+        return;
+      }
+
       // anchor.pathname resolves relative/absolute hrefs to a clean path.
       if (!isContactPath(anchor.pathname)) return;
 

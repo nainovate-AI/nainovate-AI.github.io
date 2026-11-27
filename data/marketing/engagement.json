@@ -1,60 +1,88 @@
 {
-  "useCases": {
-    "customer": {
-      "title": "Customer Service Bot",
-      "problem": "Support teams are overwhelmed. 70% of queries are repetitive. Response times are hours, not minutes.",
-      "solution": "AI bot handles common queries instantly, escalates complex issues to humans with full context.",
-      "features": [
-        "24/7 availability",
-        "Instant responses",
-        "Order tracking",
-        "Password resets",
-        "FAQ automation",
-        "Smart escalation"
-      ],
-      "industries": ["Retail", "E-commerce", "SaaS", "Hospitality"]
+  "schemaName": "Customer and citizen service",
+  "kicker": "For service desks, support teams and public service offices",
+  "title": "Answer customers and citizens faster, with a person still in charge.",
+  "lead": "Nainovate gives your service staff answers drawn from your own documents, case history and records, with the sources shown. It drafts the reply or does the first review; your people decide what goes out, and every step is recorded.",
+  "useCasesTitle": "Where service teams start",
+  "useCasesLead": "Four common starting points. Each runs on the same platform and on your own data.",
+  "useCases": [
+    {
+      "id": "service-desk",
+      "name": "Service desk answers",
+      "title": "Answers from your documents and past cases, ready for an agent to send",
+      "fits": "Customer service and service desks with a large knowledge base",
+      "before": "Agents search policies, product sheets and old cases by hand. The same question gets a different answer depending on who picks it up.",
+      "after": "Ask and search answers from your documents and resolved cases, shows where each answer came from and drafts a reply. The agent checks it and sends it.",
+      "example": {
+        "title": "Ask",
+        "question": "A Harbour Mart store says this morning’s dairy delivery has not arrived and the truck was warm. What do we tell them?",
+        "answer": [
+          "The delivery is shipment SH-2104. Its truck ran at 9 °C, so dispatch re-routed it to North DC at 06:52 and the pallets are on quality hold.",
+          "Under the temperature-hold policy, nothing from a held load is delivered until quality releases it. A replacement is going out on truck R-09 today.",
+          "Sources: shipment record SH-2104, temperature-hold policy, dispatch plan. Draft reply ready for a person to check and send."
+        ],
+        "footnote": "Illustrative. Kestrel Foods, Harbour Mart and the shipment are fictional sample data."
+      }
     },
-    "citizen": {
-      "title": "Citizen Portal",
-      "problem": "Government services have long wait times. Citizens struggle to navigate complex processes.",
-      "solution": "AI-powered portal guides citizens through applications, tracks status, and answers questions 24/7.",
-      "features": [
-        "Permit applications",
-        "Status tracking",
-        "Document upload",
-        "Multi-language support",
-        "Payment processing",
-        "Appointment scheduling"
-      ],
-      "industries": ["Government", "Municipal Services", "Public Sector", "Education"]
+    {
+      "id": "applications",
+      "name": "Applications and requests",
+      "title": "Applications reviewed first by AI, decided by an official",
+      "fits": "Licensing, permits, benefits and other application desks",
+      "before": "Each file is read end to end before anyone knows a document is missing. Applicants call to ask where their file is.",
+      "after": "A review queue checks each application against your checklist, scores it and lists what is missing. Officials review and decide; the decision and its reasons are recorded.",
+      "example": {
+        "title": "Review queue",
+        "question": "What is missing from application BP-1182?",
+        "answer": [
+          "Two items are missing: the structural engineer’s certificate and the fire safety plan.",
+          "Site plan, ownership proof and fee receipt are present and match the application.",
+          "Suggested next step: request the two documents from the applicant. Waiting for your approval."
+        ],
+        "footnote": "Illustrative. Application and documents are sample data."
+      }
     },
-    "multichannel": {
-      "title": "Multi-Channel Support",
-      "problem": "Customers reach out via chat, email, SMS, social media. Context is lost between channels.",
-      "solution": "Unified AI platform maintains conversation history across all channels, providing seamless experience.",
-      "features": [
-        "Unified inbox",
-        "Cross-channel history",
-        "Email integration",
-        "SMS support",
-        "Social media monitoring",
-        "Consistent responses"
-      ],
-      "industries": ["Enterprise", "Retail", "Healthcare", "Financial Services"]
+    {
+      "id": "escalations",
+      "name": "Escalations across teams",
+      "title": "When complaints repeat, every team that must act sees it",
+      "fits": "Organisations where several teams serve the same customers",
+      "before": "A repeated complaint stays with the service desk. Account managers and sales hear about it at the renewal meeting.",
+      "after": "A watchlist spots repeat complaints per customer and raises a signal. The Coordination Center gives each team that must act its part, with an owner and a due date.",
+      "example": {
+        "title": "Watchlist signal",
+        "question": "Why is Harbour Mart flagged this morning?",
+        "answer": [
+          "Harbour Mart has had three late or warm deliveries this month, the latest on shipment SH-2104 today. Store complaints rose from 2 to 9 last week.",
+          "Their supply contract is up for renewal in 5 months, and they open 12 new stores next quarter.",
+          "Recommended: open a coordinated response with dispatch, quality, account management and finance. Waiting for approval."
+        ],
+        "footnote": "Illustrative. Harbour Mart is a fictional sample customer."
+      }
     },
-    "quality": {
-      "title": "Service Quality Assurance",
-      "problem": "Manual call review is slow. Quality issues are discovered too late. Training gaps are unclear.",
-      "solution": "AI analyzes 100% of interactions in real-time, identifies issues, and recommends training.",
-      "features": [
-        "Call transcription",
-        "Sentiment analysis",
-        "Compliance checking",
-        "Performance scoring",
-        "Training recommendations",
-        "Trend identification"
-      ],
-      "industries": ["Call Centers", "Healthcare", "Financial Services", "Insurance"]
+    {
+      "id": "quality",
+      "name": "Service quality review",
+      "title": "Every ticket checked against your service policy, not a sample",
+      "fits": "Service leads and quality teams",
+      "before": "Reviewers read a small sample of conversations each month. Policy breaks are found weeks later.",
+      "after": "An agent reads the tickets and conversation logs you connect, flags those that break your policy and queues them for a lead to review. Trends show on a dashboard.",
+      "example": {
+        "title": "Ask",
+        "question": "Which closed tickets last week were closed without a confirmed fix?",
+        "answer": [
+          "Eleven tickets were closed without the customer confirming the fix. Seven of them were in the billing queue.",
+          "They are in the review queue for the billing lead, with the conversation and the closing note attached."
+        ],
+        "footnote": "Illustrative. Ticket counts are sample data."
+      }
     }
-  }
+  ],
+  "stepsTitle": "How a first project runs",
+  "steps": [
+    { "k": "Pick one queue or request type", "d": "We sit with the people who handle it today and agree what a good answer or decision looks like." },
+    { "k": "Connect the sources", "d": "Your documents, ticket history and records. Your systems stay the source of truth." },
+    { "k": "Build and test the agent in GenX", "d": "Our engineers or yours build it in GenX and test it on real past cases before anyone relies on it." },
+    { "k": "Your team uses it in Nia", "d": "Staff work in Nia. Leads see what was answered, approved and escalated." }
+  ]
 }

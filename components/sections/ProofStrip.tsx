@@ -7,9 +7,9 @@ import { CountUp } from '@/components/ui/motion/CountUp';
 
 const industries = ['Enterprise SaaS', 'Public Sector', 'Healthcare', 'Manufacturing', 'BFSI'];
 const numbers = [
-  { n: 12, l: 'Design Partners' },
-  { n: 3, l: 'Active Pilots' },
-  { n: 1, l: 'LOI Signed' },
+  { n: 4, l: 'Languages' },
+  { n: 4, l: 'Ways to Deploy' },
+  { n: 0, l: 'Data Changes Without Approval' },
 ];
 
 export function ProofStrip() {

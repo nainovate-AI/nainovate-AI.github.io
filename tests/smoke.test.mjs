@@ -108,7 +108,9 @@ test('all internal hrefs point to routes that exist in the build', () => {
           ) continue;
           if (seen.has(href)) continue;
           seen.add(href);
-          const normalized = href.endsWith('/') ? href.slice(0, -1) : href;
+          // A query (/contact/?interest=investor) picks a state on the page; the route is the path.
+          const route = href.split('?')[0];
+          const normalized = route.endsWith('/') ? route.slice(0, -1) : route;
           const path = normalized === '' ? join(OUT, 'index.html') : join(OUT, normalized, 'index.html');
           if (!existsSync(path)) missing.add(href);
         }

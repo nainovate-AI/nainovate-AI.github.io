@@ -11,10 +11,10 @@ import { MouseSpotlight } from '@/components/ui/motion/MouseSpotlight';
 import { Magnetic } from '@/components/ui/motion/Magnetic';
 
 const proofPoints = [
-  'Enterprise Ready',
-  'SOC 2 Compliant',
-  '12 Design Partners',
-  '3 Active Pilots',
+  'Tenant Isolation',
+  'Role-Based Access',
+  'Approval Before Action',
+  'Full Audit Trail',
 ];
 
 export function CTA() {

@@ -1,13 +1,17 @@
 import { Metadata } from 'next';
 import AIEngineeringToolsClient from '@/components/pages/AIEngineeringToolsClient';
 
+const DESCRIPTION =
+  'GenX is the workbench for AI engineers: documents, tables and syncs; agents and pipelines; Playground, test suites and evaluations; models, fine-tuning, usage and cost.';
+
 export const metadata: Metadata = {
-  title: 'AI Engineering Tools - Build Production-Ready Agents | Nainovate GenX',
-  description: 'Build production-ready AI agents with GenX engineering tools. Prompt Workshop, Model Orchestrator, Quality Assurance Lab, and enterprise platform features.',
-  keywords: 'AI engineering tools, prompt testing, model management, AI evaluation, GenX CORE, AI development',
+  title: 'GenX for AI Engineers',
+  description: DESCRIPTION,
+  alternates: { canonical: '/platform/ai-engineering-tools' },
   openGraph: {
-    title: 'AI Engineering Tools - GenX Platform',
-    description: 'Build production-ready AI agents with advanced engineering tools and built-in AI CoE governance.',
+    title: 'GenX: the workbench for the people who build your agents',
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
   },
 };
 

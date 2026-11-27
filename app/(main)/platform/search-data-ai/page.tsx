@@ -1,13 +1,17 @@
 import { Metadata } from 'next';
 import SearchDataAIClient from '@/components/pages/SearchDataAIClient';
 
+const DESCRIPTION =
+  'Ask documents and tables the same question. Documents are searched by meaning, tables are queried in SQL for exact figures, and every answer shows its sources. English, Hindi, Telugu and Arabic.';
+
 export const metadata: Metadata = {
-  title: 'Search + Data AI - Enterprise Knowledge Access | Nainovate GenX',
-  description: 'Retrieve accurate, real-time insights with agentic RAG, hybrid vector search, and 100+ enterprise connectors. Unified knowledge access across all systems.',
-  keywords: 'enterprise search, RAG, vector search, data connectors, knowledge graph, GenX search, CONTEXTA',
+  title: 'Search and data',
+  description: DESCRIPTION,
+  alternates: { canonical: '/platform/search-data-ai' },
   openGraph: {
-    title: 'Search + Data AI - GenX Platform',
-    description: 'Access enterprise knowledge instantly with AI-powered search and data retrieval.',
+    title: 'Search and data: documents and numbers, one question',
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
   },
 };
 

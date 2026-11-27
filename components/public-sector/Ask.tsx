@@ -162,7 +162,21 @@ type RawPack = {
   promptResponses: Record<string, RawResponse | { $response: string }>;
 };
 
-const PACK = askPack as unknown as RawPack;
+/**
+ * Dates in the pack are written relative to today ({{day:-21}}, {{day:+9}}) so the
+ * demo application never shows a "submitted" date in the future or an "expected"
+ * date in the past, whenever it is opened.
+ */
+function withRelativeDates<T>(pack: T): T {
+  const json = JSON.stringify(pack).replace(/\{\{day:([+-]\d+)\}\}/g, (_m, n: string) => {
+    const d = new Date();
+    d.setDate(d.getDate() + Number(n));
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  });
+  return JSON.parse(json) as T;
+}
+
+const PACK = withRelativeDates(askPack as unknown as RawPack);
 
 function hydrateBlock(raw: RawBlock): Block {
   if ('$ref' in raw && typeof raw.$ref === 'string') {
@@ -1040,7 +1054,7 @@ export default function PublicSectorAsk() {
               <Send className="w-4 h-4" />
             </button>
           </div>
-          <p className="text-[10px] text-fg-strong/40 text-center mt-2 flex items-center justify-center gap-1.5">
+          <p className="text-[11px] text-fg-strong/40 text-center mt-2 flex items-center justify-center gap-1.5">
             <Shield className="w-3 h-3" />
             This is a demo. Responses are simulated.
           </p>

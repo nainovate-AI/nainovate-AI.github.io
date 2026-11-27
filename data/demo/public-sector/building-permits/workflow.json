@@ -1,5 +1,68 @@
 {
-  "title": "Workflow Automation",
-  "description": "Build and automate complex workflows with our visual drag-and-drop builder.",
-  "status": "Coming Soon"
+  "title": "Review queue",
+  "description": "The AI does the first pass on every application. An officer reads its findings and decides. Nothing is approved or returned until a person clicks.",
+  "officer": "Anjali Rao",
+  "applications": [
+    {
+      "id": "BP-2026-04892",
+      "applicant": "Commercial, 2 floors",
+      "location": "Commercial District, Block 7",
+      "area": "4,800 sq ft",
+      "waitingDays": 3,
+      "recommendation": "approve",
+      "summary": "All documents present and every check passes. Recommend approval with the standard fire department NOC condition.",
+      "checks": [
+        { "label": "Ownership documents", "result": "pass", "note": "Sale deed matches the applicant name and plot number." },
+        { "label": "Setbacks", "result": "pass", "note": "Front 6 m (min 5 m), sides 3.2 m (min 3 m)." },
+        { "label": "Height", "result": "pass", "note": "11.5 m against a 24 m commercial limit." },
+        { "label": "Fire safety (NBC 2016, Part 4)", "result": "pass", "note": "Two exits, 1.4 m egress width." },
+        { "label": "Structural drawings (NBC 2016, Part 6)", "result": "pass", "note": "Signed by a licensed structural engineer." }
+      ]
+    },
+    {
+      "id": "BP-2026-04907",
+      "applicant": "Residential, 3 floors",
+      "location": "Ward 12, Plot 44",
+      "area": "3,200 sq ft",
+      "waitingDays": 5,
+      "recommendation": "return",
+      "summary": "The site plan shows a 3.6 m front setback against a 5 m minimum. Recommend sending it back with a request for a revised plan.",
+      "checks": [
+        { "label": "Ownership documents", "result": "pass", "note": "Sale deed and tax receipt present." },
+        { "label": "Setbacks", "result": "fail", "note": "Front setback 3.6 m; the rule is at least 5 m." },
+        { "label": "Height", "result": "pass", "note": "10.2 m against a 12 m residential limit." },
+        { "label": "Rainwater harvesting", "result": "pass", "note": "Pit shown on the site plan." },
+        { "label": "Structural drawings (NBC 2016, Part 6)", "result": "pass", "note": "Signed and stamped." }
+      ]
+    },
+    {
+      "id": "BP-2026-04915",
+      "applicant": "Industrial shed",
+      "location": "Industrial Estate, Phase 2",
+      "area": "12,500 sq ft",
+      "waitingDays": 2,
+      "recommendation": "refer",
+      "summary": "Documents are complete, but the shed stores flammable solvents. Recommend referring it to the fire department before a decision.",
+      "checks": [
+        { "label": "Ownership documents", "result": "pass", "note": "Lease from the industrial development corporation." },
+        { "label": "Hazardous materials", "result": "flag", "note": "Solvent store of 4,000 litres declared; needs fire department review." },
+        { "label": "Green building (IGBC Silver)", "result": "pass", "note": "Checklist submitted with the application." },
+        { "label": "Fire safety (NBC 2016, Part 4)", "result": "flag", "note": "Sprinkler layout present; hazard class to be confirmed." }
+      ]
+    },
+    {
+      "id": "BP-2026-04921",
+      "applicant": "Renovation",
+      "location": "Old Town, House 18",
+      "area": "900 sq ft",
+      "waitingDays": 1,
+      "recommendation": "approve",
+      "summary": "Internal changes only, no load-bearing walls touched. Eligible for the same-week fast track.",
+      "checks": [
+        { "label": "Existing approval on file", "result": "pass", "note": "Original building permit from 2011 found." },
+        { "label": "Structural change", "result": "pass", "note": "No load-bearing wall removed." },
+        { "label": "Fast-track eligibility", "result": "pass", "note": "Renovation under 2,000 sq ft." }
+      ]
+    }
+  ]
 }

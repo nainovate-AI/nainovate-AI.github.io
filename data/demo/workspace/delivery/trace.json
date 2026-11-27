@@ -1,34 +1,34 @@
 {
   "kpis": [
     { "icon": "◉", "label": "Total outcomes", "value": "486" },
-    { "icon": "✉", "label": "Rescues opened", "value": "18" },
-    { "icon": "⇘", "label": "Slip caught early", "value": "73%" },
+    { "icon": "✉", "label": "Alerts raised", "value": "18" },
+    { "icon": "⇘", "label": "Caught before delivery", "value": "83%" },
     { "icon": "%", "label": "Avg confidence", "value": "85%" },
-    { "icon": "☺", "label": "PMO confirmed", "value": "92%" }
+    { "icon": "☺", "label": "Dispatch lead confirmed", "value": "92%" }
   ],
   "outcomes": [
-    { "user": "Contoso Ltd Phase 2 — what is M3 risk?", "scenario": "Rescue plan", "product": "PSA · PSA Tool", "platform": "Web", "confidence": 93, "ticket": "INIT-2104", "status": "Rescue Active", "feedback": "satisfied", "when": "7/13/2026 08:20 AM", "tone": "yellow" },
-    { "user": "Proseware Systems pilot — go/no-go?", "scenario": "Decision", "product": "PSA · PSA Tool", "platform": "Web", "confidence": 88, "ticket": "INIT-2103", "status": "Go with plan", "feedback": "satisfied", "when": "7/12/2026 11:30 AM", "tone": "blue" },
-    { "user": "Northwind Traders M1 — approve signoff?", "scenario": "Approval", "product": "PSA · PSA Tool", "platform": "Web", "confidence": 84, "ticket": "", "status": "Approved", "feedback": "satisfied", "when": "7/11/2026 03:15 PM", "tone": "green" },
-    { "user": "Reassign Consultant 1 — capacity check", "scenario": "Playbook", "product": "PSA · PSA Tool", "platform": "Web", "confidence": 79, "ticket": "REC-411", "status": "Auto-run", "feedback": "—", "when": "7/10/2026 09:45 AM", "tone": "gray" }
+    { "user": "Truck R-14 at 9 °C on the Harbour Mart route — what now?", "scenario": "Re-route", "product": "Fleet telematics", "platform": "Mobile", "confidence": 93, "ticket": "SH-2104", "status": "Approved by Priya S.", "feedback": "satisfied", "when": "Day 1 · 06:41", "tone": "yellow" },
+    { "user": "Release or write off the 38 pallets from SH-2104?", "scenario": "Quality hold", "product": "Warehouse system", "platform": "Web", "confidence": 88, "ticket": "QT-5521", "status": "31 released · 7 written off", "feedback": "satisfied", "when": "Day 1 · 10:15", "tone": "blue" },
+    { "user": "Why does R-14 keep running warm?", "scenario": "Root cause", "product": "Fleet telematics · maintenance log", "platform": "Web", "confidence": 84, "ticket": "MT-338", "status": "Repair awaiting approval", "feedback": "—", "when": "Day 2 · 08:30", "tone": "gray" },
+    { "user": "Can North DC take 120 frozen pallets?", "scenario": "Capacity check", "product": "Warehouse system", "platform": "Web", "confidence": 79, "ticket": "", "status": "Answer provided", "feedback": "—", "when": "Day 2 · 09:00", "tone": "green" }
   ],
   "audit": [
-    { "type": "WORKFLOW TRIGGERED", "title": "Contoso Ltd Phase 2 rescue plan workflow", "who": "AI Agent — Watchlist Engine", "when": "today · 08:20 AM" },
-    { "type": "ACTION EXECUTED", "title": "Re-baselined M3 date to 2026-07-09", "who": "Sam Rivera — Delivery Lead", "when": "1 week ago" },
-    { "type": "RECORD VIEWED", "title": "Consultant 1 opened Proseware Systems pilot dashboard", "who": "Consultant 1 — Consultant", "when": "today · 09:00 AM" },
-    { "type": "ACTION EXECUTED", "title": "Escalated 2 Proseware Systems P1s to engineering", "who": "AI Agent", "when": "3 days ago" },
-    { "type": "MEMORY UPDATED", "title": "Recorded PMO feedback on rescue plan", "who": "Sam Rivera", "when": "2 days ago" }
+    { "type": "RECORD CREATED", "title": "Door seal on R-14 logged as MT-338", "who": "Priya S. — Dispatch lead", "when": "Day 2 · 08:30" },
+    { "type": "ACTION APPROVED", "title": "Credit note CN-0912 (₹1.9 lakh) for 7 written-off pallets", "who": "Rahul D. — Finance", "when": "Day 1 · 16:30" },
+    { "type": "ACTION APPROVED", "title": "Released 31 pallets from SH-2104, wrote off 7 (QT-5521)", "who": "Arjun M. — Quality lead", "when": "Day 1 · 10:15" },
+    { "type": "ACTION APPROVED", "title": "Re-route SH-2104 to North DC and hold pallets", "who": "Priya S. — Dispatch lead", "when": "Day 1 · 06:52" },
+    { "type": "RECOMMENDATION", "title": "Re-route to North DC (25 min) and hold pallets for testing", "who": "Nia — dispatch agent", "when": "Day 1 · 06:41" }
   ],
   "donut": [
-    { "label": "Rescue plan", "value": 120, "color": "var(--gd-warning)" },
-    { "label": "Decision", "value": 168, "color": "var(--gd-primary)" },
-    { "label": "Approval", "value": 148, "color": "var(--gd-success)" },
-    { "label": "Playbook", "value": 50, "color": "var(--gd-neutral)" }
+    { "label": "Re-route", "value": 72, "color": "var(--gd-warning)" },
+    { "label": "Quality hold", "value": 58, "color": "var(--gd-primary)" },
+    { "label": "Root cause", "value": 44, "color": "var(--gd-info)" },
+    { "label": "Capacity check", "value": 312, "color": "var(--gd-neutral)" }
   ],
   "sources": [
-    { "name": "PSA Tool (PSA)", "pct": 45 },
-    { "name": "Issue Tracker", "pct": 24 },
-    { "name": "Chat sentiment", "pct": 18 },
-    { "name": "Timesheets", "pct": 13 }
+    { "name": "Fleet telematics", "pct": 44 },
+    { "name": "Warehouse system", "pct": 26 },
+    { "name": "ERP", "pct": 18 },
+    { "name": "Maintenance log", "pct": 12 }
   ]
 }

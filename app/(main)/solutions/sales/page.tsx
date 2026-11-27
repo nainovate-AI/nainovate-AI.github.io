@@ -1,10 +1,15 @@
 import { Metadata } from 'next';
 import SalesSolutionClient from '@/components/pages/SalesSolutionClient';
 
+const DESCRIPTION =
+  'Renewal risk, open delivery issues and service levels next to every deal, with a suggested next step and a briefing before each customer meeting.';
+
 export const metadata: Metadata = {
-  title: 'Sales — Pipeline aware of deployment reality | Nainovate',
-  description: 'Sales sees renewal risk, deployment health, and support signals before pitching. No more expansion into broken deployments.',
-  keywords: 'sales AI, pipeline intelligence, renewal risk, account 360, expansion signals',
+  title: 'Sales',
+  description: DESCRIPTION,
+  keywords: 'sales, pipeline, renewal risk, account briefing, expansion',
+  alternates: { canonical: '/solutions/sales' },
+  openGraph: { title: 'Sales | Nainovate', description: DESCRIPTION, images: ['/images/og-home.jpg'] },
 };
 
 export default function SalesSolutionPage() {

@@ -1,232 +1,154 @@
 'use client';
 
-import { Container } from '@/components/ui/Container';
-import { Section } from '@/components/ui/Section';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import { CTALink } from '@/components/ui/CTA';
+import {
+  Block,
+  BookDemoButton,
+  ButtonLink,
+  IllustrativeNote,
+  NextStep,
+  PageHero,
+  RuledGrid,
+  Screen,
+} from '@/components/pages/kit/PageKit';
 
-const signals = [
-  { label: 'Ticket cluster density (Account A, sync)', weight: 0.42, evidence: '3 tickets in 24h' },
-  { label: 'Compliance evidence at risk', weight: 0.28, evidence: '12MB stuck on device' },
-  { label: 'Requester seniority (maintenance eng)', weight: 0.18, evidence: 'active user, 47 rounds/day' },
-  { label: 'Account health drop', weight: 0.12, evidence: 'score 42 → 35 in 6h' },
+const SIGNALS = [
+  { label: 'Cargo above its temperature limit', weight: 0.42, evidence: '9 °C against 5 °C' },
+  { label: 'Time above the limit', weight: 0.28, evidence: '20 minutes, rising' },
+  { label: 'Load at risk', weight: 0.18, evidence: '38 pallets, chilled' },
+  { label: 'Repeat readings on the same truck', weight: 0.12, evidence: '2 last month' },
 ];
 
-const evidence = [
-  { id: 'evd_01', src: 'Incident Management Tool', ref: 'FD-2104', detail: 'ticket body, requester, priority' },
-  { id: 'evd_02', src: 'Incident Management Tool', ref: 'FD-2101, FD-2098', detail: 'related tickets last 24h' },
-  { id: 'evd_03', src: 'Telemetry', ref: 'sync-svc.metrics', detail: 'error rate 8.4% (threshold 2%)' },
-  { id: 'evd_04', src: 'CRM', ref: 'Account A', detail: 'health score 35, ARR $1.2M' },
-  { id: 'evd_05', src: 'Issue Tracker', ref: 'sync-mobile', detail: 'owner Consultant 1, on-call yes' },
-  { id: 'evd_06', src: 'KB', ref: 'no article match', detail: 'novelty score 0.87' },
+const EVIDENCE = [
+  { src: 'Fleet telematics', ref: 'R-14', detail: 'Cargo temperature every 5 minutes, route and position' },
+  { src: 'Fleet telematics', ref: 'R-14, 30 days', detail: 'Two earlier warm readings last month' },
+  { src: 'Warehouse system', ref: 'SH-2104', detail: '38 pallets of dairy and frozen desserts, with lot numbers' },
+  { src: 'Warehouse system', ref: 'North DC', detail: 'Free dock, cold-room space and truck R-09' },
+  { src: 'ERP', ref: 'Harbour Mart', detail: 'Order, delivery slot and contract renewal date' },
+  { src: 'Quality test record', ref: 'QT-5521', detail: 'Core temperatures: 31 pallets within limit, 7 over' },
 ];
 
-const timeline = [
-  { t: '00:00.000', event: 'FD-2104 lands', src: 'Incident Management Tool' },
-  { t: '00:00.180', event: 'AI Agent classifies novelty 0.87 · escalation path', src: 'Nia · Ask' },
-  { t: '00:00.410', event: 'Watchlist wl_001 fires (cluster + compliance signal)', src: 'Nia · Watchlists' },
-  { t: '00:00.690', event: 'Recommendation rec_002 drafted, confidence 0.91', src: 'Nia · Recs' },
-  { t: '00:00.720', event: 'Auto-approve (Support Head policy)', src: 'Governance' },
-  { t: '00:01.060', event: 'Workflow wf_001 dispatched (6 steps)', src: 'Nia · Workflows' },
-  { t: '00:01.420', event: 'All steps ok — trace closed', src: 'Coordination' },
+const TIMELINE = [
+  { t: '06:40', event: 'Watchlist wl_001 raises a signal on SH-2104', who: 'Watchlists' },
+  { t: '06:41', event: 'Recommendation rec_002 drafted with its evidence', who: 'Recommendations' },
+  { t: '06:52', event: 'Priya S., dispatch lead, approves rec_002', who: 'Person' },
+  { t: '06:52', event: 'Workflow wf_001 runs its six steps', who: 'Workflow' },
+  { t: '06:53', event: 'Initiative opened for the four teams involved', who: 'Coordination' },
+  { t: '07:10', event: 'AI agent drafts a reply to the Harbour Mart store; Nisha P. checks and sends it', who: 'Ask' },
+  { t: '10:15', event: 'Arjun M., quality lead, releases 31 pallets and writes off 7', who: 'Person' },
+  { t: '16:30', event: 'Rahul D., finance, approves credit note CN-0912', who: 'Person' },
+  { t: 'Day 2', event: 'Maintenance finds a worn door seal on R-14 (MT-338)', who: 'Maintenance log' },
 ];
 
-const whyItMatters = [
-  { h: 'Legal & compliance', p: 'Every AI action defensible. GDPR, SOC2, HIPAA-ready audit trails.' },
-  { h: 'Governance boards', p: 'Prompt versions, model versions, decision policies — all versioned and diffable.' },
-  { h: 'Customer trust', p: 'When customers ask why the AI did that — you have the receipts, with citations.' },
+const RECORDS = [
+  { k: 'Decision log', d: 'Each decision with the recommendation, the evidence and who made the call.' },
+  { k: 'Audit trail', d: 'Every answer, action and approval, in order, with who asked and who approved.' },
+  { k: 'Data lineage', d: 'Which documents and tables each answer and recommendation used.' },
+  { k: 'Access history', d: 'Who viewed which screen, dashboard or record, and when.', tag: 'On the roadmap' },
+  { k: 'Retention policies', d: 'How long records are kept, set per workspace.', tag: 'On the roadmap' },
+  { k: 'Who it is for', d: 'Compliance and risk teams, auditors, and anyone asked “why did the AI do that?”' },
 ];
 
 export default function TraceAuditClient() {
   return (
-    <main className="pt-20 bg-bg">
-      {/* Hero */}
-      <Section spacing="xl" className="relative overflow-hidden grain">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-40 right-1/4 w-[42vw] h-[42vw] rounded-full bg-fg-strong/[0.03] blur-[120px]" />
+    <main className="relative bg-bg overflow-hidden">
+      <PageHero
+        kicker="Trace and audit"
+        title="See why the AI did what it did, and who agreed."
+        lead={
+          <p>
+            Every answer, action and approval is recorded with the data it used. When someone asks why a decision was
+            made, you open the trace instead of reconstructing it from chat threads.
+          </p>
+        }
+        actions={
+          <>
+            <BookDemoButton />
+            <ButtonLink href="/platform/security-governance">Security and governance</ButtonLink>
+          </>
+        }
+        aside={
+          <Screen
+            kind="trace"
+            alt="Audit trail of recent events: an email sent, a dashboard viewed, a workflow started"
+            caption="Trace and audit in Nia. Illustration with sample data."
+          />
+        }
+      />
+
+      <Block title="What is recorded">
+        <RuledGrid rows={RECORDS} cols={3} />
+      </Block>
+
+      <Block title="Open a trace: SH-2104" lead="The trace for the example that runs through this section, from signal to approved action.">
+        <div className="border-t border-border pt-6">
+          <p className="text-[14px] text-fg-subtle">Decision summary</p>
+          <p className="mt-2 max-w-4xl text-[18px] leading-relaxed text-fg-strong">
+            Re-route truck R-14 to North DC and hold the 38 pallets of SH-2104 for testing. Send truck R-09 with a
+            same-day replacement, tell Harbour Mart’s account manager and book R-14 for a refrigeration check.
+            Approved by Priya S., dispatch lead, at 06:52.
+          </p>
         </div>
-        <Container size="wide" className="relative">
-          <div className="max-w-5xl">
-            <Reveal>
-              <Eyebrow tone="muted" withDot className="mb-8">
-                Feature 03 · Trace & Audit
-              </Eyebrow>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h1 className="text-h2 mb-10">
-                <span className="block text-fg-strong">Zero</span>
-                <span className="block text-fg-strong">black</span>
-                <span className="block text-gradient-aurora">box.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-body-lg text-fg-mid max-w-3xl leading-relaxed">
-                Every AI decision — every reply, every escalation, every watchlist trigger —
-                logged with agent confidence, weighted signals, and evidence rows. Legal-audit
-                ready. Regulator-ready. Compliance-team-happy.
-              </p>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
 
-      {/* Trace record */}
-      <Section spacing="lg">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Trace trace_acme_p0_2104</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">Open a trace.</span>
-                  <span className="block text-gradient-aurora">See the whole decision.</span>
-                </h2>
-              </Reveal>
-            </div>
-          </div>
-
-          {/* Trace header card */}
-          <Reveal>
-            <div className="border border-border rounded-xl2 overflow-hidden mb-10 md:mb-14">
-              <div className="p-6 md:p-8 border-b border-border bg-surface">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-                  <div>
-                    <Eyebrow tone="muted" className="mb-2">Trace ID</Eyebrow>
-                    <p className="text-body-md text-fg-strong font-mono">trace_acme_p0_2104</p>
+        <div className="mt-14 grid gap-12 lg:grid-cols-2">
+          <div className="min-w-0">
+            <h3 className="font-display text-[22px] font-semibold text-fg-strong">Why it was recommended</h3>
+            <ul className="mt-5 border-t border-border">
+              {SIGNALS.map(s => (
+                <li key={s.label} className="border-b border-border py-4">
+                  <div className="flex items-baseline justify-between gap-6">
+                    <span className="text-[15.5px] text-fg-strong">{s.label}</span>
+                    <span className="tabular-nums text-fg-strong">{s.weight.toFixed(2)}</span>
                   </div>
-                  <div>
-                    <Eyebrow tone="muted" className="mb-2">Source ticket</Eyebrow>
-                    <p className="text-body-md text-fg-strong font-mono">FD-2104</p>
-                  </div>
-                  <div>
-                    <Eyebrow tone="muted" className="mb-2">Started</Eyebrow>
-                    <p className="text-body-md text-fg-strong">05:45 AM · 2026-07-09</p>
-                  </div>
-                  <div>
-                    <Eyebrow tone="muted" className="mb-2">Duration</Eyebrow>
-                    <p className="text-body-md text-fg-strong tabular-nums">1.42s</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-6 md:p-8">
-                <Eyebrow tone="muted" className="mb-4">Decision summary</Eyebrow>
-                <p className="text-body-lg text-fg-strong leading-relaxed">
-                  Auto-escalate FD-2104 to P0. Create ENG-4412 assigned to Consultant 1.
-                  Notify CSM Persona 1. Insert Account A portal banner. Queue KB post-mortem
-                  draft. Agent confidence: <span className="font-mono">0.91</span>.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Weighted signals + Evidence */}
-          <RevealGroup className="grid lg:grid-cols-2 gap-6 mb-10 md:mb-14">
-            <RevealItem className="border border-border rounded-xl2 p-6 md:p-8">
-              <Eyebrow tone="muted" className="mb-6">Weighted signals</Eyebrow>
-              <div className="space-y-5">
-                {signals.map((s) => (
-                  <div key={s.label} className="border-t border-border pt-4">
-                    <div className="flex justify-between items-start mb-1 gap-4">
-                      <p className="text-body-md text-fg-strong">{s.label}</p>
-                      <p className="text-body-md text-fg-strong font-mono tabular-nums shrink-0">{s.weight.toFixed(2)}</p>
+                  <div className="mt-2 flex items-center gap-4">
+                    <div className="h-1 flex-1 rounded-full bg-border">
+                      <div className="h-1 rounded-full bg-[var(--signal)]" style={{ width: `${s.weight * 100}%` }} />
                     </div>
-                    <p className="text-body-sm text-fg-muted mb-3">{s.evidence}</p>
-                    <div className="h-1 bg-surface-2 rounded-full overflow-hidden">
-                      <div className="h-full bg-fg-strong" style={{ width: `${s.weight * 100}%` }} />
-                    </div>
+                    <span className="w-40 shrink-0 text-right text-[13.5px] text-fg-subtle">{s.evidence}</span>
                   </div>
-                ))}
-              </div>
-            </RevealItem>
-
-            <RevealItem className="border border-border rounded-xl2 p-6 md:p-8">
-              <Eyebrow tone="muted" className="mb-6">Evidence rows</Eyebrow>
-              <div className="space-y-4">
-                {evidence.map((e) => (
-                  <div key={e.id} className="border-t border-border pt-4 grid grid-cols-12 gap-2 text-body-sm">
-                    <span className="col-span-3 lg:col-span-2 text-fg-faint font-mono">{e.id}</span>
-                    <span className="col-span-3 lg:col-span-2 text-fg-mid">{e.src}</span>
-                    <span className="col-span-6 lg:col-span-3 text-fg-strong font-mono">{e.ref}</span>
-                    <span className="col-span-12 lg:col-span-5 text-fg-mid">{e.detail}</span>
-                  </div>
-                ))}
-              </div>
-            </RevealItem>
-          </RevealGroup>
-
-          {/* Timeline */}
-          <Reveal>
-            <div className="border border-border rounded-xl2 overflow-hidden">
-              <div className="px-6 py-4 border-b border-border bg-surface">
-                <Eyebrow tone="muted">Decision timeline</Eyebrow>
-              </div>
-              {timeline.map((row, i) => (
-                <div key={row.t} className={`px-6 py-4 grid grid-cols-12 gap-4 items-center text-body-sm ${i > 0 ? 'border-t border-border' : ''} hover:bg-surface transition-colors`}>
-                  <span className="col-span-3 lg:col-span-2 text-fg-faint font-mono tabular-nums">{row.t}</span>
-                  <span className="col-span-9 lg:col-span-7 text-fg-strong">{row.event}</span>
-                  <span className="col-span-12 lg:col-span-3 text-fg-mid lg:text-right">{row.src}</span>
-                </div>
+                </li>
               ))}
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* Why it matters */}
-      <Section spacing="lg">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Why it matters</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">Explainability is not a feature.</span>
-                  <span className="block text-gradient-aurora">It is the contract.</span>
-                </h2>
-              </Reveal>
-            </div>
+            </ul>
           </div>
-          <RevealGroup className="grid md:grid-cols-3 gap-px bg-border border border-border rounded-xl2 overflow-hidden">
-            {whyItMatters.map((c) => (
-              <RevealItem key={c.h} className="bg-bg p-8 md:p-10 transition-colors duration-500 hover:bg-bg-elevated">
-                <h3 className="text-h4 text-fg-strong mb-4">{c.h}</h3>
-                <p className="text-body-md text-fg-mid leading-relaxed">{c.p}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
-
-      {/* CTA */}
-      <Section spacing="xl" className="relative overflow-hidden grain">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -bottom-40 left-1/4 w-[38vw] h-[38vw] rounded-full bg-fg-strong/[0.03] blur-[120px]" />
+          <div className="min-w-0">
+            <h3 className="font-display text-[22px] font-semibold text-fg-strong">The evidence behind it</h3>
+            <ul className="mt-5 border-t border-border">
+              {EVIDENCE.map(e => (
+                <li key={e.src + e.ref} className="grid gap-1 border-b border-border py-4 sm:grid-cols-[9rem_9rem_1fr] sm:gap-4">
+                  <span className="text-[14px] text-fg-subtle">{e.src}</span>
+                  <span className="font-mono text-[13.5px] text-fg-strong">{e.ref}</span>
+                  <span className="text-[15px] text-fg-mid">{e.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <Container size="wide" className="relative">
-          <div className="max-w-4xl">
-            <Reveal>
-              <h2 className="text-h2 text-gradient-aurora mb-10">
-                One ticket triggered four teams. <span className="text-fg-mid">See how they land.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <CTALink href="/decision-intelligence/coordination" variant="solid" size="lg" arrow>
-                  Coordination Center
-                </CTALink>
-                <CTALink href="/decision-intelligence" variant="outline" size="lg" arrow>
-                  Back to overview
-                </CTALink>
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
+
+        <div className="mt-14">
+          <h3 className="font-display text-[22px] font-semibold text-fg-strong">Timeline</h3>
+          <ol className="mt-5 border-t border-border">
+            {TIMELINE.map((r, i) => (
+              <li key={i} className="grid grid-cols-[4rem_1fr] gap-2 border-b border-border py-4 sm:grid-cols-[4rem_1fr_10rem]">
+                <span className="tabular-nums text-fg-subtle">{r.t}</span>
+                <span className={`text-[15.5px] ${r.who === 'Person' ? 'text-[var(--decision)]' : 'text-fg-strong'}`}>{r.event}</span>
+                <span className="col-start-2 text-[14px] text-fg-subtle sm:col-start-auto sm:text-right">{r.who}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="mt-8">
+          <IllustrativeNote />
+        </div>
+      </Block>
+
+      <NextStep
+        title="One shipment, four teams. See how they work it together."
+        actions={
+          <>
+            <ButtonLink href="/decision-intelligence/coordination" solid>See the Coordination Center</ButtonLink>
+            <ButtonLink href="/decision-intelligence">Back to the overview</ButtonLink>
+          </>
+        }
+      />
     </main>
   );
 }

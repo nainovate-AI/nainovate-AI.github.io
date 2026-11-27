@@ -1,112 +1,98 @@
 {
   "seed": {
-    "question": "Which customers are at risk?",
-    "timestamp": "11:47 AM",
+    "question": "Which key accounts are at risk?",
+    "timestamp": "9:15 AM",
     "direct": {
-      "headline": "12 customers are at high risk of churn in the next 90 days.",
-      "sub": "They represent $2.4M in revenue, 23% of total ARR."
+      "headline": "9 accounts are at risk this month; Harbour Mart is the most urgent.",
+      "sub": "Together they buy ₹56.2 crore a year. Harbour Mart alone is ₹42 crore, and its contract is up for renewal in 5 months."
     },
     "insights": [
-      { "label": "At Risk Customers", "value": "12", "delta": "↑ 2 vs last 90 days" },
-      { "label": "Revenue at Risk", "value": "$2.4M", "delta": "↑ 18% vs last 90 days" },
-      { "label": "Avg. Health Score", "value": "46", "delta": "↓ 8 pts vs last 90 days" },
-      { "label": "Churn Risk (Weighted)", "value": "23%", "delta": "↑ 6% vs last 90 days" }
+      { "label": "At-risk accounts", "value": "9", "delta": "↑ 2 vs last 30 days" },
+      { "label": "Sales at risk (yearly)", "value": "₹56.2 cr", "delta": "↑ 14% vs last 30 days" },
+      { "label": "Avg account health", "value": "71", "delta": "↓ 3 pts vs last 30 days" },
+      { "label": "Late or warm deliveries", "value": "11", "delta": "↑ 4 vs last 30 days" }
     ],
     "table": [
-      { "code": "NI", "name": "Contoso Ltd", "health": 35, "risk": "High", "arr": "$450K", "factors": ["Usage ↓ 32%", "Support ↑"], "owner": "Alex Morgan" },
-      { "code": "CL", "name": "Fabrikam Inc", "health": 40, "risk": "High", "arr": "$320K", "factors": ["Low Adoption", "Exec Change"], "owner": "Sam Rivera" },
-      { "code": "FM", "name": "Adventure Works", "health": 45, "risk": "High", "arr": "$230K", "factors": ["Usage ↓ 28%", "Open Tickets"], "owner": "Riley Patel" },
-      { "code": "TT", "name": "Wingtip Toys", "health": 48, "risk": "Medium", "arr": "$280K", "factors": ["Low Adoption"], "owner": "Consultant 3" },
-      { "code": "WW", "name": "Litware Inc", "health": 50, "risk": "Medium", "arr": "$210K", "factors": ["Usage ↓ 15%"], "owner": "Sam Rivera" }
+      { "code": "HM", "name": "Harbour Mart", "health": 35, "risk": "High", "arr": "₹42 cr/yr", "factors": ["3 late or warm deliveries", "Complaints 2 → 9"], "owner": "Meera K." },
+      { "code": "GG", "name": "Greenleaf Grocers", "health": 42, "risk": "High", "arr": "₹4.2 cr/yr", "factors": ["14 short lines"], "owner": "Meera K." },
+      { "code": "SH", "name": "Sunrise Hotels", "health": 45, "risk": "Medium", "arr": "₹3.1 cr/yr", "factors": ["Orders ↓ 12%"], "owner": "Meera K." },
+      { "code": "MF", "name": "Metro Fresh", "health": 47, "risk": "Medium", "arr": "₹2.7 cr/yr", "factors": ["2 late deliveries", "Payment days ↑"], "owner": "Meera K." },
+      { "code": "CC", "name": "Coastline Cafés", "health": 48, "risk": "Medium", "arr": "₹1.8 cr/yr", "factors": ["Delivery window"], "owner": "Meera K." }
     ],
     "reasoning": {
-      "summary": "Based on 8 signals across usage, engagement, sentiment, support, and renewal indicators.",
-      "factors": ["Usage Decline", "Low Feature Adoption", "Support Activity", "Sentiment Drop", "Executive Change"]
+      "summary": "Based on 6 signals from fleet telematics, the ERP, the CRM and the customer service desk.",
+      "factors": ["Delivery temperature", "On time, in full", "Short lines", "Store complaints", "Order trend", "Renewal date"]
     },
-    "followups": ["Show revenue at risk breakdown", "Which segment is most at risk?", "What actions should I take?", "Compare vs last quarter"],
+    "followups": ["Show sales at risk by segment", "What should I do today?", "How is Harbour Mart doing?", "Compare with last month"],
     "keyInsightsRail": [
-      { "icon": "⚠", "label": "At Risk Customers", "value": "12", "delta": "↑ 2 vs last 90 days" },
-      { "icon": "$", "label": "Revenue at Risk", "value": "$2.4M", "delta": "↑ 18% vs last 90 days" },
-      { "icon": "◆", "label": "Avg. Health Score", "value": "46", "delta": "↓ 8 pts vs last 90 days" },
-      { "icon": "⇗", "label": "Churn Risk (Weighted)", "value": "23%", "delta": "↑ 6% vs last 90 days" }
+      { "icon": "⚠", "label": "At-risk accounts", "value": "9", "delta": "↑ 2 vs last 30 days" },
+      { "icon": "₹", "label": "Sales at risk (yearly)", "value": "₹56.2 cr", "delta": "↑ 14% vs last 30 days" },
+      { "icon": "◆", "label": "Avg account health", "value": "71", "delta": "↓ 3 pts vs last 30 days" },
+      { "icon": "◷", "label": "Late or warm deliveries", "value": "11", "delta": "↑ 4 vs last 30 days" }
     ],
     "recommendedActions": [
-      { "title": "Executive outreach for Contoso Ltd", "sub": "Health score dropped 15 points due to usage decline and open tickets.", "priority": "high" },
-      { "title": "Onboarding review for Fabrikam Inc", "sub": "Low feature adoption detected. Recommend onboarding workshop.", "priority": "medium" },
-      { "title": "Renewal planning for Adventure Works", "sub": "Contract up for renewal in 60 days. High churn probability.", "priority": "high" }
+      { "title": "Start the Harbour Mart renewal plan", "sub": "Health 35 (was 42). Contract renews in 5 months; 12 new stores open next quarter.", "priority": "high" },
+      { "title": "Review short deliveries with Greenleaf Grocers", "sub": "14 short lines in 30 days, mostly from Riverside DC picks.", "priority": "medium" },
+      { "title": "Share the R-14 fix with Harbour Mart", "sub": "Door seal found on Day 2 (MT-338). Tell the category head what changed.", "priority": "high" }
     ]
   },
   "bank": [
     {
-      "question": "Show revenue at risk breakdown",
+      "question": "Show sales at risk by segment",
       "direct": {
-        "headline": "$2.4M revenue at risk across 12 accounts, weighted 65% Enterprise.",
-        "sub": "Contoso Ltd ($450K) + Fabrikam Inc ($320K) + Adventure Works ($230K) = 42% of exposure."
+        "headline": "₹56.2 crore at risk across 9 accounts; supermarkets carry most of it.",
+        "sub": "Harbour Mart (₹42 cr) + Greenleaf Grocers (₹4.2 cr) + Metro Fresh (₹2.7 cr) = 87% of the exposure."
       },
       "bullets": [
-        "Enterprise: $1.6M (67%) — 6 accounts",
-        "Mid Market: $560K (23%) — 4 accounts",
-        "Strategic: $240K (10%) — 2 accounts",
-        "Top driver: usage decline (-24% avg on impacted accounts)"
+        "Supermarkets: ₹48.9 cr (87%) — 3 accounts",
+        "Cafés and restaurants: ₹4.2 cr (7%) — 5 accounts",
+        "Hotels: ₹3.1 cr (6%) — 1 account",
+        "Top driver: late or warm deliveries (11 this month)"
       ],
-      "followups": ["Which segment is most at risk?", "What actions should I take?", "How is Contoso Ltd doing?", "Compare vs last quarter"]
+      "followups": ["What should I do today?", "How is Harbour Mart doing?", "Compare with last month"]
     },
     {
-      "question": "Which segment is most at risk?",
+      "question": "What should I do today?",
       "direct": {
-        "headline": "Enterprise segment carries the highest revenue exposure.",
-        "sub": "$1.6M at risk, 67% of total. Mid Market accounts are the largest count-wise but smaller in ARR."
+        "headline": "3 actions recommended for today. Each one waits for your approval.",
+        "sub": "The Harbour Mart renewal plan comes first: health dropped to 35 after SH-2104 and store complaints rose from 2 to 9."
       },
       "bullets": [
-        "Enterprise: 6 accts × $267K avg ARR",
-        "Mid Market: 4 accts × $140K avg ARR",
-        "Strategic: 2 accts × $120K avg ARR",
-        "Enterprise churn probability weighted 32% vs 18% MM"
+        "1. Start the Harbour Mart renewal plan (₹42 cr/yr) · APPROVE",
+        "2. Short-delivery review — Greenleaf Grocers (₹4.2 cr/yr) · APPROVE",
+        "3. Quarterly review — Sunrise Hotels (₹3.1 cr/yr) · SCHEDULE"
       ],
-      "followups": ["Show me Enterprise account list", "What is driving Enterprise churn?", "Which customers are at risk?"]
+      "followups": ["How is Harbour Mart doing?", "Show sales at risk by segment", "Compare with last month"]
     },
     {
-      "question": "What actions should I take?",
+      "question": "How is Harbour Mart doing?",
       "direct": {
-        "headline": "3 actions recommended for today. 2 auto-approved, 1 needs review.",
-        "sub": "Executive outreach to Contoso Ltd is urgent — sync bug + health drop."
+        "headline": "Harbour Mart is at high risk. Health 35 out of 100, down from 42.",
+        "sub": "₹42 crore a year across 60 stores. Contract renews in 5 months; 12 new stores worth ₹8.4 crore a year open next quarter."
       },
       "bullets": [
-        "1. Executive outreach — Contoso Ltd (health 35, $450K) · APPROVE",
-        "2. Onboarding review — Fabrikam Inc ($320K) · AUTO-RUN",
-        "3. Pricing review opportunity — Adventure Works ($180K) · SCHEDULE"
+        "Deliveries this month: 3 late or warm, including SH-2104 on Day 1",
+        "SH-2104: truck R-14 at 9 °C (limit 5 °C); 31 of 38 pallets released, 7 written off (QT-5521)",
+        "Replacement delivered at 12:40 on truck R-09; you called the stores at 07:05",
+        "Credit note CN-0912 approved by Rahul D. (finance) at 16:30",
+        "Store complaints: 2 → 9 last week. Recommended: renewal plan + share the R-14 fix (MT-338)"
       ],
-      "followups": ["Show Contoso Ltd outreach draft", "What triggered Fabrikam Inc onboarding review?", "How is Contoso Ltd doing?"]
+      "followups": ["What should I do today?", "Show sales at risk by segment", "Which key accounts are at risk?"]
     },
     {
-      "question": "How is Contoso Ltd doing?",
+      "question": "Compare with last month",
       "direct": {
-        "headline": "Contoso Ltd is at high risk. Health score 35 (down 15 pts in 30d).",
-        "sub": "$450K ARR. Renewal in 143 days. Support tickets +3 in 24h. Alex Morgan (CSM) is briefed."
+        "headline": "More accounts at risk than last month, driven by delivery problems.",
+        "sub": "At-risk accounts up from 7 to 9. On time, in full down 2 points to 93%."
       },
       "bullets": [
-        "Health: 35 (was 50 last month)",
-        "Usage: ↓ 32% (Product X sync failing)",
-        "Open tickets: 4 (1 P0)",
-        "Renewal: 2027-01-15",
-        "Recommended: executive outreach + workflow started"
+        "At-risk accounts: 7 → 9",
+        "Sales at risk: ₹49.3 cr → ₹56.2 cr",
+        "Avg account health: 74 → 71",
+        "On time, in full: 95% → 93%",
+        "Late or warm deliveries to at-risk accounts: 7 → 11"
       ],
-      "followups": ["Show Contoso Ltd rescue plan", "What is FD-2104?", "Show all at-risk accounts"]
-    },
-    {
-      "question": "Compare vs last quarter",
-      "direct": {
-        "headline": "Q3 shows worsening health but improving deflection and MTTR.",
-        "sub": "At-risk accounts up from 8 to 12. NPS steady at 42. Deflection ↑ 12%."
-      },
-      "bullets": [
-        "At-risk accounts: 8 → 12",
-        "Revenue at risk: $1.8M → $2.4M",
-        "Avg health: 68 → 46",
-        "AI deflection: 29% → 41%",
-        "NRR: 108% (target 110%)"
-      ],
-      "followups": ["Show revenue at risk breakdown", "What is driving health drop?", "Which customers are at risk?"]
+      "followups": ["Show sales at risk by segment", "How is Harbour Mart doing?", "Which key accounts are at risk?"]
     }
   ]
 }

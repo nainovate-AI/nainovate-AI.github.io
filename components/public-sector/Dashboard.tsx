@@ -430,7 +430,7 @@ function AssistantChatPopup({
               <button
                 key={q}
                 onClick={() => send(q)}
-                className="shrink-0 whitespace-nowrap px-2.5 py-1 text-[10px] bg-surface-2 hover:bg-fg-strong/10 border border-fg-strong/10 rounded-full transition-colors text-fg-muted hover:text-fg-strong"
+                className="shrink-0 whitespace-nowrap px-2.5 py-1 text-[11px] bg-surface-2 hover:bg-fg-strong/10 border border-fg-strong/10 rounded-full transition-colors text-fg-muted hover:text-fg-strong"
               >
                 {q}
               </button>
@@ -676,7 +676,7 @@ export default function PublicSectorDashboard() {
                   <ArrowDown className="w-3 h-3" />
                   {data.avgProcessingTime.overall.delta}
                 </p>
-                <p className="text-[10px] text-fg-strong/50 whitespace-nowrap">{data.avgProcessingTime.overall.deltaNote}</p>
+                <p className="text-[11px] text-fg-strong/50 whitespace-nowrap">{data.avgProcessingTime.overall.deltaNote}</p>
               </div>
             </div>
           </div>
@@ -706,6 +706,11 @@ export default function PublicSectorDashboard() {
   return (
     <div className="w-full min-h-[calc(100vh-56px)]">
       <div className="p-4 md:p-6 overflow-y-auto">
+        <div className="flex justify-end mb-3">
+          <span className="px-2.5 py-1 text-[11px] bg-surface-2 border border-fg-strong/10 rounded-full text-fg-muted">
+            Demo · fictional data
+          </span>
+        </div>
         {/* KPI row — rendered in chat-ask insertion order */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
           {visibleKpis.map((id) => {

@@ -49,12 +49,14 @@ export function TeamPreview() {
 
         {/* Cards — columns track the member count so the row never leaves a hole */}
         <RevealGroup
-          className={`grid gap-5 md:gap-6 sm:grid-cols-2 ${
+          className={`grid gap-5 md:gap-6 ${
             members.length >= 4
-              ? 'lg:grid-cols-4'
+              ? 'sm:grid-cols-2 lg:grid-cols-4'
               : members.length === 3
-                ? 'lg:grid-cols-3'
-                : 'max-w-xl sm:max-w-2xl mx-auto'
+                ? 'sm:grid-cols-2 lg:grid-cols-3'
+                : members.length === 2
+                  ? 'sm:grid-cols-2 max-w-xl sm:max-w-2xl mx-auto'
+                  : 'max-w-md mx-auto'
           }`}
         >
           {members.map((member) => (

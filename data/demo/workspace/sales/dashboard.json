@@ -1,23 +1,23 @@
 {
   "kpis": [
-    { "label": "Q3 pipeline", "value": "$2.9M", "delta": "↑ 12% vs Q2", "tone": "up" },
-    { "label": "Weighted", "value": "$1.7M", "delta": "↑ 8%", "tone": "up" },
-    { "label": "Deals in flight", "value": "5", "delta": "↑ 1 vs last 30d", "tone": "up" },
-    { "label": "At-risk deals", "value": "2", "delta": "↑ 1", "tone": "down" },
-    { "label": "Win rate", "value": "38%", "delta": "↑ 4 pts", "tone": "up" },
-    { "label": "Avg deal cycle", "value": "58d", "delta": "↓ 4d", "tone": "up" }
+    { "label": "Pipeline (yearly value)", "value": "₹12.4 cr", "delta": "↑ 12% vs last quarter", "tone": "up" },
+    { "label": "Weighted", "value": "₹6.9 cr", "delta": "↑ 8% vs last 30 days", "tone": "up" },
+    { "label": "Deals in flight", "value": "5", "delta": "↑ 1 vs last 30 days", "tone": "up" },
+    { "label": "At-risk deals", "value": "2", "delta": "↑ 1 vs last 30 days", "tone": "down" },
+    { "label": "Win rate", "value": "38%", "delta": "↑ 4 pts vs last quarter", "tone": "up" },
+    { "label": "Avg deal cycle", "value": "45d", "delta": "↓ 4d vs last quarter", "tone": "up" }
   ],
   "distribution": [
     { "label": "Won", "value": 22, "count": 12, "color": "var(--gd-success)" },
-    { "label": "Prop sent", "value": 30, "count": 16, "color": "var(--gd-primary)" },
+    { "label": "Proposal sent", "value": 30, "count": 16, "color": "var(--gd-primary)" },
     { "label": "Discovery", "value": 34, "count": 18, "color": "var(--gd-warning)" },
     { "label": "Lost", "value": 14, "count": 8, "color": "var(--gd-danger)" }
   ],
   "atRisk": [
-    { "code": "NI", "name": "Contoso Ltd", "health": 35, "risk": "$480K deal", "trend": "down" },
-    { "code": "CL", "name": "Fabrikam Inc", "health": 68, "risk": "$820K renewal", "trend": "flat" },
-    { "code": "IL", "name": "Proseware Systems", "health": 42, "risk": "$310K expand", "trend": "down" },
-    { "code": "UG", "name": "Northwind Traders", "health": 62, "risk": "$540K renewal", "trend": "flat" },
-    { "code": "WI", "name": "Trey Research", "health": 78, "risk": "$720K new", "trend": "up" }
+    { "code": "HM", "name": "Harbour Mart", "health": 35, "risk": "₹8.4 cr expansion", "trend": "down" },
+    { "code": "BR", "name": "Bayview Restaurants", "health": 49, "risk": "₹0.6 cr renewal", "trend": "down" },
+    { "code": "SH", "name": "Sunrise Hotels", "health": 45, "risk": "₹0.9 cr new", "trend": "flat" },
+    { "code": "OL", "name": "Orchard Lane Stores", "health": 70, "risk": "₹1.1 cr new", "trend": "up" },
+    { "code": "LM", "name": "Lakeside Markets", "health": 74, "risk": "₹1.4 cr new", "trend": "up" }
   ]
 }

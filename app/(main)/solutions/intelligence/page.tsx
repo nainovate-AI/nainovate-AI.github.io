@@ -2,15 +2,16 @@ import { Metadata } from 'next';
 import IntelligencePageClient from '@/components/pages/IntelligencePageClient';
 
 export const metadata: Metadata = {
-  title: 'AI for Intelligence - Analytics & Compliance Automation | Nainovate',
-  description: 'Transform data into insights with AI-powered analytics dashboards, compliance tracking, and quality assurance. Real-time monitoring and reporting.',
-  keywords: 'AI analytics, compliance automation, quality assurance AI, business intelligence, process monitoring, data insights',
+  title: 'Analytics and compliance',
+  description: 'Dashboards per team, plain-language questions over your own data, and scheduled watchlists for compliance and quality, with a full audit trail.',
+  alternates: { canonical: '/solutions/intelligence' },
   openGraph: {
-    title: 'AI for Intelligence - Data-Driven Decision Making',
-    description: 'Turn data into actionable insights with intelligent AI agents. Real-time analytics and compliance.'
+    images: ['/images/og-home.jpg'],
+    title: 'Analytics and compliance | Nainovate',
+    description: 'Dashboards per team, plain-language questions over your own data, and scheduled watchlists for compliance and quality, with a full audit trail.',
   },
 };
 
-export default function IntelligencePage() {
+export default function Page() {
   return <IntelligencePageClient />;
 }

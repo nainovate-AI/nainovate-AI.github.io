@@ -1,10 +1,15 @@
 import { Metadata } from 'next';
 import DeliverySolutionClient from '@/components/pages/DeliverySolutionClient';
 
+const DESCRIPTION =
+  'Route, truck, warehouse and roster risk raised before it hits a customer, a recovery plan for the operations head to approve, and one coordinated response with customer service and account management.';
+
 export const metadata: Metadata = {
-  title: 'Delivery — Milestone risk surfaced early | Nainovate',
-  description: 'Delivery slips surfaced at the trigger, not at the review. Cross-team coordination on every milestone.',
-  keywords: 'delivery, project rescue, milestone risk, professional services AI, implementation health',
+  title: 'Operations and dispatch',
+  description: DESCRIPTION,
+  keywords: 'operations, dispatch, route risk, fleet and warehouse capacity, new-store rollout',
+  alternates: { canonical: '/solutions/delivery' },
+  openGraph: { title: 'Operations and dispatch | Nainovate', description: DESCRIPTION, images: ['/images/og-home.jpg'] },
 };
 
 export default function DeliverySolutionPage() {

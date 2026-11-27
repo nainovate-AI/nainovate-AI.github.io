@@ -1,100 +1,283 @@
 {
   "seed": {
-    "question": "Which projects are at risk of missing milestones?",
-    "timestamp": "11:47 AM",
+    "question": "What needs a decision in operations today?",
+    "timestamp": "9:15 AM",
     "direct": {
-      "headline": "3 projects at risk — Contoso Ltd Phase 2 and Proseware Systems pilot most critical.",
-      "sub": "Rescue plans active for both. On-track projects: 5."
+      "headline": "3 decisions today: the R-14 repair, the Riverside DC stock move, and the Harbour Mart new-store plan.",
+      "sub": "SH-2104 is closed out: re-routed to North DC at 06:52 on Day 1 and the replacement arrived at 12:40 on truck R-09."
     },
     "insights": [
-      { "label": "Projects at risk", "value": "3", "delta": "↑ 1 vs last 30d" },
-      { "label": "On track", "value": "5", "delta": "↑ 1" },
-      { "label": "Rescues active", "value": "2", "delta": "Contoso Ltd + Proseware Systems" },
-      { "label": "Milestones 30d", "value": "8", "delta": "2 at risk" }
+      {
+        "label": "Trucks available",
+        "value": "43 of 44",
+        "delta": "R-14 in repair"
+      },
+      {
+        "label": "On time, in full",
+        "value": "93%",
+        "delta": "↓ 2 pts vs last 30 days"
+      },
+      {
+        "label": "Drivers rostered",
+        "value": "96%",
+        "delta": "↓ from 112%"
+      },
+      {
+        "label": "Warm-truck alerts (30d)",
+        "value": "3",
+        "delta": "All on R-14"
+      }
     ],
     "table": [
-      { "code": "NI", "name": "Contoso Ltd Phase 2", "health": 42, "risk": "M3 slip", "arr": "Rescue", "factors": ["UAT delay", "Utilization ↑"], "owner": "Consultant 1" },
-      { "code": "IL", "name": "Proseware Systems Pilot", "health": 38, "risk": "Go-live risk", "arr": "Recovery", "factors": ["4 P1 open"], "owner": "Sam Rivera" },
-      { "code": "UG", "name": "Northwind Traders M1", "health": 65, "risk": "On track", "arr": "2 wk out", "factors": ["clean"], "owner": "Consultant 1" },
-      { "code": "SI", "name": "Blue Yonder Config", "health": 72, "risk": "On track", "arr": "4 wk out", "factors": ["clean"], "owner": "Consultant 2" },
-      { "code": "AW", "name": "Tailspin Toys", "health": 80, "risk": "On track", "arr": "6 wk out", "factors": ["clean"], "owner": "Consultant 3" }
+      {
+        "code": "R14",
+        "name": "Truck R-14",
+        "health": 31,
+        "risk": "High",
+        "arr": "7 pallets lost",
+        "factors": [
+          "Door seal",
+          "3 warm readings"
+        ],
+        "owner": "Priya S."
+      },
+      {
+        "code": "HM",
+        "name": "Harbour Mart route",
+        "health": 54,
+        "risk": "Medium",
+        "arr": "60 stores",
+        "factors": [
+          "3 late or warm"
+        ],
+        "owner": "Priya S."
+      },
+      {
+        "code": "RD",
+        "name": "Riverside DC",
+        "health": 58,
+        "risk": "Medium",
+        "arr": "94% full",
+        "factors": [
+          "Frozen aisles full"
+        ],
+        "owner": "Ananya R."
+      },
+      {
+        "code": "NS",
+        "name": "New-store rollout",
+        "health": 66,
+        "risk": "Hold",
+        "arr": "12 stores",
+        "factors": [
+          "4 truck slots short"
+        ],
+        "owner": "Priya S."
+      },
+      {
+        "code": "ND",
+        "name": "North DC",
+        "health": 72,
+        "risk": "Low",
+        "arr": "71% full",
+        "factors": [
+          "Room for 400 pallets"
+        ],
+        "owner": "Ananya R."
+      }
     ],
     "reasoning": {
-      "summary": "Multi-signal risk model: milestone slippage + utilization + P-tickets + CSM sentiment.",
-      "factors": ["Milestone slip", "Consultant load", "Open P1s", "CSM sentiment", "Client feedback"]
+      "summary": "Based on fleet telematics, warehouse system stock levels, delivery records, the driver roster and maintenance history.",
+      "factors": [
+        "Truck temperature",
+        "Maintenance history",
+        "Driver roster",
+        "On-time record",
+        "Upcoming demand"
+      ]
     },
-    "followups": ["Show Contoso Ltd rescue plan", "Proseware Systems go-live checklist", "Reassign consultants", "Q3 delivery forecast"],
+    "followups": [
+      "Show the SH-2104 re-route",
+      "Why did R-14 run warm?",
+      "Which warehouse has room?",
+      "Plan the Harbour Mart new stores"
+    ],
     "keyInsightsRail": [
-      { "icon": "⚠", "label": "Projects at risk", "value": "3", "delta": "↑ 1 vs last 30d" },
-      { "icon": "◷", "label": "On track", "value": "5", "delta": "↑ 1" },
-      { "icon": "⇗", "label": "Rescues active", "value": "2", "delta": "Contoso Ltd + Proseware Systems" },
-      { "icon": "$", "label": "Milestones 30d", "value": "8", "delta": "2 at risk" }
+      {
+        "icon": "◉",
+        "label": "Trucks available",
+        "value": "43 of 44",
+        "delta": "R-14 in repair"
+      },
+      {
+        "icon": "◷",
+        "label": "On time, in full",
+        "value": "93%",
+        "delta": "↓ 2 pts vs last 30 days"
+      },
+      {
+        "icon": "⇗",
+        "label": "Drivers rostered",
+        "value": "96%",
+        "delta": "↓ from 112%"
+      },
+      {
+        "icon": "⚠",
+        "label": "Warm-truck alerts (30d)",
+        "value": "3",
+        "delta": "All on R-14"
+      }
     ],
     "recommendedActions": [
-      { "title": "Reassign Consultant 1 to Proseware Systems pilot recovery", "sub": "Northwind Traders green frees 40% capacity. Coverage plan ready.", "priority": "high" },
-      { "title": "Escalate 2 Proseware Systems P1s to engineering", "sub": "Blockers for go-live. Both fixes in QA.", "priority": "high" },
-      { "title": "Re-baseline Proseware Systems go-live with PMO", "sub": "New date proposal: +12d. Sentiment recovery plan attached.", "priority": "medium" }
+      {
+        "title": "Approve R-14 door-seal repair (MT-338)",
+        "sub": "Third warm reading in 6 weeks. Keep R-14 off chilled routes until fixed.",
+        "priority": "high"
+      },
+      {
+        "title": "Move 120 frozen pallets to North DC",
+        "sub": "Riverside DC at 94%; North DC at 71%. 3 transfer runs.",
+        "priority": "high"
+      },
+      {
+        "title": "Schedule first runs to 12 new Harbour Mart stores",
+        "sub": "North DC is four truck slots short; plan covers the gap before Week 3.",
+        "priority": "medium"
+      }
     ]
   },
   "bank": [
     {
-      "question": "Show Contoso Ltd rescue plan",
+      "question": "Which deliveries are late today?",
       "direct": {
-        "headline": "Contoso Ltd Phase 2 M3 rescue on track — new UAT date 2026-07-09 (8-day slip).",
-        "sub": "Reassigned Consultant 1 from Northwind Traders. 2 P1s escalated. CSM Alex Morgan re-baselined with PMO."
+        "headline": "6 deliveries are running late so far today, all on two morning routes about 40 minutes behind.",
+        "sub": "18 stores are on those routes. Nothing is warm today: R-14 is still in repair and R-09 is covering its route."
       },
-      "bullets": [
-        "Original M3: 2026-07-01",
-        "New M3: 2026-07-09 (+8d)",
-        "Reassigned: Consultant 1 (was Northwind Traders green)",
-        "Escalated: 2 P1 tickets to Eng",
-        "Owner: Consultant 1 + Jordan L."
+      "insights": [
+        {
+          "label": "Late today",
+          "value": "6",
+          "delta": "of 181 planned"
+        },
+        {
+          "label": "On time, in full",
+          "value": "93%",
+          "delta": "↓ 2 pts vs last 30 days"
+        },
+        {
+          "label": "Late (30d)",
+          "value": "279",
+          "delta": "5.1% of deliveries"
+        },
+        {
+          "label": "Warm-truck alerts (30d)",
+          "value": "3",
+          "delta": "All on R-14"
+        }
       ],
-      "followups": ["What is Proseware Systems go-live risk?", "Who has capacity?", "Show milestone slip risk"]
+      "bullets": [
+        "Riverside DC morning route: 4 drops late, about 40 minutes behind after a late loading start",
+        "Harbour Mart route: 2 drops late while R-09 covers for R-14",
+        "Metro Fresh: second late delivery this week; their account manager has been told",
+        "New arrival times drafted for the 18 stores; the dispatch lead sends them"
+      ],
+      "followups": [
+        "Why did R-14 run warm?",
+        "Which warehouse has room?",
+        "Show the SH-2104 re-route"
+      ]
     },
     {
-      "question": "What is Proseware Systems go-live risk?",
+      "question": "What should I do today?",
       "direct": {
-        "headline": "Proseware Systems pilot go-live at high risk — 4 P1 tickets open, 9 days out.",
-        "sub": "Recovery plan: escalate P1s, cross-train consultant, propose 12-day re-baseline."
+        "headline": "4 actions recommended for today. Each one waits for your approval.",
+        "sub": "The R-14 door-seal repair comes first: it is the third warm reading in 6 weeks, and R-14 stays off chilled routes until it is fixed."
       },
       "bullets": [
-        "Project: Proseware Systems Pilot",
-        "Go-live: 2026-07-22 (9 days)",
-        "Open P1s: 4 (2 blockers)",
-        "Consultant load: 138% (over-allocated)",
-        "Recommended: re-baseline +12d, escalate P1s"
+        "1. Approve the R-14 door-seal repair (MT-338) · APPROVE",
+        "2. Move 120 frozen pallets from Riverside DC (94% full) to North DC in 3 transfer runs · APPROVE",
+        "3. Send new arrival times to the 18 stores on the two late morning routes · SEND",
+        "4. Schedule first runs to the 12 new Harbour Mart stores; North DC is four truck slots short · PLAN"
       ],
-      "followups": ["Show Contoso Ltd rescue plan", "Who has capacity?", "Show milestone slip risk"]
+      "followups": [
+        "Which deliveries are late today?",
+        "Why did R-14 run warm?",
+        "Which warehouse has room?"
+      ]
     },
     {
-      "question": "Who has capacity?",
+      "question": "Show the SH-2104 re-route",
       "direct": {
-        "headline": "Consultant 1 freed 40% capacity (Northwind Traders green complete). Consultant 2 20% available.",
-        "sub": "Consultant 3 at 78%, tight but OK for cross-training."
+        "headline": "SH-2104 re-routed to North DC at 06:52, approved by Priya S.",
+        "sub": "Truck R-14 ran at 9 °C (limit 5 °C) with 38 pallets of dairy and frozen desserts. North DC was 25 minutes away."
       },
       "bullets": [
-        "Consultant 1: 40% free (Northwind Traders green freed)",
-        "Consultant 2: 20% free",
-        "Consultant 3: 22% free",
-        "Sam Rivera: 15% (leadership overhead)",
-        "Total spare hours this week: 62"
+        "06:40 temperature watchlist flags R-14 on the Harbour Mart route",
+        "06:41 Nia recommends re-route to North DC and a quality hold",
+        "06:52 Priya S. approves re-route and hold; load swapped to R-09",
+        "10:15 Arjun M. (quality) releases 31 pallets, writes off 7 (QT-5521)",
+        "12:40 replacement delivered; 16:30 Rahul D. approves credit note CN-0912"
       ],
-      "followups": ["Show Contoso Ltd rescue plan", "What is Proseware Systems go-live risk?", "Show milestone slip risk"]
+      "followups": [
+        "Why did R-14 run warm?",
+        "Which warehouse has room?",
+        "Plan the Harbour Mart new stores"
+      ]
     },
     {
-      "question": "Show milestone slip risk",
+      "question": "Why did R-14 run warm?",
       "direct": {
-        "headline": "2 milestones at slip risk in 30d: Contoso Ltd M3 (rescued) + Proseware Systems go-live.",
-        "sub": "Watchlist wl_delivery_slip fires on multi-signal: tickets + utilization + sentiment."
+        "headline": "A worn door seal on R-14, found on Day 2 and logged as MT-338.",
+        "sub": "R-14 had two warm readings last month that nobody connected. Nia linked them to the SH-2104 reading."
       },
       "bullets": [
-        "Contoso Ltd M3: 21d early warning, rescue active",
-        "Proseware Systems go-live: 9d out, 4 P1 blockers",
-        "On track: Northwind Traders M1, Blue Yonder config, Tailspin Toys",
-        "Trigger threshold: 3+ signals firing"
+        "Last month: two warm readings on separate runs",
+        "Day 1: 9 °C on SH-2104",
+        "Pattern: temperature rises after each door opening",
+        "Fix: replace the door seal; R-14 stays off chilled routes until done"
       ],
-      "followups": ["Show Contoso Ltd rescue plan", "What is Proseware Systems go-live risk?", "Who has capacity?"]
+      "followups": [
+        "Show the SH-2104 re-route",
+        "Which warehouse has room?",
+        "Plan the Harbour Mart new stores"
+      ]
+    },
+    {
+      "question": "Which warehouse has room?",
+      "direct": {
+        "headline": "North DC has room: 71% full. Riverside DC is at 94%.",
+        "sub": "North DC is short of truck slots, not space."
+      },
+      "bullets": [
+        "Riverside DC: 94% full (frozen aisles full)",
+        "North DC: 71% full (room for about 400 pallets)",
+        "North DC truck slots: 4 short for the new-store routes",
+        "Suggested: move 120 frozen pallets to North DC in 3 transfer runs"
+      ],
+      "followups": [
+        "Plan the Harbour Mart new stores",
+        "Show the SH-2104 re-route",
+        "Why did R-14 run warm?"
+      ]
+    },
+    {
+      "question": "Plan the Harbour Mart new stores",
+      "direct": {
+        "headline": "12 new Harbour Mart stores open next quarter; first deliveries start in Week 3.",
+        "sub": "Serve them from North DC on 2 new routes. Worth ₹8.4 crore a year."
+      },
+      "bullets": [
+        "Stores: 12 (7 north side, 5 coastal)",
+        "Routes: 2 new from North DC",
+        "Gap: North DC is four truck slots short",
+        "Drivers: roster already back from 112% to 96%; 4 more drivers needed for the new routes",
+        "Approval: Ananya R. (operations head)"
+      ],
+      "followups": [
+        "Which warehouse has room?",
+        "Show the SH-2104 re-route",
+        "Why did R-14 run warm?"
+      ]
     }
   ]
 }

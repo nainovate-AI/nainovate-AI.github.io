@@ -189,7 +189,7 @@ export function DemoGateModal({ open, onClose, onSuccess }: Props) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 text-fg-muted hover:text-fg-strong transition-colors z-10"
+          className="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-fg-muted hover:text-fg-strong hover:bg-surface-hover transition-colors z-10"
           aria-label="Close"
         >
           <X className="w-5 h-5" />

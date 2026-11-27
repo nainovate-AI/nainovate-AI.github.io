@@ -5,8 +5,16 @@ import { CustomCursor } from '@/components/ui/CustomCursor';
 import { DemoGuard } from '@/components/ui/DemoGuard';
 
 export const metadata: Metadata = {
-  title: 'Building Permits Portal - Interactive Demo | Nainovate',
-  description: 'Experience the GenX platform with conversational AI, analytics dashboard, and workflow automation.',
+  metadataBase: new URL('https://www.nainovate.ai'),
+  title: 'Nainovate interactive demo',
+  description: 'See Nia at work: ask questions, read dashboards and follow every decision in the trace. Demo with fictional data.',
+  openGraph: {
+    siteName: 'Nainovate',
+    title: 'Nainovate interactive demo',
+    description: 'See Nia at work: ask questions, read dashboards and follow every decision in the trace. Demo with fictional data.',
+    images: ['/images/og-home.jpg'],
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

@@ -1,10 +1,18 @@
 import { Metadata } from 'next';
 import AIAgentClient from '@/components/pages/AIAgentClient';
 
+const DESCRIPTION =
+  'The AI agent answers from documents, records and policies, with sources, and hands off to a person when it cannot. Anything that changes data waits for approval.';
+
 export const metadata: Metadata = {
-  title: 'AI Agent — Ask inside Incident Management Tool | Nainovate Decision Intelligence',
-  description: 'Customer-facing AI Agent inside Incident Management Tool. Four canonical scenarios: doc-based, known issue, new bug, feature request. L1 deflection without a human.',
-  keywords: 'AI agent, Incident Management Tool, L1 deflection, customer support AI, ticket automation',
+  title: 'Ask and search: the AI agent',
+  description: DESCRIPTION,
+  alternates: { canonical: '/decision-intelligence/ai-agent' },
+  openGraph: {
+    title: 'Ask and search: the AI agent',
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
+  },
 };
 
 export default function AIAgentPage() {

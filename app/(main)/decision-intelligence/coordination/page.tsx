@@ -1,10 +1,18 @@
 import { Metadata } from 'next';
 import CoordinationClient from '@/components/pages/CoordinationClient';
 
+const DESCRIPTION =
+  'When one team spots a problem, every team that must act sees it: cross-team initiatives with owners, milestones and progress, linked to the signal that started them.';
+
 export const metadata: Metadata = {
-  title: 'Coordination Center — Cross-team initiatives | Nainovate',
-  description: 'Support → CSM → Sales → Delivery. One shared surface where four lenses converge on the same customer.',
-  keywords: 'coordination, cross-team, customer 360, account view, initiatives',
+  title: 'Coordination Center',
+  description: DESCRIPTION,
+  alternates: { canonical: '/decision-intelligence/coordination' },
+  openGraph: {
+    title: 'Coordination Center',
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
+  },
 };
 
 export default function CoordinationPage() {

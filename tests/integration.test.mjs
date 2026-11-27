@@ -113,9 +113,12 @@ test('app/sitemap.ts exists and defines default export', () => {
 });
 
 // ── Error boundary ──────────────────────────────────────────────────
-test('app/error.tsx and app/not-found.tsx exist (Next.js required)', () => {
-  assert.ok(existsSync(join(APP, 'error.tsx')), 'app/error.tsx missing');
-  assert.ok(existsSync(join(APP, 'not-found.tsx')), 'app/not-found.tsx missing');
+// The site has two root layouts ((main) and (demo)), so its error and 404
+// pages are Next's global ones (global-not-found needs experimental.globalNotFound).
+test('the site has an error page and a not-found page', () => {
+  const has = (...names) => names.some((n) => existsSync(join(APP, n)));
+  assert.ok(has('error.tsx', 'global-error.tsx'), 'app/error.tsx or app/global-error.tsx missing');
+  assert.ok(has('not-found.tsx', 'global-not-found.tsx'), 'app/not-found.tsx or app/global-not-found.tsx missing');
 });
 
 // ── Header nav integrity ────────────────────────────────────────────

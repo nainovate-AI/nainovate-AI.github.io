@@ -1,77 +1,18 @@
 {
   "timeline": [
-    {
-      "t": "05:45",
-      "who": "End User · Customer",
-      "what": "Files ticket FD-2104 from Account A portal. Product X sync hangs. 12MB of evidence stuck."
-    },
-    {
-      "t": "05:45",
-      "who": "Nia · AI Agent (in Incident Management Tool portal)",
-      "what": "Classifies novelty 0.87. No KB match. No known incident. Escalation path chosen. Replies to End User with expected timeline."
-    },
-    {
-      "t": "05:47",
-      "who": "Nia · Watchlists",
-      "what": "wl_001 fires — 3 sync tickets from Account A in 24h, compliance evidence at risk. Confidence 1.0."
-    },
-    {
-      "t": "05:47",
-      "who": "Nia · Recommendation rec_002",
-      "what": "Drafts P0 escalation + CSM notify + portal banner. Auto-approved per Support Head policy."
-    },
-    {
-      "t": "05:47",
-      "who": "Nia · Workflow wf_001",
-      "what": "6 steps dispatched: ENG-4412 created, Consultant 1 assigned, Chat posted, Persona 1 (CSM) notified, banner up, KB queued. 1.42 seconds."
-    },
-    {
-      "t": "05:48",
-      "who": "Consultant 1 · L2 Engineer",
-      "what": "Opens ENG-4412 with full context: ticket, telemetry, related tickets, evidence rows. Starts investigation."
-    },
-    {
-      "t": "05:49",
-      "who": "Persona 1 · CSM",
-      "what": "Notified. Sees Account A health drop 42→35. Adds to today's check-ins. Opens INIT-2104 coordination."
-    },
-    {
-      "t": "11:30",
-      "who": "Consultant 1",
-      "what": "Root cause: sync retry backoff bug. Hotfix v3.8.3 in QA."
-    },
-    {
-      "t": "2026-07-10",
-      "who": "Support Head dashboard",
-      "what": "Reopen pattern spotted across 3 Account A tickets → same root cause. wl_001 marked resolved. Trace closed."
-    }
+    { "t": "06:40", "who": "Watchlist", "what": "Raises a signal: refrigerated truck R-14 is at 9 °C, against a 5 °C limit, on shipment SH-2104 to Harbour Mart. Dispatch is told." },
+    { "t": "06:52", "who": "Dispatch lead", "what": "Priya S. approves the re-route to North DC and the quality hold. The customer service desk sees SH-2104 marked as on hold, with the reason." },
+    { "t": "07:08", "who": "Customer", "what": "A Harbour Mart store manager calls: the morning dairy delivery has not arrived, and the driver said the truck was warm." },
+    { "t": "07:10", "who": "AI agent", "what": "Matches the call to SH-2104 and drafts a reply from the shipment record and the temperature-hold policy, with both as sources." },
+    { "t": "07:10", "who": "Customer service lead", "what": "Nisha P. checks the draft and sends it. Meera K., the account manager for Harbour Mart, sees the call in the coordinated response." },
+    { "t": "09:30", "who": "Customer service agent", "what": "Two more Harbour Mart stores on the same route call. The agent recognises the same shipment and drafts the same answer; the agent on the desk sends it." },
+    { "t": "12:40", "who": "Customer service agent", "what": "The replacement arrives on truck R-09. The agent drafts a confirmation for each store, and a person sends them." },
+    { "t": "Next week", "who": "Customer service lead", "what": "The dashboard shows three warm-delivery complaints this month, all traced to truck R-14, whose door seal has been replaced (MT-338). The watchlist signal is closed and the full trace is kept." }
   ],
-  "personas": [
-    {
-      "who": "Customer (in Incident Management Tool portal)",
-      "surface": "Embedded AI Agent only. Never leaves the portal.",
-      "what": "Deflects doc-based + known-issue questions. Escalates new bugs. Routes feature requests."
-    },
-    {
-      "who": "L1 / L2 Agent (Incident Management Tool agent UI)",
-      "surface": "Ticket-sidebar Co-Pilot.",
-      "what": "Ticket summary. Similar-ticket pills. KB references. Draft reply. One-click escalate."
-    },
-    {
-      "who": "Support Lead / Head (Nia native)",
-      "surface": "Dashboards, watchlists, trace, coordination.",
-      "what": "Reopen patterns. Root cause. Team load. Deflection rate. MTTR. Decision policy tuning."
-    },
-    {
-      "who": "Knowledge Manager (Nia native)",
-      "surface": "KB queue, governance.",
-      "what": "Post-mortem draft queue from workflows. KB gaps auto-surfaced from novelty scores."
-    }
-  ],
-  "metrics": [
-    { "label": "L1 deflection rate", "value": "41%" },
-    { "label": "MTTR", "value": "4.1h", "sub": "from 8.4h" },
-    { "label": "Reopen rate", "value": "6%", "sub": "from 18%" },
-    { "label": "Root causes surfaced", "value": "3", "sub": "per week" }
+  "roles": [
+    { "who": "Customer service agent", "surface": "The caller’s order and delivery status, the matching policy and a draft reply with sources. A person sends every reply. One step to hand over." },
+    { "who": "Customer service lead", "surface": "Dashboards and watchlists for repeat complaints, root causes and team load. Checks sensitive replies, such as allergen answers, and sees the trace of each one." },
+    { "who": "Knowledge manager", "surface": "A queue of questions with no matching policy or product sheet, so gaps in the documents show up as they happen." },
+    { "who": "Account manager", "surface": "Complaints from their key accounts the same morning, through the Coordination Center." }
   ]
 }

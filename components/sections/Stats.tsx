@@ -11,10 +11,10 @@ import { CountUp } from '@/components/ui/motion/CountUp';
 type Headline = { number: number; label: string; sub: string; suffix?: string; accent?: 'violet' | 'cyan' | 'pink' | 'emerald' };
 
 const headline: Headline[] = [
-  { number: 12, label: 'Design Partners', sub: 'Enterprise engagements', accent: 'violet' },
-  { number: 3, label: 'Active Pilots', sub: 'Cross-functional deployments', accent: 'cyan' },
-  { number: 1, label: 'LOI Signed', sub: 'Vista Equity portfolio company', accent: 'pink' },
-  { number: 85, suffix: '%', label: 'Signal Detection', sub: 'Accuracy in pilot data', accent: 'emerald' },
+  { number: 4, label: 'Languages', sub: 'English, Hindi, Telugu, Arabic', accent: 'violet' },
+  { number: 4, label: 'Ways to Deploy', sub: 'SaaS, single-tenant, on-premises, your own models', accent: 'cyan' },
+  { number: 100, suffix: '%', label: 'Data Changes Approved', sub: 'Every action that changes data waits for a person', accent: 'pink' },
+  { number: 100, suffix: '%', label: 'Actions Traced', sub: 'Every answer, action and approval recorded', accent: 'emerald' },
 ];
 
 const accentGradient = {
@@ -32,28 +32,27 @@ export function Stats() {
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-20 md:mb-28">
           <div className="lg:col-span-6">
             <Reveal>
-              <Eyebrow tone="muted" withDot className="mb-6">Traction</Eyebrow>
+              <Eyebrow tone="muted" withDot className="mb-6">Today</Eyebrow>
             </Reveal>
             <SplitLines className="text-h2 leading-[1.1]">
               <motion.span
                 className="block overflow-hidden line-crop-safe"
                 variants={{ hidden: { opacity: 0, y: '110%' }, visible: { opacity: 1, y: '0%', transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } } }}
               >
-                <span className="block text-fg-strong">Early</span>
+                <span className="block text-fg-strong">What it does</span>
               </motion.span>
               <motion.span
                 className="block overflow-hidden line-crop-safe"
                 variants={{ hidden: { opacity: 0, y: '110%' }, visible: { opacity: 1, y: '0%', transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } } }}
               >
-                <span className="block text-gradient-aurora">validation.</span>
+                <span className="block text-gradient-aurora">today.</span>
               </motion.span>
             </SplitLines>
           </div>
           <div className="lg:col-span-5 lg:col-start-8 flex items-end">
             <Reveal delay={0.15}>
               <p className="text-body-lg text-fg-mid leading-relaxed">
-                Validated across enterprise pilots. First LOI signed. Cross-functional
-                decision intelligence in production.
+                Only what the product does today.
               </p>
             </Reveal>
           </div>

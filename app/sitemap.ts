@@ -18,10 +18,12 @@ const routes: Array<{ path: string; priority: number; changeFrequency: 'daily' |
   { path: 'platform', priority: 0.9, changeFrequency: 'weekly' },
   { path: 'decision-intelligence', priority: 0.9, changeFrequency: 'weekly' },
   { path: 'solutions', priority: 0.9, changeFrequency: 'weekly' },
+  { path: 'faq', priority: 0.7, changeFrequency: 'monthly' },
 
   // Platform sub-pages
   { path: 'platform/core', priority: 0.8, changeFrequency: 'monthly' },
   { path: 'platform/nia', priority: 0.8, changeFrequency: 'monthly' },
+  { path: 'how-we-work', priority: 0.8, changeFrequency: 'monthly' },
   { path: 'platform/flow', priority: 0.8, changeFrequency: 'monthly' },
   { path: 'platform/ai-engineering-tools', priority: 0.7, changeFrequency: 'monthly' },
   { path: 'platform/search-data-ai', priority: 0.7, changeFrequency: 'monthly' },
@@ -47,6 +49,7 @@ const routes: Array<{ path: string; priority: number; changeFrequency: 'daily' |
   // Marketing / trust
   { path: 'about', priority: 0.6, changeFrequency: 'monthly' },
   { path: 'teams', priority: 0.6, changeFrequency: 'monthly' },
+  { path: 'investors', priority: 0.6, changeFrequency: 'monthly' },
   { path: 'contact', priority: 0.6, changeFrequency: 'monthly' },
   { path: 'ai-center-of-excellence', priority: 0.6, changeFrequency: 'monthly' },
 
@@ -55,14 +58,15 @@ const routes: Array<{ path: string; priority: number; changeFrequency: 'daily' |
   { path: 'ai-implementation-index', priority: 0.7, changeFrequency: 'monthly' },
   { path: 'ai-readiness-report-2025', priority: 0.7, changeFrequency: 'monthly' },
 
-  // Demo entry (gated behind form — still crawlable for organic SEO)
-  { path: 'demo', priority: 0.5, changeFrequency: 'monthly' },
+  // Demo pages are noindex (app/(demo)), so they stay out of the sitemap:
+  // listing a noindex page is reported as an error by search consoles.
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return routes.map(({ path, priority, changeFrequency }) => ({
-    url: path ? `${BASE_URL}/${path}` : BASE_URL,
+    // trailingSlash: true in next.config — match the canonical URLs exactly.
+    url: path ? `${BASE_URL}/${path}/` : `${BASE_URL}/`,
     lastModified,
     changeFrequency,
     priority,

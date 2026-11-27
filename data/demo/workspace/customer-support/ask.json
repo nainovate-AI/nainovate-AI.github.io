@@ -1,98 +1,101 @@
 {
   "seed": {
-    "question": "Which tickets need my attention right now?",
-    "timestamp": "11:47 AM",
+    "question": "Which customer calls need my attention right now?",
+    "timestamp": "9:15 AM",
     "direct": {
-      "headline": "4 P0/P1 tickets are active; 2 are at SLA risk in the next hour.",
-      "sub": "Contoso Ltd FD-2104 is the most urgent. Auto-escalation ready."
+      "headline": "26 calls are open; 4 Harbour Mart stores are asking about SH-2104 and need a reply within the hour.",
+      "sub": "Replies are drafted from the delivery record and our credit policy. You review and send each one."
     },
     "insights": [
-      { "label": "Open P0/P1", "value": "4", "delta": "↑ 1 vs last 7 days" },
-      { "label": "SLA at risk", "value": "2", "delta": "↑ 1 vs last 7 days" },
-      { "label": "Avg MTTR", "value": "4.1h", "delta": "↓ 4.3h vs last 30 days" },
-      { "label": "AI deflection", "value": "41%", "delta": "↑ 6% vs last 30 days" }
+      { "label": "Open calls", "value": "26", "delta": "↑ 5 vs yesterday" },
+      { "label": "Due within 1 hour", "value": "4", "delta": "All Harbour Mart" },
+      { "label": "Avg time to reply", "value": "2.4h", "delta": "↓ 1.1h vs last 30 days" },
+      { "label": "Answered same day", "value": "88%", "delta": "↑ 6 pts vs last 30 days" }
     ],
     "table": [
-      { "code": "NI", "name": "Contoso Ltd — FD-2104", "health": 35, "risk": "P0", "arr": "$450K acct", "factors": ["sync hang", "novelty 0.87"], "owner": "Consultant 1" },
-      { "code": "CL", "name": "Fabrikam Inc — FD-2112", "health": 45, "risk": "P1 Reopen", "arr": "$320K acct", "factors": ["export bug"], "owner": "Jordan Chen" },
-      { "code": "FM", "name": "Adventure Works — FD-2108", "health": 58, "risk": "P2", "arr": "$230K acct", "factors": ["PDF layout"], "owner": "Jordan Chen" },
-      { "code": "TT", "name": "Wingtip Toys — FD-2115", "health": 62, "risk": "P2", "arr": "$280K acct", "factors": ["login flow"], "owner": "Consultant 2" },
-      { "code": "IL", "name": "Proseware Systems — FD-2105", "health": 42, "risk": "P1", "arr": "$310K acct", "factors": ["vendor API"], "owner": "Consultant 1" }
+      { "code": "HM", "name": "Harbour Mart — 4 store calls", "health": 35, "risk": "Urgent", "arr": "₹42 cr/yr", "factors": ["SH-2104", "Credit question"], "owner": "Nisha P." },
+      { "code": "GG", "name": "Greenleaf Grocers — short delivery", "health": 42, "risk": "High", "arr": "₹4.2 cr/yr", "factors": ["6 cases short"], "owner": "Nisha P." },
+      { "code": "MF", "name": "Metro Fresh — late delivery", "health": 47, "risk": "Repeat", "arr": "₹2.7 cr/yr", "factors": ["2nd late this week"], "owner": "Nisha P." },
+      { "code": "CC", "name": "Coastline Cafés — delivery window", "health": 48, "risk": "Medium", "arr": "₹1.8 cr/yr", "factors": ["Repeat question"], "owner": "Nisha P." },
+      { "code": "SH", "name": "Sunrise Hotels — invoice query", "health": 45, "risk": "Low", "arr": "₹3.1 cr/yr", "factors": ["Price check"], "owner": "Nisha P." }
     ],
     "reasoning": {
-      "summary": "Ranked by SLA urgency, priority, ticket age, and customer health signals.",
-      "factors": ["SLA remaining", "Priority", "Reopen count", "Account health", "Novelty score"]
+      "summary": "Ranked by time waiting, customer size, how serious the delivery problem is, and repeat calls.",
+      "factors": ["Time waiting", "Customer size", "Issue severity", "Repeat calls", "Linked shipment"]
     },
-    "followups": ["Show me the FD-2104 details", "What deflection was possible?", "Route to L2", "Draft KB article for FD-2112"],
+    "followups": ["Show the SH-2104 calls", "Which questions repeat most?", "Draft a reply for Greenleaf Grocers", "Compare with last month"],
     "keyInsightsRail": [
-      { "icon": "⚠", "label": "Open P0/P1", "value": "4", "delta": "↑ 1 vs last 7 days" },
-      { "icon": "◷", "label": "SLA at risk", "value": "2", "delta": "↑ 1 vs last 7 days" },
-      { "icon": "⇗", "label": "Avg MTTR", "value": "4.1h", "delta": "↓ 4.3h vs last 30 days" },
-      { "icon": "$", "label": "AI deflection", "value": "41%", "delta": "↑ 6% vs last 30 days" }
+      { "icon": "⚠", "label": "Open calls", "value": "26", "delta": "↑ 5 vs yesterday" },
+      { "icon": "◷", "label": "Due within 1 hour", "value": "4", "delta": "All Harbour Mart" },
+      { "icon": "⇗", "label": "Avg time to reply", "value": "2.4h", "delta": "↓ 1.1h vs last 30 days" },
+      { "icon": "✓", "label": "Answered same day", "value": "88%", "delta": "↑ 6 pts vs last 30 days" }
     ],
     "recommendedActions": [
-      { "title": "Escalate FD-2104 to sync module owner", "sub": "Novelty 0.87 + no KB match. Auto-approve per policy.", "priority": "high" },
-      { "title": "Notify CSM Alex Morgan (Contoso Ltd)", "sub": "Health score at 35. Customer briefing needed.", "priority": "high" },
-      { "title": "Draft KB article for reopen pattern", "sub": "3 similar reopens in 30d. Content gap identified.", "priority": "medium" }
+      { "title": "Send SH-2104 replies to Harbour Mart stores", "sub": "Drafts ready from the delivery record and credit note CN-0912. You review and send.", "priority": "high" },
+      { "title": "Approve credit for Greenleaf Grocers", "sub": "6 cases of yoghurt confirmed short in the Riverside DC pick check.", "priority": "high" },
+      { "title": "Update the delivery-window reply", "sub": "9 similar calls in 30 days. Policy answer drafted.", "priority": "medium" }
     ]
   },
   "bank": [
     {
-      "question": "Show me FD-2104 details",
+      "question": "Show the SH-2104 calls",
       "direct": {
-        "headline": "FD-2104: Contoso Ltd Product X sync hang, P0, novelty 0.87.",
-        "sub": "No KB match. Auto-escalated to sync module owner (Consultant 1). Trace: trace_acme_p0_2104."
+        "headline": "4 Harbour Mart stores have called back about the SH-2104 dairy delivery.",
+        "sub": "Truck R-14 ran at 9 °C on Day 1. The load was re-routed to North DC at 06:52 and the replacement arrived at 12:40 on truck R-09."
       },
       "bullets": [
-        "Customer: End User · Contoso Ltd",
-        "Started: 05:45 AM — sync hangs at 87%, 12MB stuck",
-        "Confidence: 0.87 novelty · 0.91 escalation confidence",
-        "Actions: Issue Tracker ENG-4412 opened, Alex Morgan (CSM) notified, portal banner up, KB draft queued",
-        "Total workflow time: 1.42s"
+        "Stores calling: 4 (store complaints rose from 2 to 9 last week)",
+        "Main questions: credit for written-off stock, and whether it will happen again",
+        "Draft reply: what happened, credit note CN-0912, and the R-14 door-seal fix (MT-338)",
+        "First notice went out on Day 1 at 07:10, sent by Nisha P.",
+        "Status: drafts ready, waiting for Nisha P. to send"
       ],
-      "followups": ["Show me the full trace", "What deflection was possible?", "Route to L2"]
+      "followups": ["Which questions repeat most?", "Draft a reply for Greenleaf Grocers", "Compare with last month"]
     },
     {
-      "question": "What tickets can we deflect?",
+      "question": "Which questions repeat most?",
       "direct": {
-        "headline": "41% of L1 volume is deflectable this week — 12 KB matches + 3 known incidents.",
-        "sub": "Top deflection candidates: PDF export, login issues, Product X sync FAQ."
+        "headline": "Late-delivery questions repeat most: 462 of 1,284 calls in 30 days.",
+        "sub": "A clear delivery-window answer for cafés would remove about 9 calls a month."
       },
       "bullets": [
-        "Docs-solution deflection: 42% (last 7d)",
-        "Known-issue deflection: 34%",
-        "Feature-request routing: 100% (10 items)",
-        "Reopen prevention: 3 patterns identified for KB"
+        "Late delivery: 462 (36%)",
+        "Short or wrong items: 398 (31%)",
+        "Billing and credit: 257 (20%)",
+        "Warm or damaged: 167 (13%)",
+        "Suggested: publish the delivery-window answer for cafés (9 repeats)"
       ],
-      "followups": ["Which product needs a KB update?", "Show reopen patterns", "Show me FD-2104 details"]
+      "followups": ["Show the SH-2104 calls", "Draft a reply for Greenleaf Grocers", "Compare with last month"]
     },
     {
-      "question": "Show me reopen patterns",
+      "question": "Draft a reply for Greenleaf Grocers",
       "direct": {
-        "headline": "3 reopen patterns identified in the last 30 days — all fixable via KB updates.",
-        "sub": "Product X sync reopens (3), export layout reopens (2), login flow reopens (2)."
+        "headline": "Draft ready: credit for 6 short cases of yoghurt, ₹38,400.",
+        "sub": "Built from the Riverside DC pick record and our short-delivery credit policy. Not sent yet; you review and send."
       },
       "bullets": [
-        "Pattern 1: Product X sync — 3 reopens, KB gap",
-        "Pattern 2: PDF export layout — 2 reopens, workaround exists",
-        "Pattern 3: Login flow SSO — 2 reopens, config issue",
-        "Recommended: draft 3 KB articles, notify affected accounts"
+        "Order: Greenleaf Grocers, delivered yesterday from Riverside DC",
+        "Short: 6 cases of yoghurt (pick check confirms)",
+        "Policy: credit within 48 hours for confirmed short items",
+        "Credit: ₹38,400 — needs your approval",
+        "Tone: apology plus the next delivery slot"
       ],
-      "followups": ["Draft KB article for FD-2112", "Which product needs a KB update?", "What tickets can we deflect?"]
+      "followups": ["Show the SH-2104 calls", "Which questions repeat most?", "Compare with last month"]
     },
     {
-      "question": "Which product needs a KB update?",
+      "question": "Compare with last month",
       "direct": {
-        "headline": "Product X has the highest KB gap — 3 reopen patterns + 1 novel escalation this week.",
-        "sub": "Recommend prioritizing Product X Sync + Export documentation refresh."
+        "headline": "Calls down 4%; same-day answers up 6 points.",
+        "sub": "Warm or damaged calls went up, mostly linked to truck R-14."
       },
       "bullets": [
-        "Product X: 3 KB gaps, 8 similar tickets",
-        "Product Y: 1 KB gap, 2 similar tickets",
-        "Product Z: no gaps this week",
-        "Owner suggestion: Jordan Chen + Consultant 1"
+        "Customer calls: 1,338 → 1,284",
+        "Answered same day: 82% → 88%",
+        "Avg time to reply: 3.5h → 2.4h",
+        "Repeat calls: 8% → 6%",
+        "Warm or damaged: 141 → 167 (linked to truck R-14)"
       ],
-      "followups": ["Show reopen patterns", "Draft KB article for FD-2112", "What tickets can we deflect?"]
+      "followups": ["Show the SH-2104 calls", "Which questions repeat most?", "Which customer calls need my attention right now?"]
     }
   ]
 }

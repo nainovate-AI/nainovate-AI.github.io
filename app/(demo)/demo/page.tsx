@@ -3,7 +3,7 @@ import DemoChooserClient from '@/components/pages/DemoChooserClient';
 
 export const metadata: Metadata = {
   title: 'Choose a Demo',
-  description: 'Pick a lens to explore: Public Sector Operations or Enterprise Decision NIA.',
+  description: 'Pick a lens to explore: Public Sector Operations or Nia for enterprises.',
   robots: { index: false, follow: false },
 };
 

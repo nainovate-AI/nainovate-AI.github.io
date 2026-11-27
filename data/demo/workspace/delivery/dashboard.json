@@ -1,22 +1,23 @@
 {
   "kpis": [
-    { "label": "Active projects", "value": "8", "delta": "stable", "tone": "neutral" },
-    { "label": "At risk", "value": "3", "delta": "↑ 1 vs last 30d", "tone": "down" },
-    { "label": "On track", "value": "5", "delta": "↑ 1 vs last 30d", "tone": "up" },
-    { "label": "Rescues active", "value": "2", "delta": "Contoso Ltd + Proseware Systems", "tone": "neutral" },
-    { "label": "Avg utilization", "value": "92%", "delta": "↓ 3 pts vs last 30d", "tone": "up" },
-    { "label": "Milestones 30d", "value": "8", "delta": "2 at risk", "tone": "down" }
+    { "label": "Deliveries (30d)", "value": "5,412", "delta": "↑ 4% vs last 30 days", "tone": "up" },
+    { "label": "On time, in full", "value": "93%", "delta": "↓ 2 pts vs last 30 days", "tone": "down" },
+    { "label": "Warm-truck alerts (30d)", "value": "3", "delta": "All on R-14", "tone": "down" },
+    { "label": "Trucks available", "value": "43 of 44", "delta": "R-14 in repair", "tone": "neutral" },
+    { "label": "Drivers rostered", "value": "96%", "delta": "↓ from 112% after rebalance", "tone": "up" },
+    { "label": "North DC truck slots", "value": "4 short", "delta": "For 12 new stores", "tone": "down" }
   ],
   "distribution": [
-    { "label": "Green", "value": 62, "count": 5, "color": "var(--gd-success)" },
-    { "label": "Yellow", "value": 25, "count": 2, "color": "var(--gd-warning)" },
-    { "label": "Red", "value": 13, "count": 1, "color": "var(--gd-danger)" }
+    { "label": "On time, in full", "value": 93.0, "count": 5033, "color": "var(--gd-success)" },
+    { "label": "Late", "value": 5.1, "count": 279, "color": "var(--gd-warning)" },
+    { "label": "Short", "value": 1.8, "count": 97, "color": "var(--gd-primary)" },
+    { "label": "Warm", "value": 0.1, "count": 3, "color": "var(--gd-danger)" }
   ],
   "atRisk": [
-    { "code": "NI", "name": "Contoso Ltd Phase 2", "health": 42, "risk": "M3 slip", "trend": "down" },
-    { "code": "IL", "name": "Proseware Systems Pilot", "health": 38, "risk": "4 P1 open", "trend": "down" },
-    { "code": "UG", "name": "Northwind Traders Discovery", "health": 65, "risk": "On track", "trend": "flat" },
-    { "code": "SI", "name": "Blue Yonder Config", "health": 72, "risk": "clean", "trend": "up" },
-    { "code": "AW", "name": "Tailspin Toys", "health": 80, "risk": "clean", "trend": "up" }
+    { "code": "R14", "name": "Truck R-14", "health": 31, "risk": "Door seal · MT-338", "trend": "down" },
+    { "code": "HM", "name": "Harbour Mart route", "health": 54, "risk": "3 late or warm", "trend": "down" },
+    { "code": "RD", "name": "Riverside DC", "health": 58, "risk": "94% full", "trend": "down" },
+    { "code": "NS", "name": "New-store rollout", "health": 66, "risk": "4 truck slots short", "trend": "flat" },
+    { "code": "ND", "name": "North DC", "health": 72, "risk": "Room for 400 pallets", "trend": "up" }
   ]
 }

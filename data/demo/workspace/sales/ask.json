@@ -1,101 +1,100 @@
 {
   "seed": {
     "question": "Which deals should I focus on today?",
-    "timestamp": "11:47 AM",
+    "timestamp": "9:15 AM",
     "direct": {
-      "headline": "2 deals need immediate attention out of 5 in flight.",
-      "sub": "Contoso Ltd expansion at risk. Fabrikam Inc renewal ready to send."
+      "headline": "2 of 5 deals need attention today.",
+      "sub": "Hold the Harbour Mart 12-store pitch until SH-2104 is closed. Lakeside Markets proposal is ready to send."
     },
     "insights": [
-      { "label": "Q3 pipeline", "value": "$2.9M", "delta": "↑ 12% vs Q2" },
-      { "label": "Weighted", "value": "$1.7M", "delta": "↑ 8%" },
-      { "label": "At-risk deals", "value": "2", "delta": "↑ 1" },
-      { "label": "Win rate", "value": "38%", "delta": "↑ 4 pts" }
+      { "label": "Pipeline (yearly value)", "value": "₹12.4 cr", "delta": "↑ 12% vs last quarter" },
+      { "label": "Weighted", "value": "₹6.9 cr", "delta": "↑ 8% vs last 30 days" },
+      { "label": "At-risk deals", "value": "2", "delta": "↑ 1 vs last 30 days" },
+      { "label": "Win rate", "value": "38%", "delta": "↑ 4 pts vs last quarter" }
     ],
     "table": [
-      { "code": "NI", "name": "Contoso Ltd — Expansion", "health": 35, "risk": "Delay", "arr": "$480K", "factors": ["Health 35", "FD-2104 P0"], "owner": "Riley Patel" },
-      { "code": "CL", "name": "Fabrikam Inc — Renewal", "health": 68, "risk": "Send", "arr": "$820K", "factors": ["FR-338 packaged"], "owner": "Riley Patel" },
-      { "code": "IL", "name": "Proseware Systems — Expansion", "health": 42, "risk": "Hold", "arr": "$310K", "factors": ["Delivery slip"], "owner": "Consultant 3" },
-      { "code": "UG", "name": "Northwind Traders — Renewal", "health": 62, "risk": "Discovery", "arr": "$540K", "factors": ["New champion"], "owner": "Riley Patel" },
-      { "code": "WI", "name": "Trey Research — New logo", "health": 78, "risk": "Fast-track", "arr": "$720K", "factors": ["Pilot success"], "owner": "AE 2" }
+      { "code": "HM", "name": "Harbour Mart — 12 new stores", "health": 35, "risk": "Hold", "arr": "₹8.4 cr/yr", "factors": ["SH-2104 open", "Renewal in 5 months"], "owner": "Vikram T." },
+      { "code": "LM", "name": "Lakeside Markets — new account", "health": 74, "risk": "Send", "arr": "₹1.4 cr/yr", "factors": ["Trial orders on time"], "owner": "Vikram T." },
+      { "code": "BR", "name": "Bayview Restaurants — renewal", "health": 49, "risk": "At risk", "arr": "₹0.6 cr/yr", "factors": ["2 late deliveries"], "owner": "Vikram T." },
+      { "code": "SH", "name": "Sunrise Hotels — 4 hotels", "health": 45, "risk": "Discovery", "arr": "₹0.9 cr/yr", "factors": ["New buyer"], "owner": "Vikram T." },
+      { "code": "OL", "name": "Orchard Lane Stores — frozen range", "health": 70, "risk": "Fast-track", "arr": "₹1.1 cr/yr", "factors": ["Freezer space added"], "owner": "Vikram T." }
     ],
     "reasoning": {
-      "summary": "Ranked by deal size × win probability × time to close × account health signals.",
-      "factors": ["Deal size", "Health score", "Time to close", "FR alignment", "Champion strength"]
+      "summary": "Ranked by deal value × chance of winning × time to close × our delivery record with the customer.",
+      "factors": ["Deal value", "Delivery record", "Time to close", "Account health", "Buyer contact"]
     },
-    "followups": ["Delay Contoso Ltd pitch — draft messaging", "Fabrikam Inc proposal — final review", "Northwind Traders champion — Social Signal signals", "Q3 forecast update"],
+    "followups": ["Why hold the Harbour Mart pitch?", "Lakeside Markets proposal status", "Who is the new buyer at Sunrise Hotels?", "Show this quarter's forecast"],
     "keyInsightsRail": [
-      { "icon": "⇗", "label": "Q3 pipeline", "value": "$2.9M", "delta": "↑ 12% vs Q2" },
-      { "icon": "$", "label": "Weighted", "value": "$1.7M", "delta": "↑ 8%" },
-      { "icon": "⚠", "label": "At-risk deals", "value": "2", "delta": "↑ 1" },
-      { "icon": "◷", "label": "Win rate", "value": "38%", "delta": "↑ 4 pts" }
+      { "icon": "⇗", "label": "Pipeline (yearly value)", "value": "₹12.4 cr", "delta": "↑ 12% vs last quarter" },
+      { "icon": "₹", "label": "Weighted", "value": "₹6.9 cr", "delta": "↑ 8% vs last 30 days" },
+      { "icon": "⚠", "label": "At-risk deals", "value": "2", "delta": "↑ 1 vs last 30 days" },
+      { "icon": "◷", "label": "Win rate", "value": "38%", "delta": "↑ 4 pts vs last quarter" }
     ],
     "recommendedActions": [
-      { "title": "Delay Contoso Ltd expansion 30 days", "sub": "FD-2104 P0 active. Trust-first play.", "priority": "high" },
-      { "title": "Send Fabrikam Inc renewal proposal", "sub": "FR-338 timeline included. Ready to close.", "priority": "high" },
-      { "title": "Warm new Northwind Traders champion", "sub": "Prior champion left; new hire promoted internally.", "priority": "medium" }
+      { "title": "Hold the Harbour Mart 12-store pitch", "sub": "SH-2104 still open; 3 late or warm deliveries this month. Pitch after the R-14 fix is confirmed.", "priority": "high" },
+      { "title": "Send the Lakeside Markets proposal", "sub": "All 14 trial orders delivered on time and in full.", "priority": "high" },
+      { "title": "Meet Sunrise Hotels's new buyer", "sub": "New purchasing head started this month.", "priority": "medium" }
     ]
   },
   "bank": [
     {
-      "question": "Show Q3 forecast",
+      "question": "Show this quarter's forecast",
       "direct": {
-        "headline": "Q3 pipeline $2.9M, weighted $1.7M — 2 deals at risk.",
-        "sub": "Contoso Ltd expansion delayed 30d. Fabrikam Inc renewal ready to close. Trey Research fast-track."
+        "headline": "Pipeline ₹12.4 crore a year, weighted ₹6.9 crore; 2 deals at risk.",
+        "sub": "Harbour Mart expansion on hold until SH-2104 is closed. Lakeside Markets ready to close."
       },
       "bullets": [
-        "Total pipeline: $2.9M (↑ 12% vs Q2)",
-        "Weighted: $1.7M",
+        "Pipeline: ₹12.4 cr/yr (↑ 12% vs last quarter)",
+        "Weighted: ₹6.9 cr/yr",
         "Deals in flight: 5",
-        "At-risk: 2 (Contoso Ltd, Proseware Systems)",
-        "Ready to close this month: $820K (Fabrikam Inc renewal)"
+        "At risk: 2 (Harbour Mart expansion, Bayview Restaurants renewal)",
+        "Ready to close this month: ₹1.4 cr/yr (Lakeside Markets)"
       ],
-      "followups": ["What is Fabrikam Inc deal status?", "Where should I focus this week?", "Which champion left?"]
+      "followups": ["Lakeside Markets proposal status", "Why hold the Harbour Mart pitch?", "Who is the new buyer at Sunrise Hotels?"]
     },
     {
-      "question": "What is Fabrikam Inc deal status?",
+      "question": "Lakeside Markets proposal status",
       "direct": {
-        "headline": "Fabrikam Inc renewal in negotiation — $820K, likely close in 2 weeks.",
-        "sub": "FR-338 timeline packaged into proposal. Health 68. Champion strong."
+        "headline": "Lakeside Markets proposal is ready: ₹1.4 crore a year, likely to close in 2 weeks.",
+        "sub": "14 trial orders, all on time and in full. Health 74."
       },
       "bullets": [
-        "Stage: Negotiation",
-        "ARR: $820K",
-        "Health: 68 (stable)",
-        "Champion: Buyer (procurement)",
-        "Next step: send final proposal"
+        "Stage: proposal",
+        "Yearly value: ₹1.4 cr",
+        "Stores: 8",
+        "Buyer: head of fresh and frozen",
+        "Next step: Vikram T. approves and sends"
       ],
-      "followups": ["Show Q3 forecast", "Where should I focus this week?", "Which champion left?"]
+      "followups": ["Show this quarter's forecast", "Why hold the Harbour Mart pitch?", "Who is the new buyer at Sunrise Hotels?"]
     },
     {
-      "question": "Which champion left?",
+      "question": "Who is the new buyer at Sunrise Hotels?",
       "direct": {
-        "headline": "Northwind Traders — prior champion left (Social Signal signal).",
-        "sub": "New champion promoted internally. Warmup workflow started."
+        "headline": "Sunrise Hotels has a new purchasing head who started this month.",
+        "sub": "Introduction meeting booked. The deal is ₹0.9 crore a year for 4 hotels."
       },
       "bullets": [
-        "Account: Northwind Traders ($540K renewal)",
-        "Signal: Social Signal — prior champion new role",
-        "New champion: promoted from internal team",
-        "Warmup workflow: rec_s_04 in progress",
-        "Renewal in 90d — proactive"
+        "Account: Sunrise Hotels (4 hotels)",
+        "Signal: new purchasing head in a CRM contact update",
+        "Order trend: steady",
+        "Next step: introduction meeting next week"
       ],
-      "followups": ["Show Q3 forecast", "Where should I focus this week?"]
+      "followups": ["Show this quarter's forecast", "Lakeside Markets proposal status"]
     },
     {
-      "question": "Where should I focus this week?",
+      "question": "Why hold the Harbour Mart pitch?",
       "direct": {
-        "headline": "3 priorities: Fabrikam Inc close, Contoso Ltd hold, Northwind Traders warmup.",
-        "sub": "Delay Trey Research fast-track discussion to next week to avoid overloading calendar."
+        "headline": "Pitching 12 new stores right after a warm delivery on their route would hurt trust.",
+        "sub": "Harbour Mart's contract renews in 5 months and health is 35 (was 42). Fix first, then pitch."
       },
       "bullets": [
-        "Mon: Send Fabrikam Inc final proposal",
-        "Tue: Contoso Ltd — hold expansion, book support call",
-        "Wed: Warm new Northwind Traders champion (Social Signal intro)",
-        "Thu: Trey Research pilot review",
-        "Fri: Q3 forecast review with leadership"
+        "SH-2104: truck R-14 at 9 °C, 7 pallets written off, credit note CN-0912",
+        "3 late or warm deliveries to Harbour Mart this month; store complaints 2 → 9",
+        "Root cause: door seal on R-14, found on Day 2 (MT-338)",
+        "Suggested: pitch once R-14 is repaired and two weeks of on-time deliveries are logged",
+        "Expansion value: ₹8.4 cr/yr for 12 stores"
       ],
-      "followups": ["What is Fabrikam Inc deal status?", "Which champion left?", "Show Q3 forecast"]
+      "followups": ["Show this quarter's forecast", "Lakeside Markets proposal status"]
     }
   ]
 }

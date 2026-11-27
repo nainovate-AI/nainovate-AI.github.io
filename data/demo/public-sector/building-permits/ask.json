@@ -2,44 +2,127 @@
   "welcome": {
     "greeting": "Hello! I'm your Building Permits Assistant.",
     "capabilities": [
-      { "label": "Check permit application status", "icon": "FileText" },
-      { "label": "Document requirements", "icon": "Folder" },
-      { "label": "Processing timelines", "icon": "Clock" },
-      { "label": "Fee calculations", "icon": "Calculator" },
-      { "label": "Compliance guidelines", "icon": "ShieldCheck" }
+      {
+        "label": "Check permit application status",
+        "icon": "FileText"
+      },
+      {
+        "label": "Document requirements",
+        "icon": "Folder"
+      },
+      {
+        "label": "Processing timelines",
+        "icon": "Clock"
+      },
+      {
+        "label": "Fee calculations",
+        "icon": "Calculator"
+      },
+      {
+        "label": "Compliance guidelines",
+        "icon": "ShieldCheck"
+      }
     ]
   },
   "suggestions": [
-    { "title": "Check application status", "sub": "See the status of your permit application", "icon": "FileText", "prompt": "Check my application status" },
-    { "title": "What documents do I need?", "sub": "Get a list of required documents", "icon": "Folder", "prompt": "What documents do I need?" },
-    { "title": "How long does it take?", "sub": "View typical processing timelines", "icon": "Clock", "prompt": "How long does processing take?" },
-    { "title": "What are the fees?", "sub": "Calculate fees for your permit", "icon": "Calculator", "prompt": "What are the fees?" }
+    {
+      "title": "Check application status",
+      "sub": "See the status of your permit application",
+      "icon": "FileText",
+      "prompt": "Check my application status"
+    },
+    {
+      "title": "What documents do I need?",
+      "sub": "Get a list of required documents",
+      "icon": "Folder",
+      "prompt": "What documents do I need?"
+    },
+    {
+      "title": "How long does it take?",
+      "sub": "View typical processing timelines",
+      "icon": "Clock",
+      "prompt": "How long does processing take?"
+    },
+    {
+      "title": "What are the fees?",
+      "sub": "Calculate fees for your permit",
+      "icon": "Calculator",
+      "prompt": "What are the fees?"
+    }
   ],
   "classifier": {
-    "status": ["status", "track", "application"],
-    "documents": ["document", "require", "need", "submit"],
-    "timeline": ["long", "time", "timeline", "days"],
-    "fees": ["fee", "cost", "price", "pay"],
-    "compliance": ["compliance", "guideline", "rule", "regulation"]
+    "status": [
+      "status",
+      "track",
+      "application"
+    ],
+    "documents": [
+      "document",
+      "require",
+      "need",
+      "submit"
+    ],
+    "timeline": [
+      "long",
+      "time",
+      "timeline",
+      "days"
+    ],
+    "fees": [
+      "fee",
+      "cost",
+      "price",
+      "pay"
+    ],
+    "compliance": [
+      "compliance",
+      "guideline",
+      "rule",
+      "regulation"
+    ]
   },
   "blocks": {
     "STATUS_BLOCK": {
       "kind": "statusCard",
       "title": "Permit Application Status",
       "fields": [
-        { "icon": "FileText", "label": "Application ID", "value": "BP-2026-04892" },
-        { "icon": "MapPin", "label": "Location", "value": "Commercial District, Block 7" },
-        { "icon": "Clock", "label": "Submitted", "value": "2026-06-15" }
+        {
+          "icon": "FileText",
+          "label": "Application ID",
+          "value": "BP-2026-04892"
+        },
+        {
+          "icon": "MapPin",
+          "label": "Location",
+          "value": "Commercial District, Block 7"
+        },
+        {
+          "icon": "Clock",
+          "label": "Submitted",
+          "value": "{{day:-21}}"
+        }
       ],
       "currentStatus": "Under Technical Review",
       "stages": [
-        { "label": "Document Verification", "state": "complete" },
-        { "label": "Zoning Compliance", "state": "complete" },
-        { "label": "Technical Review", "state": "active" },
-        { "label": "Final Approval", "state": "pending" }
+        {
+          "label": "Document Verification",
+          "state": "complete"
+        },
+        {
+          "label": "Zoning Compliance",
+          "state": "complete"
+        },
+        {
+          "label": "Technical Review",
+          "state": "active"
+        },
+        {
+          "label": "Final Approval",
+          "state": "pending"
+        }
       ],
       "progressPct": 65,
-      "expected": "2026-07-05"
+      "expected": "{{day:+9}}"
     },
     "DOCS_BLOCK": {
       "kind": "listCard",
@@ -73,15 +156,40 @@
       "kind": "feesCard",
       "title": "Fee Structure",
       "rows": [
-        { "type": "Residential", "baseFee": "$250", "perSqFt": "$0.50" },
-        { "type": "Commercial", "baseFee": "$500", "perSqFt": "$1.20" },
-        { "type": "Industrial", "baseFee": "$1,000", "perSqFt": "$2.50" },
-        { "type": "Renovation", "baseFee": "$150", "perSqFt": "$0.30" }
+        {
+          "type": "Residential",
+          "baseFee": "₹5,000",
+          "perSqFt": "₹12"
+        },
+        {
+          "type": "Commercial",
+          "baseFee": "₹10,000",
+          "perSqFt": "₹24"
+        },
+        {
+          "type": "Industrial",
+          "baseFee": "₹20,000",
+          "perSqFt": "₹50"
+        },
+        {
+          "type": "Renovation",
+          "baseFee": "₹3,000",
+          "perSqFt": "₹6"
+        }
       ],
       "addons": [
-        { "label": "Express processing", "value": "+$500" },
-        { "label": "Inspection", "value": "$75 / visit" },
-        { "label": "Certificate", "value": "$50" }
+        {
+          "label": "Express processing",
+          "value": "+₹10,000"
+        },
+        {
+          "label": "Inspection",
+          "value": "₹1,500 / visit"
+        },
+        {
+          "label": "Certificate",
+          "value": "₹1,000"
+        }
       ]
     },
     "COMPLIANCE_BLOCK": {
@@ -101,8 +209,8 @@
           "icon": "Flame",
           "heading": "Safety",
           "items": [
-            "Fire exits per NFPA-101",
-            "Structural per IBC 2021",
+            "Fire exits per NBC 2016, Part 4",
+            "Structural per NBC 2016, Part 6",
             "Egress width min 1.2 m"
           ]
         },
@@ -112,7 +220,7 @@
           "items": [
             "Green space min 20%",
             "Rainwater harvesting mandatory > 5,000 sq ft",
-            "LEED Silver required for commercial > 10,000 sq ft"
+            "IGBC Silver rating required for commercial > 10,000 sq ft"
           ]
         }
       ]
@@ -121,11 +229,24 @@
   "responses": {
     "status": {
       "intro": "Here's the latest status for your permit application.",
-      "blocks": [{ "$ref": "STATUS_BLOCK" }],
+      "blocks": [
+        {
+          "$ref": "STATUS_BLOCK"
+        }
+      ],
       "followups": [
-        { "label": "Express processing options", "icon": "Zap" },
-        { "label": "Compare permit types", "icon": "Scale" },
-        { "label": "Track my application", "icon": "MapPin" }
+        {
+          "label": "Express processing options",
+          "icon": "Zap"
+        },
+        {
+          "label": "Compare permit types",
+          "icon": "Scale"
+        },
+        {
+          "label": "Track my application",
+          "icon": "MapPin"
+        }
       ]
     },
     "timeline": {
@@ -134,9 +255,24 @@
         {
           "kind": "metricGrid",
           "metrics": [
-            { "label": "Current Average", "value": "18 days", "delta": "2 days faster", "deltaTone": "up" },
-            { "label": "Express Turnaround", "value": "7–10 days", "delta": "+$500 fee", "deltaTone": "neutral" },
-            { "label": "On-time Rate", "value": "87%", "delta": "+4% MoM", "deltaTone": "up" }
+            {
+              "label": "Current Average",
+              "value": "18 days",
+              "delta": "2 days faster",
+              "deltaTone": "up"
+            },
+            {
+              "label": "Express Turnaround",
+              "value": "7–10 days",
+              "delta": "+₹10,000 fee",
+              "deltaTone": "neutral"
+            },
+            {
+              "label": "On-time Rate",
+              "value": "87%",
+              "delta": "+4% MoM",
+              "deltaTone": "up"
+            }
           ]
         },
         {
@@ -145,10 +281,26 @@
           "icon": "Clock",
           "unit": "business days",
           "bars": [
-            { "label": "Renovation", "value": 12, "hint": "10–15 days" },
-            { "label": "Residential", "value": 18, "hint": "15–20 days" },
-            { "label": "Commercial", "value": 30, "hint": "25–35 days" },
-            { "label": "Industrial", "value": 40, "hint": "35–45 days" }
+            {
+              "label": "Renovation",
+              "value": 12,
+              "hint": "10–15 days"
+            },
+            {
+              "label": "Residential",
+              "value": 18,
+              "hint": "15–20 days"
+            },
+            {
+              "label": "Commercial",
+              "value": 30,
+              "hint": "25–35 days"
+            },
+            {
+              "label": "Industrial",
+              "value": 40,
+              "hint": "35–45 days"
+            }
           ],
           "highlight": "Renovation"
         },
@@ -156,13 +308,22 @@
           "kind": "alert",
           "tone": "info",
           "title": "Express Processing Available",
-          "message": "Get any permit approved in 7–10 business days for an additional $500 fee."
+          "message": "Get any permit reviewed in 7–10 business days for an additional ₹10,000 fee. An officer still decides."
         }
       ],
       "followups": [
-        { "label": "Express processing options", "icon": "Zap" },
-        { "label": "Compare permit types", "icon": "Scale" },
-        { "label": "Track my application", "icon": "MapPin" }
+        {
+          "label": "Express processing options",
+          "icon": "Zap"
+        },
+        {
+          "label": "Compare permit types",
+          "icon": "Scale"
+        },
+        {
+          "label": "Track my application",
+          "icon": "MapPin"
+        }
       ]
     },
     "documents": {
@@ -174,7 +335,9 @@
             "All submissions must be signed by a licensed professional. Missing any essential document will delay verification by 3–5 business days."
           ]
         },
-        { "$ref": "DOCS_BLOCK" },
+        {
+          "$ref": "DOCS_BLOCK"
+        },
         {
           "kind": "alert",
           "tone": "warning",
@@ -183,9 +346,18 @@
         }
       ],
       "followups": [
-        { "label": "Show format requirements", "icon": "FileCheck" },
-        { "label": "Where to submit?", "icon": "MapPin" },
-        { "label": "Sample application form", "icon": "FileText" }
+        {
+          "label": "Show format requirements",
+          "icon": "FileCheck"
+        },
+        {
+          "label": "Where to submit?",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Sample application form",
+          "icon": "FileText"
+        }
       ]
     },
     "fees": {
@@ -195,36 +367,76 @@
           "kind": "barChart",
           "title": "Base Fee by Permit Type",
           "icon": "Calculator",
-          "unit": "USD",
+          "unit": "INR",
           "bars": [
-            { "label": "Renovation", "value": 150 },
-            { "label": "Residential", "value": 250 },
-            { "label": "Commercial", "value": 500 },
-            { "label": "Industrial", "value": 1000 }
+            {
+              "label": "Renovation",
+              "value": 3000,
+              "hint": "₹3,000"
+            },
+            {
+              "label": "Residential",
+              "value": 5000,
+              "hint": "₹5,000"
+            },
+            {
+              "label": "Commercial",
+              "value": 10000,
+              "hint": "₹10,000"
+            },
+            {
+              "label": "Industrial",
+              "value": 20000,
+              "hint": "₹20,000"
+            }
           ]
         },
-        { "$ref": "FEES_BLOCK" },
+        {
+          "$ref": "FEES_BLOCK"
+        },
         {
           "kind": "text",
           "heading": "Example calculation",
           "paragraphs": [
-            "A 2,000 sq ft commercial permit = $500 base + (2,000 × $1.20) = $2,900 total, before add-ons."
+            "A 2,000 sq ft commercial permit = ₹10,000 base + (2,000 × ₹24) = ₹58,000 total, before add-ons."
           ]
         }
       ],
       "followups": [
-        { "label": "Payment methods", "icon": "Wallet" },
-        { "label": "Fee waivers", "icon": "FileCheck" },
-        { "label": "Renovation discount", "icon": "Calculator" }
+        {
+          "label": "Payment methods",
+          "icon": "Wallet"
+        },
+        {
+          "label": "Fee waivers",
+          "icon": "FileCheck"
+        },
+        {
+          "label": "Renovation discount",
+          "icon": "Calculator"
+        }
       ]
     },
     "compliance": {
       "intro": "Three compliance categories apply to every permit: zoning, safety, environmental.",
-      "blocks": [{ "$ref": "COMPLIANCE_BLOCK" }],
+      "blocks": [
+        {
+          "$ref": "COMPLIANCE_BLOCK"
+        }
+      ],
       "followups": [
-        { "label": "Zoning setback rules", "icon": "Building2" },
-        { "label": "Fire safety code", "icon": "Flame" },
-        { "label": "LEED requirements", "icon": "Leaf" }
+        {
+          "label": "Zoning setback rules",
+          "icon": "Building2"
+        },
+        {
+          "label": "Fire safety code",
+          "icon": "Flame"
+        },
+        {
+          "label": "Green building requirements",
+          "icon": "Leaf"
+        }
       ]
     },
     "default": {
@@ -238,42 +450,90 @@
         }
       ],
       "followups": [
-        { "label": "Check application status", "icon": "FileText" },
-        { "label": "What documents do I need?", "icon": "Folder" },
-        { "label": "How long does it take?", "icon": "Clock" },
-        { "label": "What are the fees?", "icon": "Calculator" }
+        {
+          "label": "Check application status",
+          "icon": "FileText"
+        },
+        {
+          "label": "What documents do I need?",
+          "icon": "Folder"
+        },
+        {
+          "label": "How long does it take?",
+          "icon": "Clock"
+        },
+        {
+          "label": "What are the fees?",
+          "icon": "Calculator"
+        }
       ]
     }
   },
   "promptResponses": {
-    "check my application status": { "$response": "status" },
-    "check application status": { "$response": "status" },
-    "what documents do i need?": { "$response": "documents" },
-    "how long does processing take?": { "$response": "timeline" },
-    "how long does it take?": { "$response": "timeline" },
-    "what are the fees?": { "$response": "fees" },
+    "check my application status": {
+      "$response": "status"
+    },
+    "check application status": {
+      "$response": "status"
+    },
+    "what documents do i need?": {
+      "$response": "documents"
+    },
+    "how long does processing take?": {
+      "$response": "timeline"
+    },
+    "how long does it take?": {
+      "$response": "timeline"
+    },
+    "what are the fees?": {
+      "$response": "fees"
+    },
     "express processing options": {
       "intro": "Express processing cuts approval time in half. Here are the numbers.",
       "blocks": [
         {
           "kind": "metricGrid",
           "metrics": [
-            { "label": "Days Saved", "value": "~11 days", "delta": "vs standard", "deltaTone": "up" },
-            { "label": "Extra Fee", "value": "$500", "delta": "flat", "deltaTone": "neutral" },
-            { "label": "Turnaround", "value": "7–10 days", "delta": "guaranteed", "deltaTone": "up" }
+            {
+              "label": "Days Saved",
+              "value": "~11 days",
+              "delta": "vs standard",
+              "deltaTone": "up"
+            },
+            {
+              "label": "Extra Fee",
+              "value": "₹10,000",
+              "delta": "flat",
+              "deltaTone": "neutral"
+            },
+            {
+              "label": "Turnaround",
+              "value": "7–10 days",
+              "delta": "guaranteed",
+              "deltaTone": "up"
+            }
           ]
         },
         {
           "kind": "alert",
           "tone": "success",
-          "title": "Auto-approval available",
-          "message": "Renovation and small residential permits under 2,000 sq ft can qualify for same-week express approval."
+          "title": "Fast-track review available",
+          "message": "Renovation and small residential permits under 2,000 sq ft can qualify for a same-week fast-track review. An officer still decides."
         }
       ],
       "followups": [
-        { "label": "Payment methods", "icon": "Wallet" },
-        { "label": "Compare permit types", "icon": "Scale" },
-        { "label": "Track my application", "icon": "MapPin" }
+        {
+          "label": "Payment methods",
+          "icon": "Wallet"
+        },
+        {
+          "label": "Compare permit types",
+          "icon": "Scale"
+        },
+        {
+          "label": "Track my application",
+          "icon": "MapPin"
+        }
       ]
     },
     "compare permit types": {
@@ -283,12 +543,28 @@
           "kind": "barChart",
           "title": "Base Fee Comparison",
           "icon": "Calculator",
-          "unit": "USD",
+          "unit": "INR",
           "bars": [
-            { "label": "Renovation", "value": 150 },
-            { "label": "Residential", "value": 250 },
-            { "label": "Commercial", "value": 500, "hint": "$500 (avg)" },
-            { "label": "Industrial", "value": 1000 }
+            {
+              "label": "Renovation",
+              "value": 3000,
+              "hint": "₹3,000"
+            },
+            {
+              "label": "Residential",
+              "value": 5000,
+              "hint": "₹5,000"
+            },
+            {
+              "label": "Commercial",
+              "value": 10000,
+              "hint": "₹10,000"
+            },
+            {
+              "label": "Industrial",
+              "value": 20000,
+              "hint": "₹20,000"
+            }
           ],
           "highlight": "Commercial"
         },
@@ -301,9 +577,18 @@
         }
       ],
       "followups": [
-        { "label": "Express processing options", "icon": "Zap" },
-        { "label": "Payment methods", "icon": "Wallet" },
-        { "label": "Zoning setback rules", "icon": "Building2" }
+        {
+          "label": "Express processing options",
+          "icon": "Zap"
+        },
+        {
+          "label": "Payment methods",
+          "icon": "Wallet"
+        },
+        {
+          "label": "Zoning setback rules",
+          "icon": "Building2"
+        }
       ]
     },
     "track my application": {
@@ -315,12 +600,23 @@
             "Application BP-2026-04892 was submitted 2026-06-15. Two stages are complete, one is in progress, and one is pending. Expected completion: 2026-07-05."
           ]
         },
-        { "$ref": "STATUS_BLOCK" }
+        {
+          "$ref": "STATUS_BLOCK"
+        }
       ],
       "followups": [
-        { "label": "Express processing options", "icon": "Zap" },
-        { "label": "Contact reviewer", "icon": "Sparkles" },
-        { "label": "What happens next?", "icon": "ChevronRight" }
+        {
+          "label": "Express processing options",
+          "icon": "Zap"
+        },
+        {
+          "label": "Contact reviewer",
+          "icon": "Sparkles"
+        },
+        {
+          "label": "What happens next?",
+          "icon": "ChevronRight"
+        }
       ]
     },
     "show format requirements": {
@@ -353,9 +649,18 @@
         }
       ],
       "followups": [
-        { "label": "Sample application form", "icon": "FileText" },
-        { "label": "Where to submit?", "icon": "MapPin" },
-        { "label": "What documents do I need?", "icon": "Folder" }
+        {
+          "label": "Sample application form",
+          "icon": "FileText"
+        },
+        {
+          "label": "Where to submit?",
+          "icon": "MapPin"
+        },
+        {
+          "label": "What documents do I need?",
+          "icon": "Folder"
+        }
       ]
     },
     "where to submit?": {
@@ -365,7 +670,7 @@
           "kind": "text",
           "heading": "Online portal",
           "paragraphs": [
-            "permits.city.gov — available 24/7. Payment by card or ACH. Instant confirmation email + application ID."
+            "permits.example.org — available 24/7. Payment by UPI, card or net banking. Instant confirmation email + application ID."
           ]
         },
         {
@@ -383,9 +688,18 @@
         }
       ],
       "followups": [
-        { "label": "Show format requirements", "icon": "FileCheck" },
-        { "label": "Sample application form", "icon": "FileText" },
-        { "label": "Payment methods", "icon": "Wallet" }
+        {
+          "label": "Show format requirements",
+          "icon": "FileCheck"
+        },
+        {
+          "label": "Sample application form",
+          "icon": "FileText"
+        },
+        {
+          "label": "Payment methods",
+          "icon": "Wallet"
+        }
       ]
     },
     "sample application form": {
@@ -415,17 +729,26 @@
               ]
             }
           ],
-          "footer": "Download at permits.city.gov/templates — no login required."
+          "footer": "Download at permits.example.org/templates — no login required."
         }
       ],
       "followups": [
-        { "label": "What documents do I need?", "icon": "Folder" },
-        { "label": "Show format requirements", "icon": "FileCheck" },
-        { "label": "Where to submit?", "icon": "MapPin" }
+        {
+          "label": "What documents do I need?",
+          "icon": "Folder"
+        },
+        {
+          "label": "Show format requirements",
+          "icon": "FileCheck"
+        },
+        {
+          "label": "Where to submit?",
+          "icon": "MapPin"
+        }
       ]
     },
     "payment methods": {
-      "intro": "Three payment methods are accepted. Card is the fastest.",
+      "intro": "Pay online or at the counter. UPI is the fastest.",
       "blocks": [
         {
           "kind": "listCard",
@@ -435,34 +758,42 @@
             {
               "heading": "Online",
               "items": [
-                "Credit / Debit card (Visa, Mastercard, Amex)",
-                "ACH bank transfer",
-                "Digital wallet (Apple Pay / Google Pay)"
+                "UPI",
+                "Debit or credit card",
+                "Net banking"
               ]
             },
             {
               "heading": "In-person",
               "items": [
-                "Cashier check",
-                "Money order",
-                "Bank draft",
-                "Cash (up to $500 only)"
+                "Demand draft",
+                "Cheque",
+                "Cash (up to ₹10,000 only)"
               ]
             }
           ],
-          "footer": "Card payments post instantly. ACH takes 2–3 business days."
+          "footer": "UPI and card payments post instantly. Net banking can take one working day."
         },
         {
           "kind": "alert",
           "tone": "warning",
           "title": "Convenience fee",
-          "message": "Card payments carry a 2.5% surcharge. ACH and in-person options are fee-free."
+          "message": "Card payments carry a 1% charge. UPI, net banking and in-person payments are free."
         }
       ],
       "followups": [
-        { "label": "Fee waivers", "icon": "FileCheck" },
-        { "label": "Renovation discount", "icon": "Calculator" },
-        { "label": "What are the fees?", "icon": "Calculator" }
+        {
+          "label": "Fee waivers",
+          "icon": "FileCheck"
+        },
+        {
+          "label": "Renovation discount",
+          "icon": "Calculator"
+        },
+        {
+          "label": "What are the fees?",
+          "icon": "Calculator"
+        }
       ]
     },
     "fee waivers": {
@@ -487,7 +818,7 @@
               "items": [
                 "Low-income owner-occupied residential",
                 "Historic preservation projects",
-                "Green-certified buildings (LEED Silver+)"
+                "Green-certified buildings (IGBC Silver+)"
               ]
             }
           ],
@@ -495,9 +826,18 @@
         }
       ],
       "followups": [
-        { "label": "Payment methods", "icon": "Wallet" },
-        { "label": "Renovation discount", "icon": "Calculator" },
-        { "label": "LEED requirements", "icon": "Leaf" }
+        {
+          "label": "Payment methods",
+          "icon": "Wallet"
+        },
+        {
+          "label": "Renovation discount",
+          "icon": "Calculator"
+        },
+        {
+          "label": "Green building requirements",
+          "icon": "Leaf"
+        }
       ]
     },
     "renovation discount": {
@@ -506,9 +846,24 @@
         {
           "kind": "metricGrid",
           "metrics": [
-            { "label": "Base Fee", "value": "$150", "delta": "40% lower", "deltaTone": "up" },
-            { "label": "Per sq ft", "value": "$0.30", "delta": "75% lower", "deltaTone": "up" },
-            { "label": "Duration", "value": "10–15 days", "delta": "3–5 days faster", "deltaTone": "up" }
+            {
+              "label": "Base Fee",
+              "value": "₹3,000",
+              "delta": "40% lower",
+              "deltaTone": "up"
+            },
+            {
+              "label": "Per sq ft",
+              "value": "₹6",
+              "delta": "75% lower",
+              "deltaTone": "up"
+            },
+            {
+              "label": "Duration",
+              "value": "10–15 days",
+              "delta": "3–5 days faster",
+              "deltaTone": "up"
+            }
           ]
         },
         {
@@ -519,9 +874,18 @@
         }
       ],
       "followups": [
-        { "label": "Fee waivers", "icon": "FileCheck" },
-        { "label": "Compare permit types", "icon": "Scale" },
-        { "label": "Show format requirements", "icon": "FileCheck" }
+        {
+          "label": "Fee waivers",
+          "icon": "FileCheck"
+        },
+        {
+          "label": "Compare permit types",
+          "icon": "Scale"
+        },
+        {
+          "label": "Show format requirements",
+          "icon": "FileCheck"
+        }
       ]
     },
     "zoning setback rules": {
@@ -530,12 +894,16 @@
         {
           "kind": "text",
           "heading": "Residential",
-          "paragraphs": ["Front: min 5 m · Side: min 3 m · Rear: min 4 m. Corner lots need extra 1 m on street side."]
+          "paragraphs": [
+            "Front: min 5 m · Side: min 3 m · Rear: min 4 m. Corner lots need extra 1 m on street side."
+          ]
         },
         {
           "kind": "text",
           "heading": "Commercial",
-          "paragraphs": ["Front: min 3 m · Side: min 2 m (unless abuts residential — then 5 m). Rear: min 3 m."]
+          "paragraphs": [
+            "Front: min 3 m · Side: min 2 m (unless abuts residential — then 5 m). Rear: min 3 m."
+          ]
         },
         {
           "kind": "alert",
@@ -545,13 +913,22 @@
         }
       ],
       "followups": [
-        { "label": "Fire safety code", "icon": "Flame" },
-        { "label": "LEED requirements", "icon": "Leaf" },
-        { "label": "Compare permit types", "icon": "Scale" }
+        {
+          "label": "Fire safety code",
+          "icon": "Flame"
+        },
+        {
+          "label": "Green building requirements",
+          "icon": "Leaf"
+        },
+        {
+          "label": "Compare permit types",
+          "icon": "Scale"
+        }
       ]
     },
     "fire safety code": {
-      "intro": "Fire safety compliance follows NFPA-101 + local amendments.",
+      "intro": "Fire safety follows the National Building Code 2016, Part 4, plus state amendments.",
       "blocks": [
         {
           "kind": "listCard",
@@ -577,21 +954,30 @@
               ]
             }
           ],
-          "footer": "Fire Marshal sign-off required before Certificate of Occupancy."
+          "footer": "A fire department NOC is required before the Occupancy Certificate."
         }
       ],
       "followups": [
-        { "label": "Zoning setback rules", "icon": "Building2" },
-        { "label": "LEED requirements", "icon": "Leaf" },
-        { "label": "What documents do I need?", "icon": "Folder" }
+        {
+          "label": "Zoning setback rules",
+          "icon": "Building2"
+        },
+        {
+          "label": "Green building requirements",
+          "icon": "Leaf"
+        },
+        {
+          "label": "What documents do I need?",
+          "icon": "Folder"
+        }
       ]
     },
-    "leed requirements": {
-      "intro": "LEED Silver certification is mandatory for commercial builds over 10,000 sq ft.",
+    "green building requirements": {
+      "intro": "An IGBC Silver green-building rating is mandatory for commercial builds over 10,000 sq ft.",
       "blocks": [
         {
           "kind": "listCard",
-          "title": "LEED Silver Minimums",
+          "title": "IGBC Silver Minimums",
           "icon": "Leaf",
           "groups": [
             {
@@ -613,13 +999,22 @@
               ]
             }
           ],
-          "footer": "Submit LEED scorecard with initial permit application."
+          "footer": "Submit the IGBC checklist with the first permit application."
         }
       ],
       "followups": [
-        { "label": "Zoning setback rules", "icon": "Building2" },
-        { "label": "Fire safety code", "icon": "Flame" },
-        { "label": "Fee waivers", "icon": "FileCheck" }
+        {
+          "label": "Zoning setback rules",
+          "icon": "Building2"
+        },
+        {
+          "label": "Fire safety code",
+          "icon": "Flame"
+        },
+        {
+          "label": "Fee waivers",
+          "icon": "FileCheck"
+        }
       ]
     },
     "contact reviewer": {
@@ -628,7 +1023,7 @@
         {
           "kind": "text",
           "paragraphs": [
-            "Your reviewer for BP-2026-04892 is available at review-desk@city.gov or +1 (555) 010-4892 ext. 204. Response time is typically 1 business day."
+            "Your reviewer for BP-2026-04892 is available at review-desk@example.org or through the portal's message button. Response time is typically 1 business day."
           ]
         },
         {
@@ -639,9 +1034,18 @@
         }
       ],
       "followups": [
-        { "label": "Track my application", "icon": "MapPin" },
-        { "label": "What happens next?", "icon": "ChevronRight" },
-        { "label": "Express processing options", "icon": "Zap" }
+        {
+          "label": "Track my application",
+          "icon": "MapPin"
+        },
+        {
+          "label": "What happens next?",
+          "icon": "ChevronRight"
+        },
+        {
+          "label": "Express processing options",
+          "icon": "Zap"
+        }
       ]
     },
     "what happens next?": {
@@ -651,21 +1055,30 @@
           "kind": "text",
           "heading": "Immediate next step",
           "paragraphs": [
-            "The technical reviewer is verifying structural calculations against IBC 2021. Estimated completion: 2026-07-01."
+            "The technical reviewer is verifying structural calculations against NBC 2016, Part 6. Estimated completion: {{day:+5}}."
           ]
         },
         {
           "kind": "text",
           "heading": "After that",
           "paragraphs": [
-            "Final Approval routes through the Planning Director. Once signed, you receive the permit certificate + payment link (if any balance is due). Expected: 2026-07-05."
+            "Final Approval routes through the Planning Director. Once signed, you receive the permit certificate + payment link (if any balance is due). Expected: {{day:+9}}."
           ]
         }
       ],
       "followups": [
-        { "label": "Contact reviewer", "icon": "Sparkles" },
-        { "label": "Track my application", "icon": "MapPin" },
-        { "label": "Express processing options", "icon": "Zap" }
+        {
+          "label": "Contact reviewer",
+          "icon": "Sparkles"
+        },
+        {
+          "label": "Track my application",
+          "icon": "MapPin"
+        },
+        {
+          "label": "Express processing options",
+          "icon": "Zap"
+        }
       ]
     }
   }

@@ -1,58 +1,66 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import JsonLd from '@/components/seo/JsonLd';
 import { Container } from '@/components/ui/Container';
-import { Section } from '@/components/ui/Section';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import { CTALink } from '@/components/ui/CTA';
+import { Block, BookDemoButton, PageHero, RuledList, SecondaryButton } from '@/components/pages/solutions/SolutionKit';
+
+const DESCRIPTION =
+  'Nainovate Technologies builds the AI decision layer that sits on top of the systems organisations already run, built by our engineers with you or by your own engineers: GenX to build agents, Nia for decision makers. Based in HITEC City, Hyderabad.';
 
 export const metadata: Metadata = {
-  title: 'About Nainovate - Leading Enterprise AI Platform Company',
-  description: 'Learn about Nainovate\'s mission to democratize AI. Founded in 2023, we help enterprises build intelligent agents. NVIDIA Inception partner. Operating in India, GCC, and North America.',
-  keywords: 'about Nainovate, AI company, enterprise AI platform, NVIDIA partner, AI solutions provider, Hyderabad AI company',
+  title: 'About',
+  description: DESCRIPTION,
+  keywords: 'about Nainovate, AI decision platform, GenX, Nia, Hyderabad AI company, HITEC City',
+  alternates: { canonical: '/about' },
   openGraph: {
-    title: 'About Nainovate - Building the Future of AI',
-    description: 'Discover how Nainovate is transforming businesses with accessible, powerful AI solutions.',
+    images: ['/images/og-home.jpg'],
+    title: 'About Nainovate',
+    description: DESCRIPTION,
   },
 };
 
-const timeline = [
+const PRODUCTS = [
   {
-    year: '2023',
-    title: 'Building in Stealth',
-    body: 'Began operations in stealth mode, conducting extensive research and development. Laid the technical foundation for the GenX platform through rigorous market analysis and prototype development.',
-    body2: null as string[] | null,
+    k: 'GenX',
+    d: 'The builder, used by our engineers with you or by your own engineers. Connect data sources, build agents, watchlists and dashboards, test them on real data and publish them to a team.',
+    href: '/platform/',
   },
   {
-    year: '2024',
-    title: 'Proving the Concept',
-    body: 'Completed GenX platform development and validation. Delivered over 20 proof-of-concept implementations across various industries, refining our approach based on real-world feedback.',
-    body2: null,
+    k: 'Nia',
+    d: 'The workspace for decision makers. Command Center, dashboards, Ask & Search, watchlists, recommendations, review queues, coordination, and a full trace and audit of every decision.',
+    href: '/platform/nia/',
   },
+];
+
+const SECTORS = [
+  { k: 'Manufacturing', d: 'A packaging line slowing before shift end, flagged while there is still time to act.' },
+  { k: 'Distribution', d: 'Cold-chain temperature alerts ranked, with the next step recommended and approved by a person.' },
+  { k: 'Diagnostics', d: 'A report backlog spotted early, with the branches and tests behind it.' },
+  { k: 'Financial services', d: 'Signs of repayment stress picked up before an account falls behind.' },
+  { k: 'Retail', d: 'Stock-outs seen coming before the shelf is empty.' },
+];
+
+const PRINCIPLES = [
+  { k: 'People decide', d: 'AI reads, analyses and suggests. Anything that changes data waits for a person to approve it, and every step is recorded.' },
+  { k: 'Your data stays yours', d: 'Each organisation is kept separate. Run it as SaaS, on a dedicated instance, on-premises, or with open models on your own servers.' },
+  { k: 'Start with one decision', d: 'We begin with the decision that costs most when it is late, prove it on your data, then grow team by team.' },
+  { k: 'One platform, not a project', d: 'Every organisation runs the same product, set up around their own data, people and language.' },
+  { k: 'In your people’s language', d: 'Answers in English, Hindi, Telugu and Arabic.' },
+];
+
+const TIMELINE = [
+  { year: '2023', title: 'Founded', body: 'Started in Hyderabad to research and build the platform that became GenX.' },
+  { year: '2024', title: 'Tested with early pilot users', body: 'Finished GenX and tested it in pilots in several industries, shaping the product around real feedback.' },
   {
     year: '2025',
-    title: 'Scaling Globally',
-    body: null as unknown as string,
-    body2: [
-      'Signed MoU with strategic partner in Oman',
-      'Established partnership with Indian medical device manufacturer',
-      'Expanding proof-of-concepts to GCC, North America, and Australia',
-    ],
+    title: 'Partners and new markets',
+    body: 'Signed a memorandum of understanding with a strategic partner in Oman and began delivery work with partners in Oman.',
   },
 ];
 
-const values = [
-  { num: '01', title: 'Enterprise Security', body: 'On-premise deployment ensures complete data sovereignty and regulatory compliance' },
-  { num: '02', title: 'Rapid Implementation', body: 'Visual workflow builders enable production deployment within days' },
-  { num: '03', title: 'ROI-Driven Solutions', body: 'Guaranteed performance metrics with average 300% ROI in year one' },
-  { num: '04', title: 'Collaborative Growth', body: 'Success-based partnerships aligned with your business outcomes' },
-];
-
-const partners = [
-  { name: 'NVIDIA', role: 'Inception Partner' },
-  { name: 'Walnut', role: 'Strategic Partner' },
-  { name: 'Brillius', role: 'Strategic Partner' },
-  { name: 'Al Tomouh IT', role: 'Strategic Partner | Suhail Bahwan Group' },
+const PARTNERS = [
+  { k: 'NVIDIA', d: 'Inception programme member' },
+  { k: 'Al Tomouh IT', d: 'Strategic partner in Oman' },
 ];
 
 export default function AboutPage() {
@@ -63,229 +71,91 @@ export default function AboutPage() {
       '@type': 'Organization',
       name: 'Nainovate Technologies',
       foundingDate: '2023',
-      description: 'Nainovate transforms businesses with intelligent AI agents',
-      mission: 'To democratize AI by making it accessible to every business, regardless of technical expertise or resources',
-      knowsAbout: ['Artificial Intelligence', 'Machine Learning', 'Enterprise Software', 'No-code Development', 'AI Agents'],
-      memberOf: [{ '@type': 'ProgramMembership', programName: 'NVIDIA Inception Program', membershipNumber: 'NVIDIA Partner' }],
-      partner: [{ '@type': 'Organization', name: 'Walnut' }, { '@type': 'Organization', name: 'Brillius' }],
+      description: DESCRIPTION,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'HITEC City, Cyberabad',
+        addressLocality: 'Hyderabad',
+        addressRegion: 'Telangana',
+        addressCountry: 'IN',
+      },
+      knowsAbout: ['Artificial Intelligence', 'Decision intelligence', 'AI agents', 'Enterprise software'],
+      memberOf: [{ '@type': 'ProgramMembership', programName: 'NVIDIA Inception Program' }],
+      partner: PARTNERS.filter(p => p.k !== 'NVIDIA').map(p => ({ '@type': 'Organization', name: p.k })),
     },
-  };
-  const timelineSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, item: { '@type': 'Event', name: 'Building in Stealth', startDate: '2023', description: 'Began operations in stealth mode, conducting extensive research and development' } },
-      { '@type': 'ListItem', position: 2, item: { '@type': 'Event', name: 'Proving the Concept', startDate: '2024', description: 'Completed GenX platform development and delivered 20+ proof-of-concepts' } },
-      { '@type': 'ListItem', position: 3, item: { '@type': 'Event', name: 'Scaling Globally', startDate: '2025', description: 'Signed MoU with Oman partner, expanding to GCC, North America, and Australia' } },
-    ],
   };
 
   return (
-    <main className="pt-20 bg-bg">
+    <main className="relative bg-bg">
       <JsonLd data={aboutSchema} />
-      <JsonLd data={timelineSchema} />
 
-      {/* Hero */}
-      <Section spacing="xl" className="relative overflow-hidden grain">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-40 right-1/4 w-[42vw] h-[42vw] rounded-full bg-fg-strong/[0.03] blur-[120px]" />
+      <PageHero
+        kicker="About Nainovate"
+        title="We build the AI decision layer for organisations that already have the data."
+        lead={
+          <>
+            <p>
+              Most organisations have systems, data and dashboards. Few can turn them into timely, accountable
+              decisions. Nainovate sits on top of the systems they already run: it finds what needs attention,
+              recommends the next step, and records every decision their people make.
+            </p>
+            <p className="mt-4">Nainovate Technologies is based in HITEC City, Hyderabad.</p>
+          </>
+        }
+        actions={
+          <>
+            <BookDemoButton />
+            <SecondaryButton href="/teams/">Meet the team</SecondaryButton>
+          </>
+        }
+      />
+
+      <Block title="Two products, one platform." lead="One for the people who build AI agents, one for the people who act on them. Both are live today.">
+        <RuledList items={PRODUCTS} />
+      </Block>
+
+      <Block title="Where we work" lead="The same platform, set up around each organisation’s own data, people and language. The examples are illustrative.">
+        <RuledList items={SECTORS} />
+      </Block>
+
+      <Block title="How we work">
+        <RuledList items={PRINCIPLES} />
+      </Block>
+
+      <Block title="Our story so far">
+        <ol className="border-t border-border">
+          {TIMELINE.map(t => (
+            <li key={t.year} className="grid gap-3 sm:grid-cols-[8rem_1fr] border-b border-border py-8">
+              <span className="font-display text-[28px] font-semibold tabular-nums text-fg-subtle">{t.year}</span>
+              <div>
+                <p className="font-display text-[22px] font-semibold text-fg-strong">{t.title}</p>
+                <p className="mt-2 max-w-3xl text-[16px] leading-relaxed text-fg-mid">{t.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Block>
+
+      <Block title="Partners" lead="The programmes and companies we work with.">
+        <div id="partners" className="scroll-mt-24">
+          <RuledList items={PARTNERS} />
         </div>
-        <Container size="wide" className="relative">
-          <div className="max-w-5xl">
-            <Reveal>
-              <Eyebrow tone="muted" withDot className="mb-8">About</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h1 className="text-h2 mb-10">
-                <span className="block text-fg-strong">Building the</span>
-                <span className="block text-gradient-aurora">future of AI.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-body-lg text-fg-mid max-w-3xl leading-relaxed">
-                Nainovate transforms businesses with intelligent AI agents.
-                We believe AI should be accessible, powerful, and tailored to your needs.
-              </p>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
+      </Block>
 
-      {/* Mission */}
-      <Section spacing="lg">
+      <section className="py-16 md:py-20 border-t border-border">
         <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-            <div className="lg:col-span-5">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Our Mission</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2 mb-8">
-                  <span className="block text-fg-strong">Democratize</span>
-                  <span className="block text-gradient-aurora">AI.</span>
-                </h2>
-              </Reveal>
-            </div>
-            <div className="lg:col-span-7 space-y-6">
-              <Reveal>
-                <p className="text-body-lg text-fg-strong leading-relaxed">
-                  To democratize AI by making it accessible to every business,
-                  regardless of technical expertise or resources.
-                </p>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <p className="text-body-md text-fg-mid leading-relaxed">
-                  We believe that AI should augment human capabilities, not replace them.
-                  Our GenX platform empowers organizations to build intelligent agents
-                  that understand their unique challenges and deliver real results.
-                </p>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <p className="text-body-md text-fg-mid leading-relaxed">
-                  Currently focused on governance, healthcare, and manufacturing sectors,
-                  we&apos;re developing AI solutions that address complex operational challenges with measurable outcomes.
-                </p>
-              </Reveal>
-            </div>
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] items-start">
+            <h2 className="font-display text-[28px] font-semibold tracking-[-0.02em] text-fg-strong">Talk to us</h2>
+            <p className="text-[16px] leading-relaxed text-fg-mid">
+              For a demo, a partnership or the investor deck, use the{' '}
+              <Link href="/contact/" className="text-fg-strong underline underline-offset-4 hover:text-brand">contact form</Link>{' '}
+              or write to{' '}
+              <a href="mailto:info@nainovate.ai" className="text-fg-strong underline underline-offset-4 hover:text-brand">info@nainovate.ai</a>.
+              To see who builds Nainovate, <Link href="/teams/" className="text-fg-strong underline underline-offset-4 hover:text-brand">meet the team</Link>.
+            </p>
           </div>
         </Container>
-      </Section>
-
-      {/* Story — editorial timeline */}
-      <Section spacing="lg">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20">
-            <div className="lg:col-span-6">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Our Story</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">Three chapters.</span>
-                  <span className="block text-gradient-aurora">One trajectory.</span>
-                </h2>
-              </Reveal>
-            </div>
-          </div>
-
-          <RevealGroup className="border-t border-border-strong">
-            {timeline.map((t) => (
-              <RevealItem key={t.year} className="border-b border-border py-10 md:py-14 grid lg:grid-cols-12 gap-6 lg:gap-16">
-                <div className="lg:col-span-3">
-                  <div className="text-display text-fg-strong tabular-nums leading-none">{t.year}</div>
-                </div>
-                <div className="lg:col-span-9 lg:pl-8 lg:border-l lg:border-border">
-                  <h3 className="text-h3 text-fg-strong mb-4">{t.title}</h3>
-                  {t.body && (
-                    <p className="text-body-lg text-fg-mid leading-relaxed max-w-3xl">{t.body}</p>
-                  )}
-                  {t.body2 && (
-                    <ul className="text-body-lg text-fg-mid leading-relaxed space-y-3 max-w-3xl">
-                      {t.body2.map((line) => (
-                        <li key={line} className="flex items-start gap-3">
-                          <span aria-hidden="true" className="text-fg-faint mt-2">·</span>
-                          <span>{line}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
-
-      {/* Values */}
-      <Section spacing="lg">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Our Values</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">Four principles.</span>
-                  <span className="block text-gradient-aurora">Shipped every day.</span>
-                </h2>
-              </Reveal>
-            </div>
-          </div>
-          <RevealGroup className="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-border">
-            {values.map((v, i) => (
-              <RevealItem
-                key={v.title}
-                className={`py-10 md:py-12 lg:pr-8 ${i > 0 ? 'lg:pl-8 lg:border-l lg:border-border' : ''} border-b border-border sm:[&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+4)]:border-b-0`}
-              >
-                <div className="flex items-center gap-3 mb-8">
-                  <span className="text-eyebrow text-fg-faint tabular-nums">{v.num}</span>
-                  <span aria-hidden="true" className="h-px flex-1 bg-border" />
-                </div>
-                <h3 className="text-h4 text-fg-strong mb-3">{v.title}</h3>
-                <p className="text-body-sm text-fg-mid leading-relaxed">{v.body}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
-
-      {/* Partners */}
-      <Section spacing="lg" as="section">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20" id="partners">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Partners & Investors</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">Backed by</span>
-                  <span className="block text-gradient-aurora">the right people.</span>
-                </h2>
-              </Reveal>
-            </div>
-          </div>
-          <RevealGroup className="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-border">
-            {partners.map((p, i) => (
-              <RevealItem
-                key={p.name}
-                className={`py-10 md:py-12 lg:pr-8 ${i > 0 ? 'lg:pl-8 lg:border-l lg:border-border' : ''} border-b border-border sm:[&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+4)]:border-b-0`}
-              >
-                <p className="text-h3 text-fg-strong mb-2">{p.name}</p>
-                <p className="text-body-sm text-fg-muted">{p.role}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
-
-      {/* CTA */}
-      <Section spacing="xl" className="relative overflow-hidden grain">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -bottom-40 left-1/4 w-[38vw] h-[38vw] rounded-full bg-fg-strong/[0.03] blur-[120px]" />
-        </div>
-        <Container size="wide" className="relative">
-          <div className="max-w-5xl">
-            <Reveal>
-              <h2 className="text-h2 mb-8">
-                <span className="block text-fg-strong">Join our</span>
-                <span className="block text-gradient-aurora">mission.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <p className="text-body-lg text-fg-mid max-w-3xl mb-10 md:mb-14 leading-relaxed">
-                Be part of the team that&apos;s making AI accessible to everyone.
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <CTALink href="/contact" variant="solid" size="lg" arrow>
-                Contact Us
-              </CTALink>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
+      </section>
     </main>
   );
 }

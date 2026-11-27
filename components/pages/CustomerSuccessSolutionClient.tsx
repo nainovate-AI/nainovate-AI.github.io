@@ -1,193 +1,140 @@
-'use client';
-
+import type { ReactNode } from 'react';
 import mockData from '@/data/marketing/customer-success.json';
-import { Container } from '@/components/ui/Container';
-import { Section } from '@/components/ui/Section';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import { CTALink } from '@/components/ui/CTA';
+import { TryDemoButton } from './solutions/TryDemoButton';
+import { Block, BookDemoButton, ExamplePanel, PageHero, RelatedLinks, SOLUTION_LINKS as L, Steps } from './solutions/SolutionKit';
 
-type Watchlist = { name: string; hits: string | number; top: string };
+type Watchlist = { name: string; hits: number; top: string };
+
+const SIGNALS = [
+  { text: 'Shipment SH-2104 ran warm at 06:40 today: truck R-14 at 9 °C', strong: true },
+  { text: 'Watchlist “Three late or warm deliveries in a month” raised today', strong: true },
+  { text: 'Coordinated response INIT-2104 open with dispatch, quality and finance', strong: true },
+  { text: 'Two late deliveries earlier this month', strong: false },
+  { text: 'Store complaints up from 2 to 9 last week', strong: false },
+];
+
+const NEXT = [
+  '07:05 Call Harbour Mart’s supply head about SH-2104',
+  '12:40 Confirm the replacement delivery on truck R-09',
+  '17:00 Send a summary with credit note CN-0912 to Harbour Mart’s buying head',
+];
+
+const DAY = [
+  { k: 'Start with the morning brief', d: 'The Command Center lists the key accounts whose deliveries, complaints or orders changed overnight, and why.' },
+  { k: 'Open the account', d: 'Deliveries, complaints, credit notes, order trend and renewal date on one screen, with the trend behind the score.' },
+  { k: 'Act on the recommendation', d: 'Each account at risk comes with a suggested next step and the evidence for it. Accept, assign or close it; nothing runs without approval.' },
+  { k: 'Bring in the other teams', d: 'When dispatch, quality or finance must act, the Coordination Center gives each team its part and shows progress to everyone.' },
+];
 
 export default function CustomerSuccessSolutionClient() {
   const healthTrend = mockData.healthTrend as number[];
   const watchlists = mockData.watchlists as Watchlist[];
 
   return (
-    <main className="pt-20 bg-bg">
-      {/* Hero */}
-      <Section spacing="xl" className="relative overflow-hidden grain">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-40 right-1/4 w-[42vw] h-[42vw] rounded-full bg-fg-strong/[0.03] blur-[120px]" />
-        </div>
-        <Container size="wide" className="relative">
-          <div className="max-w-5xl">
-            <Reveal>
-              <Eyebrow tone="muted" withDot className="mb-8">
-                Solution · Customer Success
-              </Eyebrow>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h1 className="text-h2 mb-10">
-                <span className="block text-fg-strong">Health.</span>
-                <span className="block text-gradient-aurora">Watched.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-body-lg text-fg-mid max-w-3xl mb-10 md:mb-12 leading-relaxed">
-                CSMs see health drops the moment they happen — not at the next QBR. Every
-                ticket, every workflow, every renewal signal converges on the account.
-              </p>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <CTALink href="/contact" variant="solid" size="lg" arrow>
-                Book a demo
-              </CTALink>
-            </Reveal>
+    <main className="relative bg-bg">
+      <PageHero
+        kicker="For account management teams"
+        title="See a key account slip the day it happens, not at the next review."
+        lead={
+          <p>
+            Nainovate brings deliveries, complaints, orders and renewal dates together on each account. Watchlists
+            raise the accounts at risk, recommendations suggest the next step, and your account managers decide.
+          </p>
+        }
+        actions={
+          <>
+            <BookDemoButton />
+            <TryDemoButton />
+          </>
+        }
+      />
+
+      <Block title="One account, every signal, one screen." lead="What an account manager at Kestrel Foods, a fictional food distributor, sees when they open an account at risk.">
+        <ExamplePanel title="Account view: Harbour Mart">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-6 md:p-8 border-b border-border">
+            <Fact label="Account" value="Harbour Mart, 60 stores" />
+            <Fact label="Health score" value={<>35 <span className="text-[14px] font-normal text-fg-subtle">/ 100, was 42</span></>} />
+            <Fact label="Annual sales" value="₹42 crore" />
+            <Fact label="Contract renewal" value="In 5 months" />
           </div>
-        </Container>
-      </Section>
-
-      {/* Account view */}
-      <Section spacing="lg">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Account view · Account A</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">One account.</span>
-                  <span className="block text-gradient-aurora">Every lens. One view.</span>
-                </h2>
-              </Reveal>
-            </div>
-          </div>
-
-          <Reveal>
-            <div className="border border-border rounded-xl2 overflow-hidden mb-10 md:mb-14">
-              <div className="p-6 md:p-8 border-b border-border bg-surface">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-                  <div>
-                    <Eyebrow tone="muted" className="mb-2">Account</Eyebrow>
-                    <p className="text-h4 text-fg-strong">Account A</p>
-                  </div>
-                  <div>
-                    <Eyebrow tone="muted" className="mb-2">Health score</Eyebrow>
-                    <p className="text-h4 text-fg-strong tabular-nums">
-                      35 <span className="text-body-sm text-fg-muted">/ 100 · from 42</span>
-                    </p>
-                  </div>
-                  <div>
-                    <Eyebrow tone="muted" className="mb-2">ARR</Eyebrow>
-                    <p className="text-h4 text-fg-strong tabular-nums">$1.2M</p>
-                  </div>
-                  <div>
-                    <Eyebrow tone="muted" className="mb-2">Renewal</Eyebrow>
-                    <p className="text-h4 text-fg-strong">2026-11-30 · 143d</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-6 md:p-8 grid lg:grid-cols-2 gap-8 md:gap-12">
-                <div>
-                  <Eyebrow tone="muted" className="mb-4">Active signals</Eyebrow>
-                  <ul className="space-y-3 text-body-md">
-                    <li className="flex items-start gap-3 text-fg-strong"><span className="text-fg-faint mt-2">·</span><span>FD-2104 P0 escalation — Product X sync</span></li>
-                    <li className="flex items-start gap-3 text-fg-strong"><span className="text-fg-faint mt-2">·</span><span>wl_001 fired 05:47 today</span></li>
-                    <li className="flex items-start gap-3 text-fg-strong"><span className="text-fg-faint mt-2">·</span><span>INIT-2104 coordination open</span></li>
-                    <li className="flex items-start gap-3 text-fg-mid"><span className="text-fg-faint mt-2">·</span><span>3 sync tickets last 24h</span></li>
-                    <li className="flex items-start gap-3 text-fg-mid"><span className="text-fg-faint mt-2">·</span><span>NPS dropped 8 → 6 last week</span></li>
-                  </ul>
-                </div>
-                <div>
-                  <Eyebrow tone="muted" className="mb-4">Next actions</Eyebrow>
-                  <ul className="space-y-3 text-body-md">
-                    <li className="flex items-start gap-3 text-fg-strong"><span className="text-success mt-1"><svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span><span>09:00 — Check-in with End User scheduled</span></li>
-                    <li className="flex items-start gap-3 text-fg-strong"><span className="text-success mt-1"><svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span><span>10:00 — Sync with Consultant 1 on hotfix ETA</span></li>
-                    <li className="flex items-start gap-3 text-fg-strong"><span className="text-success mt-1"><svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span><span>14:00 — Draft executive summary for Account A CIO</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Trend */}
-          <Reveal>
-            <div className="border border-border rounded-xl2 p-6 md:p-8">
-              <Eyebrow tone="muted" className="mb-6">Health trend — last 30 days</Eyebrow>
-              <div className="flex gap-1 items-end h-40">
-                {healthTrend.map((v, i) => (
-                  <div key={i} className="bg-fg-strong/70 flex-1 min-w-0 rounded-t-sm2" style={{ height: `${v}%` }} />
+          <div className="grid lg:grid-cols-2 gap-8 md:gap-12 p-6 md:p-8">
+            <div>
+              <p className="text-[14px] text-[var(--signal)]">Active signals</p>
+              <ul className="mt-3 border-t border-border">
+                {SIGNALS.map(s => (
+                  <li key={s.text} className={`border-b border-border py-3 text-[15px] ${s.strong ? 'text-fg-strong' : 'text-fg-mid'}`}>{s.text}</li>
                 ))}
-              </div>
-              <div className="flex justify-between text-eyebrow text-fg-muted mt-3 font-mono">
-                <span>D-30</span>
-                <span>D-15</span>
-                <span>Today</span>
-              </div>
+              </ul>
             </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* Watchlists */}
-      <Section spacing="lg">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">CSM watchlists</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">The signals</span>
-                  <span className="block text-gradient-aurora">that matter to renewal.</span>
-                </h2>
-              </Reveal>
+            <div>
+              <p className="text-[14px] text-[var(--decision)]">Next actions, approved by the account manager</p>
+              <ul className="mt-3 border-t border-border">
+                {NEXT.map(n => (
+                  <li key={n} className="border-b border-border py-3 text-[15px] text-fg-strong">{n}</li>
+                ))}
+              </ul>
             </div>
           </div>
-          <RevealGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-xl2 overflow-hidden">
-            {watchlists.map((w) => (
-              <RevealItem key={w.name} className="group bg-bg p-8 transition-colors duration-500 hover:bg-bg-elevated">
-                <Eyebrow tone="muted" className="mb-4">Watchlist</Eyebrow>
-                <h3 className="text-h4 text-fg-strong mb-6" dangerouslySetInnerHTML={{ __html: w.name }} />
-                <div className="pt-4 border-t border-border space-y-2">
-                  <div className="flex justify-between text-body-sm">
-                    <span className="text-fg-mid">Accounts firing</span>
-                    <span className="text-fg-strong font-mono tabular-nums">{w.hits}</span>
-                  </div>
-                  <div className="flex justify-between text-body-sm">
-                    <span className="text-fg-mid">Top account</span>
-                    <span className="text-fg-strong">{w.top}</span>
-                  </div>
-                </div>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
+          <div className="p-6 md:p-8 border-t border-border">
+            <p className="text-[14px] text-fg-subtle">Health score, last 30 days</p>
+            <div className="mt-5 flex gap-1 items-end h-32" aria-hidden>
+              {healthTrend.map((v, i) => (
+                <div key={i} className="flex-1 min-w-0 rounded-t-sm bg-fg-subtle" style={{ height: `${v}%` }} />
+              ))}
+            </div>
+            <div className="mt-3 flex justify-between text-[13px] text-fg-subtle tabular-nums">
+              <span>30 days ago</span>
+              <span>Today</span>
+            </div>
+          </div>
+        </ExamplePanel>
+      </Block>
 
-      {/* CTA */}
-      <Section spacing="xl" className="relative overflow-hidden grain">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -bottom-40 left-1/4 w-[38vw] h-[38vw] rounded-full bg-fg-strong/[0.03] blur-[120px]" />
+      <Block
+        title="Watchlists that matter to renewal."
+        lead="Each watchlist runs on a schedule over your own data. You choose the rules; these are typical ones."
+      >
+        <ExamplePanel title="Account management watchlists">
+          <p className="px-5 pt-4 text-[13px] text-fg-subtle md:hidden">Swipe sideways for every column.</p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-[15px]">
+              <thead>
+                <tr className="border-b border-border text-[13.5px] text-fg-subtle">
+                  <th className="px-6 py-3 font-normal">Watchlist</th>
+                  <th className="px-6 py-3 font-normal text-right">Accounts raised</th>
+                  <th className="px-6 py-3 font-normal">Top account</th>
+                </tr>
+              </thead>
+              <tbody>
+                {watchlists.map(w => (
+                  <tr key={w.name} className="border-b border-border last:border-0">
+                    <td className="px-6 py-4 text-fg-strong">{w.name}</td>
+                    <td className="px-6 py-4 text-right tabular-nums text-fg-mid">{w.hits}</td>
+                    <td className="px-6 py-4 text-fg-mid">{w.top}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ExamplePanel>
+      </Block>
+
+      <Block title="An account manager’s day with Nia">
+        <div className="max-w-4xl">
+          <Steps steps={DAY} />
         </div>
-        <Container size="wide" className="relative">
-          <div className="max-w-4xl">
-            <Reveal>
-              <h2 className="text-h2 text-gradient-aurora mb-10">
-                Never learn about a churn <span className="text-fg-mid">from the QBR again.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <CTALink href="/contact" variant="solid" size="lg" arrow>
-                Book a demo
-              </CTALink>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
+      </Block>
+
+      <RelatedLinks title="Teams that share the same accounts" links={[L.customerSupport, L.sales, L.delivery]} />
     </main>
+  );
+}
+
+function Fact({ label, value }: { label: string; value: ReactNode }) {
+  return (
+    <div>
+      <p className="text-[13.5px] text-fg-subtle">{label}</p>
+      <p className="mt-1.5 font-display text-[20px] font-semibold text-fg-strong tabular-nums">{value}</p>
+    </div>
   );
 }

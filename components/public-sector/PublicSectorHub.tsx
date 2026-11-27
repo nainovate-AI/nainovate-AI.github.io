@@ -28,7 +28,7 @@ const SPACES: {
   department: string;
   role: string;
 }[] = [
-  { key: 'building-permits', label: 'Building Permits', letter: 'B', department: 'Alex Nguyen', role: 'Permit Officer' },
+  { key: 'building-permits', label: 'Building Permits', letter: 'B', department: 'Anjali Rao', role: 'Permit Officer' },
 ];
 
 const FEATURES: { key: FeatureKey; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
@@ -109,8 +109,7 @@ export default function PublicSectorHub() {
               </div>
               {(!sidebarCollapsed || mobileOpen) && (
                 <div className="min-w-0 ml-2.5 md:block">
-                  <p className="text-sm font-semibold text-fg-strong leading-tight">GenX</p>
-                  <p className="text-[10px] text-fg-strong/50 leading-tight">AI Decision Workspace</p>
+                  <p className="text-sm font-semibold text-fg-strong leading-tight">Nia</p>
                 </div>
               )}
             </button>
@@ -179,7 +178,7 @@ export default function PublicSectorHub() {
                 <>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-fg-strong truncate">{space.department}</p>
-                    <p className="text-[10px] text-fg-strong/50 truncate">{space.role}</p>
+                    <p className="text-[11px] text-fg-strong/50 truncate">{space.role}</p>
                   </div>
                   <ChevronDown className="w-3.5 h-3.5 text-fg-strong/40 shrink-0" />
                 </>

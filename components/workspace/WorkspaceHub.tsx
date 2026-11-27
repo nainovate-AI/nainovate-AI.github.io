@@ -160,8 +160,8 @@ function PickerContent({ spaces, activeSpace, onSelect }: {
   return (
     <>
       <div className="px-4 py-2 border-b border-fg-strong/5">
-        <p className="text-[10px] font-semibold text-fg-strong/50 tracking-widest uppercase">
-          Enterprise Demo
+        <p className="text-[11px] font-semibold text-fg-strong/50 tracking-widest uppercase">
+          Kestrel Foods · demo
         </p>
       </div>
       <div className="p-2">
@@ -201,17 +201,17 @@ const SPACES: {
   persona: string;
   role: string;
 }[] = [
-  { key: 'customer-success', label: 'Customer Success', letter: 'C', persona: 'Alex Morgan', role: 'CSM Director' },
-  { key: 'customer-support', label: 'Customer Support', letter: 'C', persona: 'Jordan Chen', role: 'Support Head' },
-  { key: 'sales', label: 'Sales', letter: 'S', persona: 'Riley Patel', role: 'AE Lead' },
-  { key: 'delivery', label: 'Delivery', letter: 'D', persona: 'Sam Rivera', role: 'Delivery Lead' },
+  { key: 'customer-success', label: 'Account management', letter: 'A', persona: 'Meera K.', role: 'Account manager' },
+  { key: 'customer-support', label: 'Customer service', letter: 'C', persona: 'Nisha P.', role: 'Customer service lead' },
+  { key: 'sales', label: 'Sales', letter: 'S', persona: 'Vikram T.', role: 'Sales lead' },
+  { key: 'delivery', label: 'Operations', letter: 'O', persona: 'Priya S.', role: 'Dispatch lead' },
 ];
 
 const FEATURES: { key: FeatureKey; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
   { key: 'command-center', label: 'Command Center', Icon: Home },
   { key: 'dashboard', label: 'Dashboard', Icon: BarChart3 },
   { key: 'ask', label: 'Ask', Icon: MessageSquare },
-  { key: 'trace', label: 'Trace / Audit', Icon: FileText },
+  { key: 'trace', label: 'Trace and audit', Icon: FileText },
 ];
 
 export default function WorkspaceHub() {
@@ -352,7 +352,7 @@ export default function WorkspaceHub() {
                 <Sparkles className="w-4 h-4" />
               </div>
               {!sidebarCollapsed && (
-                <p className="text-sm font-semibold text-fg-strong leading-tight ml-2.5">GenX</p>
+                <p className="text-sm font-semibold text-fg-strong leading-tight ml-2.5">Nia</p>
               )}
             </button>
           </div>
@@ -484,7 +484,7 @@ export default function WorkspaceHub() {
               {!sidebarCollapsed && (
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-fg-strong truncate">{space.persona}</p>
-                  <p className="text-[10px] text-fg-strong/50 truncate">{space.role}</p>
+                  <p className="text-[11px] text-fg-strong/50 truncate">{space.role}</p>
                 </div>
               )}
             </div>
@@ -529,6 +529,9 @@ export default function WorkspaceHub() {
                 <Menu className="w-5 h-5" />
               </button>
               <p className="text-sm text-fg-strong truncate">{feature.label}</p>
+              <span className="shrink-0">
+                <Pill tone="neutral">Demo · fictional data</Pill>
+              </span>
             </div>
             <button
               type="button"
@@ -671,7 +674,7 @@ function Dialog({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block mb-4 last:mb-0">
-      <span className="text-[10px] font-semibold tracking-widest uppercase text-fg-strong/50 mb-1.5 block">
+      <span className="text-[11px] font-semibold tracking-widest uppercase text-fg-strong/50 mb-1.5 block">
         {label}
       </span>
       {children}
@@ -783,7 +786,7 @@ function Pill({ children, tone = 'neutral' }: { children: React.ReactNode; tone?
   const c = map[tone];
   return (
     <span
-      className="text-[10px] font-medium px-2 py-0.5 rounded uppercase tracking-wider"
+      className="text-[11px] font-medium px-2 py-0.5 rounded uppercase tracking-wider"
       style={{ background: c.bg, color: c.fg }}
     >
       {children}
@@ -809,7 +812,7 @@ function CommandCenter({
   onToast: (msg: string) => void;
 }) {
   const d = COMMAND_DATA[space];
-  const [actionState, setActionState] = useState<Record<number, 'approved' | 'auto-running' | 'scheduled'>>({});
+  const [actionState, setActionState] = useState<Record<number, 'approved' | 'scheduled'>>({});
   const [detailAction, setDetailAction] = useState<CmdAction | null>(null);
   const [detailWorkflow, setDetailWorkflow] = useState<CmdWorkflow | null>(null);
   const [detailWatchlist, setDetailWatchlist] = useState<CmdWatchlist | null>(null);
@@ -844,10 +847,7 @@ function CommandCenter({
       onToast(`Scheduled · ${when.toLocaleString()}`);
     } else if (pendingCta.cta === 'Approve') {
       setActionState((p) => ({ ...p, [pendingCta.idx]: 'approved' }));
-      onToast('Approved · workflow started');
-    } else if (pendingCta.cta === 'Auto-run') {
-      setActionState((p) => ({ ...p, [pendingCta.idx]: 'auto-running' }));
-      onToast('Auto-running · no approval needed');
+      onToast(`Approved by ${persona} · recorded in the trace`);
     }
     setPendingCta(null);
   }
@@ -865,8 +865,8 @@ function CommandCenter({
             ✦
           </span>
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold text-fg-strong/50 tracking-widest uppercase mb-1">
-              GenX Summary · as of today
+            <p className="text-[11px] font-semibold text-fg-strong/50 tracking-widest uppercase mb-1">
+              Nia summary · as of today
             </p>
             <p className="text-sm font-medium text-fg-strong break-words">{d.summary.headline}</p>
             <p className="text-sm text-fg-strong/60 mt-1 break-words">{d.summary.sub}</p>
@@ -904,11 +904,11 @@ function CommandCenter({
                   <p className="text-base font-medium text-fg-strong mt-3">{a.title}</p>
                   <p className="text-xs text-fg-strong/50 mt-1">{a.account}</p>
                   <div className="mt-4">
-                    <p className="text-[10px] uppercase tracking-wider text-fg-strong/50 mb-1 break-words">{a.metric.label}</p>
+                    <p className="text-[11px] uppercase tracking-wider text-fg-strong/50 mb-1 break-words">{a.metric.label}</p>
                     <div className="flex items-end justify-between gap-3 min-w-0">
                       <p className="text-2xl font-semibold text-fg-strong min-w-0 break-words">{a.metric.value}</p>
                       <div className="text-right shrink-0">
-                        <p className="text-[10px] uppercase tracking-wider text-fg-strong/50">Status</p>
+                        <p className="text-[11px] uppercase tracking-wider text-fg-strong/50">Status</p>
                         <p className="text-xs text-fg-strong break-words">{a.status}</p>
                       </div>
                     </div>
@@ -920,19 +920,14 @@ function CommandCenter({
                         background:
                           actionState[i] === 'approved'
                             ? 'var(--gd-success-soft)'
-                            : actionState[i] === 'auto-running'
-                            ? 'var(--gd-info-soft)'
                             : 'var(--gd-primary-soft)',
                         color:
                           actionState[i] === 'approved'
                             ? 'var(--gd-success-fg)'
-                            : actionState[i] === 'auto-running'
-                            ? 'var(--gd-info-fg)'
                             : 'var(--gd-fg)',
                       }}
                     >
-                      {actionState[i] === 'approved' && '✓ Approved · workflow started'}
-                      {actionState[i] === 'auto-running' && '⟳ Auto-running…'}
+                      {actionState[i] === 'approved' && `✓ Approved by ${persona}`}
                       {actionState[i] === 'scheduled' && '⏱ Scheduled · tomorrow 09:00'}
                     </div>
                   ) : (
@@ -1020,15 +1015,15 @@ function CommandCenter({
           <div className="grid grid-cols-3 gap-4 mb-4">
             <div>
               <p className="text-2xl font-semibold" style={{ color: 'var(--gd-primary)' }}>{d.workflows.in_progress}</p>
-              <p className="text-[10px] uppercase tracking-wider text-fg-strong/50 mt-1">In progress</p>
+              <p className="text-[11px] uppercase tracking-wider text-fg-strong/50 mt-1">In progress</p>
             </div>
             <div>
               <p className="text-2xl font-semibold" style={{ color: 'var(--gd-warning)' }}>{d.workflows.awaiting}</p>
-              <p className="text-[10px] uppercase tracking-wider text-fg-strong/50 mt-1">Awaiting approval</p>
+              <p className="text-[11px] uppercase tracking-wider text-fg-strong/50 mt-1">Awaiting approval</p>
             </div>
             <div>
               <p className="text-2xl font-semibold" style={{ color: 'var(--gd-success)' }}>{d.workflows.completed}</p>
-              <p className="text-[10px] uppercase tracking-wider text-fg-strong/50 mt-1">Completed today</p>
+              <p className="text-[11px] uppercase tracking-wider text-fg-strong/50 mt-1">Completed today</p>
             </div>
           </div>
           <div className="space-y-2">
@@ -1068,7 +1063,7 @@ function CommandCenter({
             >
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-fg-strong break-words">{r.title}</p>
-                <p className="text-[10px] text-fg-strong/50 mt-0.5">{r.when}</p>
+                <p className="text-[11px] text-fg-strong/50 mt-0.5">{r.when}</p>
               </div>
               <p className={`text-xs font-medium shrink-0 text-right whitespace-nowrap ${r.tone === 'green' ? 'text-green-400' : 'text-fg-strong/60'}`}>{r.impact}</p>
             </button>
@@ -1092,7 +1087,7 @@ function CommandCenter({
               className="w-full flex items-center justify-between gap-3 py-2.5 border-b border-fg-strong/5 last:border-0 hover:bg-fg-strong/[0.02] px-2 -mx-2 rounded text-left transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <span className="w-7 h-7 rounded flex items-center justify-center text-[10px] font-medium shrink-0" style={{ background: 'var(--gd-muted)' }}>
+                <span className="w-7 h-7 rounded flex items-center justify-center text-[11px] font-medium shrink-0" style={{ background: 'var(--gd-muted)' }}>
                   {w.code}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -1103,7 +1098,7 @@ function CommandCenter({
                 </div>
               </div>
               <div className="text-right shrink-0 whitespace-nowrap">
-                <p className="text-[10px] uppercase text-fg-strong/50 tracking-wider">Score</p>
+                <p className="text-[11px] uppercase text-fg-strong/50 tracking-wider">Score</p>
                 <p className="text-sm font-medium text-fg-strong">{w.score}</p>
               </div>
             </button>
@@ -1111,22 +1106,20 @@ function CommandCenter({
         </Card>
       </div>
 
-      {/* CTA confirm dialog (Approve / Auto-run / Schedule) */}
+      {/* CTA confirm dialog (Approve / Schedule) — a person always decides */}
       <Dialog
         open={!!pendingCta}
         onClose={() => setPendingCta(null)}
         title={
           pendingCta?.cta === 'Approve'
             ? 'Approve recommended action'
-            : pendingCta?.cta === 'Auto-run'
-            ? 'Auto-run without approval'
             : 'Schedule action'
         }
         footer={
           <>
             <BtnSecondary onClick={() => setPendingCta(null)}>Cancel</BtnSecondary>
             <BtnPrimary onClick={confirmCta}>
-              {pendingCta?.cta === 'Schedule' ? 'Schedule' : pendingCta?.cta === 'Auto-run' ? 'Start auto-run' : 'Approve'}
+              {pendingCta?.cta === 'Schedule' ? 'Schedule' : 'Approve'}
             </BtnPrimary>
           </>
         }
@@ -1153,9 +1146,8 @@ function CommandCenter({
           </div>
         ) : (
           <p className="text-sm text-fg-strong/70">
-            {pendingCta?.cta === 'Approve'
-              ? `Approve action for ${pendingCta?.account}? Workflow will run immediately.`
-              : `Enable auto-run for ${pendingCta?.account}? Future actions of this type will fire without approval.`}
+            Approve this action for {pendingCta?.account}? It runs only after your approval, and the trace records
+            who approved it, when, and on what evidence.
           </p>
         )}
       </Dialog>
@@ -1171,21 +1163,21 @@ function CommandCenter({
           <div className="space-y-4 text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="min-w-0">
-                <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Account</p>
+                <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Account</p>
                 <p className="text-fg-strong break-words">{detailAction.account}</p>
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Risk</p>
+                <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Risk</p>
                 <Pill tone={detailAction.risk === 'high' ? 'red' : detailAction.risk === 'medium' ? 'yellow' : 'green'}>
                   {detailAction.risk}
                 </Pill>
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">{detailAction.metric.label}</p>
+                <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">{detailAction.metric.label}</p>
                 <p className="text-fg-strong font-medium break-words">{detailAction.metric.value}</p>
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Status</p>
+                <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Status</p>
                 <p className="text-fg-strong break-words">{detailAction.status}</p>
               </div>
             </div>
@@ -1221,14 +1213,14 @@ function CommandCenter({
         {detailWorkflow && (
           <div className="space-y-3 text-sm">
             <div>
-              <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-1">Status</p>
+              <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-1">Status</p>
               <Pill tone={detailWorkflow.tone === 'blue' ? 'blue' : detailWorkflow.tone === 'yellow' ? 'yellow' : 'green'}>
                 {detailWorkflow.status}
               </Pill>
             </div>
             <p className="text-fg-strong/70">
-              This workflow was auto-triggered by the associated watchlist. Open the trace to see every step,
-              weighted signals, and evidence rows.
+              This workflow started from a watchlist signal and runs only on steps a person approved. Open the
+              trace to see every step, weighted signals, and evidence rows.
             </p>
           </div>
         )}
@@ -1257,18 +1249,18 @@ function CommandCenter({
           <div className="space-y-3 text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="min-w-0">
-                <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Health score</p>
+                <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Health score</p>
                 <p className="text-3xl font-semibold text-fg-strong break-words">{detailWatchlist.score}</p>
               </div>
               <div className="min-w-0">
-                <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Risk</p>
+                <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-1 break-words">Risk</p>
                 <Pill tone={detailWatchlist.risk === 'high' ? 'red' : detailWatchlist.risk === 'medium' ? 'yellow' : 'green'}>
                   {detailWatchlist.risk} risk
                 </Pill>
               </div>
             </div>
             <p className="text-fg-strong/70">
-              Account is being monitored by an active watchlist. Open the trace to see the signals that fired
+              This item is being monitored by an active watchlist. Open the trace to see the signals that fired
               and the recommended actions in flight.
             </p>
           </div>
@@ -1302,9 +1294,7 @@ function Dashboard({
   const [fRange, setFRange] = useState('30d');
   const [wPreset, setWPreset] = useState('Executive Overview');
   const [wQuery, setWQuery] = useState('');
-  const [wTaskId, setWTaskId] = useState('');
   const [wLang, setWLang] = useState('en');
-  const [wForceRefresh, setWForceRefresh] = useState(false);
   const [wErr, setWErr] = useState('');
 
   function applyFilters() {
@@ -1321,14 +1311,9 @@ function Dashboard({
       setWErr('Query required');
       return;
     }
-    if (!wTaskId.trim()) {
-      setWErr('Task ID required');
-      return;
-    }
     setWidgetOpen(false);
     onToast(`Widget added · ${wPreset}`);
     setWQuery('');
-    setWTaskId('');
     setWErr('');
   }
 
@@ -1337,7 +1322,7 @@ function Dashboard({
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold text-fg-strong">Dashboards</h1>
-          <p className="text-sm text-fg-strong/50 mt-1 break-words">Real-time views of your customers, health, and actions — {spaceLabel}</p>
+          <p className="text-sm text-fg-strong/50 mt-1 break-words">Views of your customers, deliveries and actions — {spaceLabel}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <input
@@ -1365,7 +1350,7 @@ function Dashboard({
 
       {/* Tabs */}
       <div className="flex gap-6 border-b border-fg-strong/10 overflow-x-auto">
-        {['Overview', 'Health', 'Renewals', 'Adoption', 'Engagement', 'Revenue', 'Support', 'Custom'].map((t, i) => (
+        {['Overview', 'Accounts', 'Deliveries', 'Quality', 'Orders', 'Revenue', 'Service', 'Custom'].map((t, i) => (
           <button
             key={t}
             onClick={() => setTab(i)}
@@ -1414,7 +1399,7 @@ function Dashboard({
                 <p className="text-lg font-semibold text-fg-strong">
                   {d.distribution.reduce((a, b) => a + b.count, 0).toLocaleString()}
                 </p>
-                <p className="text-[10px] text-fg-strong/50 uppercase tracking-wider">Total</p>
+                <p className="text-[11px] text-fg-strong/50 uppercase tracking-wider">Total</p>
               </div>
             </div>
             <div className="flex-1 min-w-0 space-y-2 w-full">
@@ -1438,19 +1423,27 @@ function Dashboard({
               <option>Last 90 Days</option>
             </select>
           </div>
-          <svg viewBox="0 0 300 140" className="w-full h-32">
-            <path
-              d="M0,110 L40,105 L80,98 L120,80 L160,70 L200,55 L240,42 L300,38"
-              stroke="var(--gd-primary)"
-              strokeWidth="2"
-              fill="none"
-              strokeLinecap="round"
-            />
+          {/* Stretches to the card's width at any screen size; dots are HTML so they stay round. */}
+          <div className="relative h-32 w-full">
+            <svg viewBox="0 0 300 140" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+              <path
+                d="M0,110 L40,105 L80,98 L120,80 L160,70 L200,55 L240,42 L300,38"
+                stroke="var(--gd-primary)"
+                strokeWidth="2"
+                fill="none"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
             {[0, 40, 80, 120, 160, 200, 240, 300].map((x, i) => (
-              <circle key={i} cx={x} cy={[110, 105, 98, 80, 70, 55, 42, 38][i]} r="3" fill="var(--gd-primary)" />
+              <span
+                key={i}
+                className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                style={{ left: `${(x / 300) * 100}%`, top: `${([110, 105, 98, 80, 70, 55, 42, 38][i] / 140) * 100}%`, background: 'var(--gd-primary)' }}
+              />
             ))}
-          </svg>
-          <div className="flex justify-between text-[10px] text-fg-strong/50 mt-2">
+          </div>
+          <div className="flex justify-between text-[11px] text-fg-strong/60 mt-2">
             <span>Day 1</span>
             <span>Day 15</span>
             <span>Today</span>
@@ -1469,9 +1462,9 @@ function Dashboard({
           </SectionTitle>
           <div className="space-y-3">
             {[
-              { label: 'Mid Market', value: 60, amount: '$1.2M' },
-              { label: 'Enterprise', value: 42, amount: '$850K' },
-              { label: 'Strategic', value: 18, amount: '$350K' },
+              { label: 'Supermarkets', value: 87, amount: '₹48.9 cr' },
+              { label: 'Cafés and restaurants', value: 7, amount: '₹4.2 cr' },
+              { label: 'Hotels', value: 6, amount: '₹3.1 cr' },
             ].map((s) => (
               <div key={s.label}>
                 <div className="flex justify-between gap-2 text-xs mb-1 min-w-0">
@@ -1501,7 +1494,7 @@ function Dashboard({
         {/* Desktop table */}
         <div className="hidden sm:block overflow-x-auto">
           <div className="min-w-[440px]">
-            <div className="grid grid-cols-12 gap-3 pb-3 border-b border-fg-strong/5 text-[10px] tracking-widest text-fg-strong/50 uppercase">
+            <div className="grid grid-cols-12 gap-3 pb-3 border-b border-fg-strong/5 text-[11px] tracking-widest text-fg-strong/50 uppercase">
               <span className="col-span-5">Account</span>
               <span className="col-span-2 text-right">Health</span>
               <span className="col-span-3 text-right">Risk</span>
@@ -1514,7 +1507,7 @@ function Dashboard({
                 className="w-full grid grid-cols-12 gap-3 py-3 border-b border-fg-strong/5 last:border-0 items-center hover:bg-fg-strong/[0.02] rounded transition-colors text-left"
               >
                 <div className="col-span-5 flex items-center gap-3">
-                  <span className="w-7 h-7 rounded flex items-center justify-center text-[10px] font-medium" style={{ background: 'var(--gd-muted)' }}>
+                  <span className="w-7 h-7 rounded flex items-center justify-center text-[11px] font-medium" style={{ background: 'var(--gd-muted)' }}>
                     {a.code}
                   </span>
                   <span className="text-sm text-fg-strong">{a.name}</span>
@@ -1545,7 +1538,7 @@ function Dashboard({
               className="text-left w-full rounded-lg border border-fg-strong/10 bg-fg-strong/[0.02] hover:bg-fg-strong/[0.04] transition-colors p-4"
             >
               <div className="flex items-center gap-3 mb-3">
-                <span className="w-7 h-7 rounded flex items-center justify-center text-[10px] font-medium shrink-0" style={{ background: 'var(--gd-muted)' }}>
+                <span className="w-7 h-7 rounded flex items-center justify-center text-[11px] font-medium shrink-0" style={{ background: 'var(--gd-muted)' }}>
                   {a.code}
                 </span>
                 <span className="text-sm text-fg-strong flex-1 truncate">{a.name}</span>
@@ -1595,18 +1588,17 @@ function Dashboard({
           <Field label="Region">
             <Select value={fRegion} onChange={(e) => setFRegion(e.target.value)}>
               <option value="all">All regions</option>
-              <option value="na">North America</option>
-              <option value="emea">EMEA</option>
-              <option value="apac">APAC</option>
-              <option value="latam">LATAM</option>
+              <option value="riverside">Riverside DC area</option>
+              <option value="north">North DC area</option>
+              <option value="coastal">Coastal routes</option>
             </Select>
           </Field>
           <Field label="Segment">
             <Select value={fSegment} onChange={(e) => setFSegment(e.target.value)}>
               <option value="all">All segments</option>
-              <option value="enterprise">Enterprise</option>
-              <option value="mid-market">Mid Market</option>
-              <option value="strategic">Strategic</option>
+              <option value="supermarkets">Supermarkets</option>
+              <option value="cafes">Cafés and restaurants</option>
+              <option value="hotels">Hotels</option>
             </Select>
           </Field>
         </div>
@@ -1649,10 +1641,10 @@ function Dashboard({
         <Field label="Widget preset">
           <Select value={wPreset} onChange={(e) => setWPreset(e.target.value)}>
             <option value="Executive Overview">Executive Overview</option>
-            <option value="Revenue Risk">Revenue Risk</option>
+            <option value="Business at Risk">Business at Risk</option>
             <option value="Renewal Forecast">Renewal Forecast</option>
-            <option value="Adoption Analytics">Adoption Analytics</option>
-            <option value="CSM Workspace">CSM Workspace</option>
+            <option value="Delivery Performance">Delivery Performance</option>
+            <option value="Account Manager View">Account Manager View</option>
             <option value="Custom Query">Custom Query</option>
           </Select>
         </Field>
@@ -1666,38 +1658,14 @@ function Dashboard({
             style={{ border: '1px solid var(--gd-border)' }}
           />
         </Field>
-        <Field label="Task ID">
-          <input
-            type="text"
-            value={wTaskId}
-            onChange={(e) => setWTaskId(e.target.value)}
-            placeholder="ObjectId of the analytics task"
-            className="w-full text-sm px-3 py-2 rounded bg-transparent text-fg-strong placeholder:text-fg-strong/40 outline-none focus:border-fg-strong/40 font-mono"
-            style={{ border: '1px solid var(--gd-border)' }}
-          />
+        <Field label="Answer language">
+          <Select value={wLang} onChange={(e) => setWLang(e.target.value)}>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="te">Telugu</option>
+            <option value="ar">Arabic</option>
+          </Select>
         </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Language">
-            <Select value={wLang} onChange={(e) => setWLang(e.target.value)}>
-              <option value="en">English</option>
-              <option value="es">Spanish</option>
-              <option value="ar">Arabic</option>
-              <option value="hi">Hindi</option>
-              <option value="te">Telugu</option>
-            </Select>
-          </Field>
-          <Field label="Force refresh">
-            <label className="flex items-center gap-2 pt-2 text-sm text-fg-strong cursor-pointer">
-              <input
-                type="checkbox"
-                checked={wForceRefresh}
-                onChange={(e) => setWForceRefresh(e.target.checked)}
-                className="cursor-pointer"
-              />
-              Bypass cache
-            </label>
-          </Field>
-        </div>
         {wErr && (
           <p className="text-xs mt-2" style={{ color: 'var(--gd-danger-fg)' }}>
             {wErr}
@@ -1716,48 +1684,78 @@ const FALLBACK: BotAnswer = {
   question: '',
   direct: {
     headline: "I don't have specific data on that question.",
-    sub: 'Try one of the suggested follow-ups below, or ask about at-risk accounts, revenue, deals, tickets, or milestones.',
+    sub: 'Try one of the suggested follow-ups below, or ask about accounts, deliveries, customer calls, deals, or trucks.',
   },
-  followups: ['Which customers are at risk?', 'What actions should I take?', 'Show me the trace'],
+  followups: ['What should I do today?', 'Compare with last month'],
 };
+
+/** Question words carry no topic: "Which deliveries…" must not match "Which key accounts…". */
+const STOP_WORDS = new Set([
+  'which', 'what', 'when', 'where', 'who', 'whom', 'whose', 'why', 'how',
+  'show', 'tell', 'give', 'list', 'find', 'about', 'there', 'their', 'have', 'does', 'should', 'could',
+  'would', 'this', 'that', 'these', 'those', 'with', 'from', 'your', 'them', 'they', 'into', 'some',
+  'need', 'needs', 'right', 'please', 'today', 'were', 'been', 'being', 'will',
+]);
 
 function tokenize(s: string): string[] {
   return s
     .toLowerCase()
     .replace(/[^\w\s]/g, ' ')
     .split(/\s+/)
-    .filter((t) => t.length > 3);
+    .filter((t) => t.length > 3 && !STOP_WORDS.has(t));
 }
 
+function scoreAnswer(qTokens: string[], a: BotAnswer): number {
+  let score = 0;
+  for (const t of qTokens) {
+    for (const at of tokenize(a.question)) {
+      if (at === t) score += 3;
+      else if (at.startsWith(t) || t.startsWith(at)) score += 2;
+      else if (at.includes(t) || t.includes(at)) score += 1;
+    }
+  }
+  return score;
+}
+
+/**
+ * The best answer in this space; if this space has none, the best answer from
+ * another space (a dispatch question asked from Account management still gets
+ * the operations answer), and only then the fallback.
+ */
 function lookupAnswer(q: string, space: SpaceKey): BotAnswer {
   const norm = q.toLowerCase().trim();
-  const { seed, bank } = ASK_BUNDLE[space];
-  const all: BotAnswer[] = [seed, ...bank];
+  const answersOf = (k: SpaceKey): BotAnswer[] => [ASK_BUNDLE[k].seed, ...ASK_BUNDLE[k].bank];
+  const others = (Object.keys(ASK_BUNDLE) as SpaceKey[]).filter((k) => k !== space);
 
-  const exact = all.find((a) => a.question.toLowerCase().trim() === norm);
-  if (exact) return exact;
+  for (const k of [space, ...others]) {
+    const exact = answersOf(k).find((a) => a.question.toLowerCase().trim() === norm);
+    if (exact) return exact;
+  }
+
+  // "What do I do today?", "What first?", "My priorities this morning" — the
+  // space's to-do answer, however it is phrased (its words are all stop words).
+  const todo = /\b(do|focus|priorit\w*|first|start)\b/.test(norm) && /\b(today|now|first|morning|priorit\w*)\b/.test(norm);
+  if (todo) {
+    // A space without a to-do answer opens on its daily priorities: use that seed.
+    return answersOf(space).find((a) => /^what should i do today\??$/i.test(a.question.trim())) ?? ASK_BUNDLE[space].seed;
+  }
 
   const qTokens = tokenize(norm);
   if (!qTokens.length) return FALLBACK;
 
-  let best: BotAnswer | null = null;
-  let bestScore = 0;
-  for (const a of all) {
-    const aTokens = tokenize(a.question);
-    let score = 0;
-    for (const t of qTokens) {
-      for (const at of aTokens) {
-        if (at === t) score += 3;
-        else if (at.startsWith(t) || t.startsWith(at)) score += 2;
-        else if (at.includes(t) || t.includes(at)) score += 1;
+  for (const k of [space, ...others]) {
+    let best: BotAnswer | null = null;
+    let bestScore = 0;
+    for (const a of answersOf(k)) {
+      const score = scoreAnswer(qTokens, a);
+      if (score > bestScore) {
+        bestScore = score;
+        best = a;
       }
     }
-    if (score > bestScore) {
-      bestScore = score;
-      best = a;
-    }
+    if (best && bestScore >= 3) return best;
   }
-  return bestScore >= 3 ? best! : FALLBACK;
+  return FALLBACK;
 }
 
 type ChatMessage = { role: 'user' | 'bot'; text: string; answer?: BotAnswer; ts: string };
@@ -1812,6 +1810,11 @@ function Ask({
     } else if (messages.length > prevMessagesLenRef.current) {
       // New message appended — scroll to bottom
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      // On a phone the conversation is part of the page (no inner scroll box):
+      // bring the new message into view instead.
+      if (window.matchMedia('(max-width: 1023px)').matches) {
+        (scrollRef.current.lastElementChild as HTMLElement | null)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
     prevMessagesLenRef.current = messages.length;
   }, [messages.length]);
@@ -1840,14 +1843,14 @@ function Ask({
       <div className="lg:col-span-9">
         <h1 className="text-xl font-semibold text-fg-strong mb-4">AI Agent</h1>
 
-        <div ref={scrollRef} className="max-h-[70vh] overflow-y-auto pr-1 space-y-4">
+        <div ref={scrollRef} className="scroll-mt-16 space-y-4 lg:max-h-[70vh] lg:overflow-y-auto lg:pr-1 [&>*]:scroll-mt-16">
           {messages.map((m, idx) => {
             if (m.role === 'user') {
               return (
                 <div key={idx} className="flex justify-end">
                   <div className="rounded-2xl px-4 py-3 max-w-xl text-fg-strong" style={{ background: 'var(--gd-primary)' }}>
                     <p className="text-sm">{m.text}</p>
-                    <p className="text-[10px] text-fg-strong/70 mt-1">{m.ts}</p>
+                    <p className="text-[11px] text-fg-strong/70 mt-1">{m.ts}</p>
                   </div>
                 </div>
               );
@@ -1858,8 +1861,9 @@ function Ask({
           })}
         </div>
 
-        {/* Composer */}
-        <Card className="p-3 mt-4 flex items-center gap-3">
+        {/* Composer — stays at the bottom of the screen on a phone */}
+        <div className="sticky bottom-0 z-10 -mx-1 mt-4 bg-bg px-1 pb-3 pt-2 lg:static lg:mx-0 lg:bg-transparent lg:p-0">
+        <Card className="p-3 flex items-center gap-3">
           <button
             onClick={() => onToast('Attach file: coming soon')}
             className="text-fg-strong/40 hover:text-fg-strong p-1"
@@ -1891,6 +1895,7 @@ function Ask({
             <Send className="w-3.5 h-3.5" />
           </button>
         </Card>
+        </div>
       </div>
 
       {/* Right rail */}
@@ -1902,10 +1907,10 @@ function Ask({
               <div key={i.label} className="py-2 border-b border-fg-strong/5 last:border-0">
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-fg-strong/50 text-xs">{i.icon}</span>
-                  <p className="text-[10px] uppercase tracking-wider text-fg-strong/50">{i.label}</p>
+                  <p className="text-[11px] uppercase tracking-wider text-fg-strong/50">{i.label}</p>
                 </div>
                 <p className="text-xl font-semibold text-fg-strong">{i.value}</p>
-                <p className="text-[10px] text-green-400 mt-0.5">{i.delta}</p>
+                <p className="text-[11px] text-fg-strong/60 mt-0.5">{i.delta}</p>
               </div>
             ))}
           </Card>
@@ -1954,14 +1959,14 @@ function BotCard({
         <span className="w-6 h-6 rounded flex items-center justify-center text-fg-strong text-xs shrink-0" style={{ background: 'var(--gd-primary)' }}>
           ✦
         </span>
-        <span className="text-sm font-medium text-fg-strong min-w-0 truncate">GenX Copilot</span>
+        <span className="text-sm font-medium text-fg-strong min-w-0 truncate">Ask Nia</span>
         {a.table && <span className="shrink-0"><Pill tone="neutral">TABLE</Pill></span>}
         <span className="ml-auto text-xs text-fg-strong/50 shrink-0 whitespace-nowrap">{ts}</span>
       </div>
 
       {/* Direct answer */}
       <div className="rounded-lg p-4 mb-4" style={{ background: 'var(--gd-primary-soft)' }}>
-        <p className="text-[10px] font-semibold text-fg-strong/50 tracking-widest uppercase mb-2">✦ Direct Answer</p>
+        <p className="text-[11px] font-semibold text-fg-strong/50 tracking-widest uppercase mb-2">✦ Direct Answer</p>
         <p className="text-sm font-medium text-fg-strong">{a.direct.headline}</p>
         <p className="text-sm text-fg-strong/70 mt-1">{a.direct.sub}</p>
       </div>
@@ -1989,9 +1994,9 @@ function BotCard({
                 className="rounded-lg p-3 min-w-0"
                 style={{ background: 'var(--gd-muted-2)', border: '1px solid var(--gd-border)' }}
               >
-                <p className="text-[10px] uppercase tracking-wider text-fg-strong/50 mb-1 break-words">{i.label}</p>
+                <p className="text-[11px] uppercase tracking-wider text-fg-strong/50 mb-1 break-words">{i.label}</p>
                 <p className="text-xl font-semibold text-fg-strong break-words">{i.value}</p>
-                <p className="text-[10px] text-green-400 mt-1 break-words">{i.delta}</p>
+                <p className="text-[11px] text-fg-strong/60 mt-1 break-words">{i.delta}</p>
               </div>
             ))}
           </div>
@@ -2008,11 +2013,11 @@ function BotCard({
           {/* Desktop table */}
           <div className="hidden md:block overflow-x-auto">
             <div className="min-w-[620px]">
-              <div className="grid grid-cols-12 gap-2 pb-2 border-b border-fg-strong/5 text-[10px] uppercase tracking-wider text-fg-strong/50">
+              <div className="grid grid-cols-12 gap-2 pb-2 border-b border-fg-strong/5 text-[11px] uppercase tracking-wider text-fg-strong/50">
                 <span className="col-span-3">Account</span>
                 <span className="col-span-1 text-right">Health</span>
                 <span className="col-span-2 text-center">Risk</span>
-                <span className="col-span-1 text-right">ARR</span>
+                <span className="col-span-1 text-right">Value</span>
                 <span className="col-span-3">Factors</span>
                 <span className="col-span-2">Owner</span>
               </div>
@@ -2023,21 +2028,21 @@ function BotCard({
                   className="w-full grid grid-cols-12 gap-2 py-2 border-b border-fg-strong/5 last:border-0 items-center hover:bg-fg-strong/[0.02] rounded transition-colors text-left"
                 >
                   <div className="col-span-3 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded flex items-center justify-center text-[10px]" style={{ background: 'var(--gd-muted)' }}>
+                    <span className="w-6 h-6 rounded flex items-center justify-center text-[11px]" style={{ background: 'var(--gd-muted)' }}>
                       {r.code}
                     </span>
                     <span className="text-sm text-fg-strong">{r.name}</span>
                   </div>
                   <span className="col-span-1 text-right text-sm text-fg-strong">{r.health}</span>
                   <span className="col-span-2 text-center">
-                    <Pill tone={r.risk === 'High' || r.risk === 'P0' || r.risk === 'Delay' || r.risk === 'M3 slip' || r.risk === 'Go-live risk' ? 'red' : r.risk === 'Medium' || r.risk === 'P1 Reopen' || r.risk === 'Hold' ? 'yellow' : 'green'}>
+                    <Pill tone={r.risk === 'High' || r.risk === 'Urgent' || r.risk === 'Delay' || r.risk === 'Late' || r.risk === 'At risk' ? 'red' : r.risk === 'Medium' || r.risk === 'Repeat' || r.risk === 'Hold' ? 'yellow' : 'green'}>
                       {r.risk}
                     </Pill>
                   </span>
                   <span className="col-span-1 text-right text-sm text-fg-strong">{r.arr}</span>
                   <span className="col-span-3 flex flex-wrap gap-1">
                     {r.factors.map((f) => (
-                      <span key={f} className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: 'var(--gd-muted)' }}>
+                      <span key={f} className="text-[11px] px-1.5 py-0.5 rounded" style={{ background: 'var(--gd-muted)' }}>
                         {f}
                       </span>
                     ))}
@@ -2057,18 +2062,18 @@ function BotCard({
                 className="text-left w-full rounded-lg border border-fg-strong/10 bg-fg-strong/[0.02] hover:bg-fg-strong/[0.04] transition-colors p-4"
               >
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="w-6 h-6 rounded flex items-center justify-center text-[10px] shrink-0" style={{ background: 'var(--gd-muted)' }}>
+                  <span className="w-6 h-6 rounded flex items-center justify-center text-[11px] shrink-0" style={{ background: 'var(--gd-muted)' }}>
                     {r.code}
                   </span>
                   <span className="text-sm text-fg-strong font-medium flex-1">{r.name}</span>
-                  <Pill tone={r.risk === 'High' || r.risk === 'P0' || r.risk === 'Delay' || r.risk === 'M3 slip' || r.risk === 'Go-live risk' ? 'red' : r.risk === 'Medium' || r.risk === 'P1 Reopen' || r.risk === 'Hold' ? 'yellow' : 'green'}>
+                  <Pill tone={r.risk === 'High' || r.risk === 'Urgent' || r.risk === 'Delay' || r.risk === 'Late' || r.risk === 'At risk' ? 'red' : r.risk === 'Medium' || r.risk === 'Repeat' || r.risk === 'Hold' ? 'yellow' : 'green'}>
                     {r.risk}
                   </Pill>
                 </div>
                 <dl className="grid grid-cols-2 gap-y-1.5 text-xs mb-3">
                   <dt className="text-fg-strong/50">Health</dt>
                   <dd className="text-fg-strong text-right">{r.health}</dd>
-                  <dt className="text-fg-strong/50">ARR</dt>
+                  <dt className="text-fg-strong/50">Value</dt>
                   <dd className="text-fg-strong text-right">{r.arr}</dd>
                   <dt className="text-fg-strong/50">Owner</dt>
                   <dd className="text-fg-strong text-right">{r.owner}</dd>
@@ -2076,7 +2081,7 @@ function BotCard({
                 {r.factors.length > 0 && (
                   <div className="flex flex-wrap gap-1 pt-2 border-t border-fg-strong/5">
                     {r.factors.map((f) => (
-                      <span key={f} className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: 'var(--gd-muted)' }}>
+                      <span key={f} className="text-[11px] px-1.5 py-0.5 rounded" style={{ background: 'var(--gd-muted)' }}>
                         {f}
                       </span>
                     ))}
@@ -2086,7 +2091,7 @@ function BotCard({
             ))}
           </div>
           <button onClick={() => onNavigate('dashboard')} className="text-xs mt-3 inline-block" style={{ color: 'var(--gd-primary)' }}>
-            View all at-risk customers →
+            View all at-risk items →
           </button>
         </>
       )}
@@ -2101,7 +2106,7 @@ function BotCard({
           <p className="text-xs text-fg-strong/60 mb-3">{a.reasoning.summary}</p>
           <div className="flex flex-wrap gap-2">
             {a.reasoning.factors.map((f) => (
-              <span key={f} className="text-[10px] px-2 py-1 rounded border border-fg-strong/10 text-fg-strong">
+              <span key={f} className="text-[11px] px-2 py-1 rounded border border-fg-strong/10 text-fg-strong">
                 {f}
               </span>
             ))}
@@ -2112,7 +2117,7 @@ function BotCard({
       {/* Followups — only on the most recent bot message */}
       {isLast && a.followups.length > 0 && (
         <>
-          <p className="text-[10px] uppercase tracking-wider text-fg-strong/50 mt-6 mb-3">You might also ask</p>
+          <p className="text-[11px] uppercase tracking-wider text-fg-strong/50 mt-6 mb-3">You might also ask</p>
           <div className="flex flex-wrap gap-2">
             {a.followups.map((f) => (
               <button
@@ -2210,7 +2215,7 @@ function Trace({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold text-fg-strong">Trace / Audit</h1>
+          <h1 className="text-2xl font-semibold text-fg-strong">Trace and audit</h1>
           <p className="text-sm text-fg-strong/50 mt-1 break-words">View system memory, decisions, actions, and audit trails.</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -2294,12 +2299,12 @@ function Trace({
           {/* Desktop table — hidden < md, no forced min-width scroll on mobile */}
           <div className="hidden md:block overflow-x-auto">
             <div className="min-w-[760px]">
-              <div className="grid grid-cols-12 gap-2 pb-2 border-b border-fg-strong/5 text-[10px] uppercase tracking-wider text-fg-strong/50">
-                <span className="col-span-4">User Message</span>
+              <div className="grid grid-cols-12 gap-2 pb-2 border-b border-fg-strong/5 text-[11px] uppercase tracking-wider text-fg-strong/50">
+                <span className="col-span-4">Question</span>
                 <span className="col-span-1">Scenario</span>
-                <span className="col-span-2">Product</span>
+                <span className="col-span-2">Source</span>
                 <span className="col-span-1 text-right">Conf.</span>
-                <span className="col-span-1">Ticket</span>
+                <span className="col-span-1">Record</span>
                 <span className="col-span-1">Status</span>
                 <span className="col-span-1">Feedback</span>
                 <span className="col-span-1 text-right">When</span>
@@ -2329,7 +2334,7 @@ function Trace({
                   <span className="col-span-1">
                     {o.feedback === 'satisfied' ? <Pill tone="green">satisfied</Pill> : <span className="text-fg-strong/40">—</span>}
                   </span>
-                  <span className="col-span-1 text-right text-fg-strong/50">{o.when.split(' ')[0]}<br /><span className="text-fg-strong/40">{o.when.split(' ').slice(1).join(' ')}</span></span>
+                  <span className="col-span-1 text-right text-fg-strong/50">{o.when.split(' · ')[0]}<br /><span className="text-fg-strong/40">{o.when.split(' · ').slice(1).join(' · ')}</span></span>
                 </button>
               ))}
             </div>
@@ -2356,7 +2361,7 @@ function Trace({
                 <dl className="grid grid-cols-2 gap-y-1.5 text-xs mb-3">
                   <dt className="text-fg-strong/50">Confidence</dt>
                   <dd className="text-fg-strong font-mono text-right">{o.confidence}%</dd>
-                  <dt className="text-fg-strong/50">Ticket</dt>
+                  <dt className="text-fg-strong/50">Record</dt>
                   <dd className="text-fg-strong font-mono text-right">{o.ticket || '—'}</dd>
                   <dt className="text-fg-strong/50">Status</dt>
                   <dd className="text-fg-strong text-right">{o.status}</dd>
@@ -2366,7 +2371,7 @@ function Trace({
                   </dd>
                 </dl>
 
-                <p className="text-[10px] text-fg-strong/40 pt-2 border-t border-fg-strong/5">{o.when}</p>
+                <p className="text-[11px] text-fg-strong/40 pt-2 border-t border-fg-strong/5">{o.when}</p>
               </button>
             ))}
           </div>
@@ -2384,10 +2389,10 @@ function Trace({
               <div className="flex items-start gap-2">
                 <span className="text-fg-strong/40 text-xs mt-0.5">⓪</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] font-semibold text-fg-strong/50 tracking-widest uppercase mb-1">{a.type}</p>
+                  <p className="text-[11px] font-semibold text-fg-strong/50 tracking-widest uppercase mb-1">{a.type}</p>
                   <p className="text-sm text-fg-strong leading-tight">{a.title}</p>
                   <p className="text-xs text-fg-strong/50 mt-1">{a.who}</p>
-                  <p className="text-[10px] text-fg-strong/40 mt-0.5">{a.when}</p>
+                  <p className="text-[11px] text-fg-strong/40 mt-0.5">{a.when}</p>
                 </div>
               </div>
             </div>
@@ -2417,7 +2422,7 @@ function Trace({
             />
             <div className="absolute inset-4 bg-bg rounded-full flex flex-col items-center justify-center">
               <p className="text-lg font-semibold text-fg-strong">{donutTotal.toLocaleString()}</p>
-              <p className="text-[10px] text-fg-strong/50 uppercase tracking-wider">Total</p>
+              <p className="text-[11px] text-fg-strong/50 uppercase tracking-wider">Total</p>
             </div>
           </div>
           <div className="mt-4 space-y-2">
@@ -2438,13 +2443,13 @@ function Trace({
               Manage →
             </button>
           </div>
-          <p className="text-[10px] uppercase tracking-wider text-fg-strong/50 mb-1">Average retention period</p>
+          <p className="text-[11px] uppercase tracking-wider text-fg-strong/50 mb-1">Average retention period</p>
           <p className="text-4xl font-semibold text-fg-strong">180</p>
           <p className="text-xs text-fg-strong/50 mb-4">days</p>
           <div className="text-xs space-y-2">
             <div className="flex justify-between gap-2 border-b border-fg-strong/5 pb-2">
               <span className="text-fg-strong/50 shrink-0">Oldest memory</span>
-              <span className="text-fg-strong text-right">Mar 14, 2026</span>
+              <span className="text-fg-strong text-right">26 weeks ago</span>
             </div>
             <div className="flex justify-between gap-2">
               <span className="text-fg-strong/50 shrink-0">Retention policy</span>
@@ -2471,13 +2476,13 @@ function Trace({
         <Card className="p-5">
           <div className="flex items-center justify-between gap-3 mb-4">
             <p className="text-sm font-medium text-fg-strong min-w-0">Compliance &amp; Security</p>
-            <button onClick={() => setActiveTab(4)} className="shrink-0 whitespace-nowrap text-[10px]" style={{ color: 'var(--gd-primary)' }}>
+            <button onClick={() => setActiveTab(4)} className="shrink-0 whitespace-nowrap text-[11px]" style={{ color: 'var(--gd-primary)' }}>
               View →
             </button>
           </div>
           {[
-            { name: 'SOC 2 Type II', status: 'Compliant', tone: 'green' as const },
-            { name: 'Data Encryption', status: 'At rest & transit', tone: 'green' as const },
+            { name: 'Tenant Isolation', status: 'Per organisation', tone: 'green' as const },
+            { name: 'Credentials', status: 'Encrypted at rest', tone: 'green' as const },
             { name: 'Access Controls', status: 'Role-based', tone: 'green' as const },
             { name: 'Audit Logging', status: 'Enabled', tone: 'green' as const },
             { name: 'Data Retention', status: 'Policy enforced', tone: 'green' as const },
@@ -2556,17 +2561,17 @@ function OutcomeDetailModal({ outcome, onClose }: { outcome: TraceOutcome; onClo
   }, [onClose]);
 
   const signals = [
-    { label: 'KB match confidence', weight: outcome.confidence / 100 },
-    { label: 'Ticket cluster density', weight: 0.34 },
-    { label: 'Novelty score', weight: outcome.scenario === 'New / unclear' ? 0.87 : 0.22 },
-    { label: 'Customer sentiment', weight: outcome.feedback === 'satisfied' ? 0.15 : 0.42 },
+    { label: 'Evidence match confidence', weight: outcome.confidence / 100 },
+    { label: 'Similar past cases', weight: 0.34 },
+    { label: 'Unusual pattern score', weight: outcome.tone === 'yellow' ? 0.81 : 0.22 },
+    { label: 'Customer impact', weight: outcome.feedback === 'satisfied' ? 0.15 : 0.42 },
   ];
 
   const evidence = [
-    { id: 'evd_01', src: 'Product KB', ref: `KB-${outcome.product.toLowerCase().replace(/\s/g, '-')}-01`, d: 'Article matched by semantic search' },
-    { id: 'evd_02', src: 'Ticket history', ref: outcome.ticket || 'no ticket', d: 'Prior tickets on same product/platform' },
-    { id: 'evd_03', src: 'Telemetry', ref: `${outcome.product}.metrics`, d: 'Product-side event stream' },
-    { id: 'evd_04', src: 'CRM', ref: 'Account · Contoso Ltd', d: 'ARR + renewal + health signals' },
+    { id: 'evd_01', src: outcome.product, ref: outcome.ticket || 'no linked record', d: 'Record the answer was built from' },
+    { id: 'evd_02', src: 'Delivery records', ref: 'Last 30 days · same customer and route', d: 'Earlier deliveries, delays and temperature readings' },
+    { id: 'evd_03', src: 'Policies', ref: 'Delivery, credit and food-safety policies', d: 'Rules the recommendation was checked against' },
+    { id: 'evd_04', src: 'CRM', ref: 'Account · Harbour Mart', d: 'Yearly business, contract renewal date and contacts' },
   ];
 
   return (
@@ -2577,7 +2582,7 @@ function OutcomeDetailModal({ outcome, onClose }: { outcome: TraceOutcome; onClo
       >
         <div className="p-6 border-b border-fg-strong/10 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-2 font-mono">
+            <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-2 font-mono">
               trace · {outcome.ticket || 'unassigned'}
             </p>
             <h2 className="text-lg font-semibold text-fg-strong break-words">{outcome.user}</h2>
@@ -2601,7 +2606,7 @@ function OutcomeDetailModal({ outcome, onClose }: { outcome: TraceOutcome; onClo
               { l: 'Trace ID', v: `t_${(outcome.ticket || 'auto').toLowerCase().replace(/-/g, '_')}` },
             ].map((x) => (
               <div key={x.l}>
-                <p className="text-[10px] tracking-widest text-fg-strong/50 uppercase mb-1">{x.l}</p>
+                <p className="text-[11px] tracking-widest text-fg-strong/50 uppercase mb-1">{x.l}</p>
                 <p className="text-sm text-fg-strong">{x.v}</p>
               </div>
             ))}

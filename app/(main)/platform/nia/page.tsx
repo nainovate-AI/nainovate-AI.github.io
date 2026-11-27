@@ -1,14 +1,17 @@
 import { Metadata } from 'next';
 import NiaPageClient from '@/components/pages/NiaPageClient';
 
+const DESCRIPTION =
+  'Nia is the workspace for decision makers: Command Center, dashboards, ask and search, watchlists, recommendations, review queues, coordination and a full audit trail. English, Hindi, Telugu and Arabic.';
+
 export const metadata: Metadata = {
-  title: 'NIA - Interface for AI Agents | Nainovate GenX',
-  description: 'Where AI agents come to life. Handle 50M+ daily conversations, <100ms response time, 25+ languages. Part of the GenX integrated platform.',
-  keywords: 'NIA interface, GenX NIA, AI chatbot, conversational AI, enterprise chatbot, AI agent interface',
+  title: 'Nia for Decision Makers',
+  description: DESCRIPTION,
+  alternates: { canonical: '/platform/nia' },
   openGraph: {
-    title: 'NIA - The Interface | Nainovate GenX',
-    description: 'Deploy and interact with AI agents at scale. 50M+ daily conversations, 99.9% uptime.',
-    images: ['/og-nia.png'],
+    title: 'Nia: the workspace where your people make the decisions',
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
   },
 };
 

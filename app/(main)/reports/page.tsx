@@ -1,207 +1,94 @@
-import { AnimatedSection } from '@/components/ui/AnimatedSection';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { Block, BookDemoButton, PageHero, RuledList, SecondaryButton } from '@/components/pages/solutions/SolutionKit';
 
 export const metadata: Metadata = {
-    title: 'AI Research & Reports | Nainovate',
-    description: 'Access industry-leading AI research reports on implementation, readiness, and compliance. Free downloads for enterprise leaders.',
+    title: 'Research and reports',
+    description: 'Two short Nainovate guides on enterprise AI: why AI pilots stall before production, and how ready an organisation is to use AI responsibly.',
     keywords: 'AI reports, AI research, enterprise AI, AI implementation, AI compliance',
+    alternates: { canonical: '/reports' },
+    openGraph: {
+        title: 'Research and reports | Nainovate',
+        description: 'Two short Nainovate guides on enterprise AI: why AI pilots stall before production, and how ready an organisation is to use AI responsibly.',
+        images: ['/images/og-home.jpg'],
+    },
 };
+
+type Report = {
+    href: string;
+    audience: string;
+    title: string;
+    question: string;
+    learn: string[];
+    read: string;
+};
+
+// Qualitative guides; no survey figures.
+const REPORTS: Report[] = [
+    {
+        href: '/ai-implementation-index/',
+        audience: 'For business leaders',
+        title: 'Enterprise AI Implementation Guide',
+        question: 'Why do so many AI pilots never reach production?',
+        learn: ['Why pilots stall, and how to avoid it', 'Five stages from first experiments to daily use', 'What each stage needs next'],
+        read: 'Short read',
+    },
+    {
+        href: '/ai-readiness-report-2025/',
+        audience: 'For compliance and governance teams',
+        title: 'AI Readiness Guide',
+        question: 'Is your organisation ready to use AI responsibly?',
+        learn: ['A readiness checklist', 'Five pillars of AI readiness', 'Compliance requirements to plan for'],
+        read: 'Short read',
+    },
+];
 
 export default function ReportsPage() {
     return (
-        <main className="bg-bg min-h-screen pt-16 md:pt-20">
-            {/* Hero */}
-            <section className="py-12 md:py-16">
-                <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8">
-                    <AnimatedSection>
-                        <div className="text-center mb-6 md:mb-8">
-                            <p className="text-sm font-medium tracking-widest text-fg-muted uppercase mb-4">
-                                NAINOVATE RESEARCH
-                            </p>
-                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[clamp(2rem,4vw,3rem)] font-bold mb-6">
-                                <span className="block">2025 AI <span className="text-gradient-aurora">REPORTS</span></span>
-                            </h1>
-                            <p className="text-base sm:text-lg md:text-xl text-fg-muted max-w-2xl mx-auto">
-                                Two perspectives on enterprise AI success: Implementation reality and compliance readiness
-                            </p>
-                        </div>
-                    </AnimatedSection>
+        <main className="relative bg-bg">
+            <PageHero
+                kicker="Nainovate guides"
+                title="Two guides on what makes enterprise AI work."
+                lead={<p>One on why AI pilots stall before production, one on how ready an organisation is to use AI responsibly. Both are free to read.</p>}
+                actions={null}
+            />
 
-                    {/* Reports Grid - Now Differentiated */}
-                    <div className="grid lg:grid-cols-2 gap-6 md:gap-12 max-w-6xl mx-auto">
-                        {/* Implementation Report - Business Focus */}
-                        <AnimatedSection delay={0.1}>
-                            <Link href="/ai-implementation-index">
-                                <div className="h-full border border-border hover:border-border-strong transition-all relative overflow-hidden group">
-                                    {/* Visual indicator */}
-                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500 via-yellow-500 to-green-500"></div>
-
-                                    <div className="p-5 md:p-8">
-                                        <div className="mb-6">
-                                            <p className="text-sm text-fg-muted mb-2">FOR BUSINESS LEADERS</p>
-                                            <h2 className="text-2xl md:text-3xl font-bold mb-2">Enterprise AI Implementation Index</h2>
-                                            <p className="text-sm text-fg-muted">2025 Edition</p>
-                                        </div>
-
-                                        {/* Key stat - visual focus */}
-                                        <div className="mb-8 py-8 border-y border-border">
-                                            <div className="text-center">
-                                                <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">77%</div>
-                                                <p className="text-base md:text-lg">of AI pilots never reach production</p>
-                                            </div>
-                                        </div>
-
-                                        {/* What's inside */}
-                                        <div className="mb-8">
-                                            <p className="font-medium mb-4">What you&apos;ll learn:</p>
-                                            <ul className="space-y-2 text-sm text-fg-muted">
-                                                <li className="flex items-start gap-2">
-                                                    <span className="text-fg-strong mt-0.5">→</span>
-                                                    <span>Why pilots fail and how to avoid the trap</span>
-                                                </li>
-                                                <li className="flex items-start gap-2">
-                                                    <span className="text-fg-strong mt-0.5">→</span>
-                                                    <span>5-stage maturity assessment framework</span>
-                                                </li>
-                                                <li className="flex items-start gap-2">
-                                                    <span className="text-fg-strong mt-0.5">→</span>
-                                                    <span>90-day production deployment roadmap</span>
-                                                </li>
-                                            </ul>
-                                        </div>
-
-                                        {/* CTA */}
-                                        <div className="flex items-center justify-between">
-                                            <span className="text-sm text-fg-muted">15-minute read</span>
-                                            <span className="font-medium group-hover:translate-x-2 transition-transform inline-flex items-center gap-2">
-                                                GET THE REPORT
-                                                <span>→</span>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Link>
-                        </AnimatedSection>
-
-                        {/* Readiness Report - Compliance Focus */}
-                        <AnimatedSection delay={0.2}>
-                            <Link href="/ai-readiness-report-2025">
-                                <div className="h-full border border-border hover:border-border-strong transition-all relative overflow-hidden group">
-                                    {/* Visual indicator */}
-                                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-white/30 via-white/60 to-white/30"></div>
-
-                                    <div className="p-5 md:p-8">
-                                        <div className="mb-6">
-                                            <p className="text-sm text-fg-muted mb-2">FOR COMPLIANCE & GOVERNANCE</p>
-                                            <h2 className="text-2xl md:text-3xl font-bold mb-2">AI Readiness Report</h2>
-                                            <p className="text-sm text-fg-muted">2025 Global Edition</p>
-                                        </div>
-
-                                        {/* Key stat - visual focus */}
-                                        <div className="mb-8 py-8 border-y border-border">
-                                            <div className="text-center">
-                                                <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">20%</div>
-                                                <p className="text-base md:text-lg">achieve full compliance readiness</p>
-                                            </div>
-                                        </div>
-
-                                        {/* What's inside */}
-                                        <div className="mb-8">
-                                            <p className="font-medium mb-4">What you&apos;ll learn:</p>
-                                            <ul className="space-y-2 text-sm text-fg-muted">
-                                                <li className="flex items-start gap-2">
-                                                    <span className="text-fg-strong mt-0.5">→</span>
-                                                    <span>Global regulatory landscape (EU, US, India, GCC)</span>
-                                                </li>
-                                                <li className="flex items-start gap-2">
-                                                    <span className="text-fg-strong mt-0.5">→</span>
-                                                    <span>5 pillars of AI readiness framework</span>
-                                                </li>
-                                                <li className="flex items-start gap-2">
-                                                    <span className="text-fg-strong mt-0.5">→</span>
-                                                    <span>Compliance requirements by jurisdiction</span>
-                                                </li>
-                                            </ul>
-                                        </div>
-
-                                        {/* CTA */}
-                                        <div className="flex items-center justify-between">
-                                            <span className="text-sm text-fg-muted">20-minute read</span>
-                                            <span className="font-medium group-hover:translate-x-2 transition-transform inline-flex items-center gap-2">
-                                                GET THE REPORT
-                                                <span>→</span>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Link>
-                        </AnimatedSection>
-                    </div>
-
-                    {/* Trust Indicators */}
-                    <AnimatedSection delay={0.3}>
-                        <div className="mt-8 md:mt-16 text-center">
-                            <p className="text-sm text-fg-muted">
-                                Join 500+ enterprises using our research to guide their AI journey
-                            </p>
-                        </div>
-                    </AnimatedSection>
-                </div>
-            </section>
-
-            {/* Value Props Section */}
-            <section className="py-8 md:py-12 border-t border-border">
-                <div className="max-w-[1000px] mx-auto px-4 sm:px-6 md:px-8">
-                    <AnimatedSection>
-                        <h2 className="text-2xl md:text-3xl font-bold mb-6 md:mb-12 text-center">Why These Reports Matter Now</h2>
-
-                        <div className="grid md:grid-cols-2 gap-8">
-                            <div className="border-l-2 border-border-strong pl-6">
-                                <h3 className="font-bold mb-2">The Implementation Crisis</h3>
-                                <p className="text-fg-muted">
-                                    $2.3M average loss from failed AI pilots. Our Implementation Index shows you exactly how to avoid becoming another statistic.
-                                </p>
+            <section className="pb-20 md:pb-28">
+                <div className="max-w-container-wide mx-auto px-4 sm:px-6 md:px-8 grid gap-6 lg:grid-cols-2">
+                    {REPORTS.map(r => (
+                        <Link key={r.href} href={r.href} className="group flex flex-col rounded-xl border border-border bg-bg-elevated p-6 md:p-8 hover:border-border-strong transition-colors">
+                            <p className="text-[14px] text-fg-subtle">{r.audience}</p>
+                            <h2 className="mt-2 font-display text-[28px] leading-tight font-semibold tracking-[-0.02em] text-fg-strong">{r.title}</h2>
+                            <div className="mt-8 border-y border-border py-6">
+                                <p className="font-display text-[22px] leading-snug font-semibold text-fg-strong">{r.question}</p>
                             </div>
-
-                            <div className="border-l-2 border-border-strong pl-6">
-                                <h3 className="font-bold mb-2">The Compliance Imperative</h3>
-                                <p className="text-fg-muted">
-                                    4 major jurisdictions, dozens of regulations. Our Readiness Report maps the entire compliance landscape for 2025.
-                                </p>
+                            <ul className="mt-6 space-y-2 text-[15.5px] text-fg-mid">
+                                {r.learn.map(l => <li key={l}>{l}</li>)}
+                            </ul>
+                            <div className="mt-auto pt-8 flex items-center justify-between gap-4">
+                                <span className="text-[14px] text-fg-subtle">{r.read}</span>
+                                <span className="text-[15px] font-medium text-fg-strong group-hover:text-brand transition-colors">Read the guide</span>
                             </div>
-                        </div>
-                    </AnimatedSection>
+                        </Link>
+                    ))}
                 </div>
             </section>
 
-            {/* Next Steps */}
-            <section className="py-8 md:py-12 border-t border-border">
-                <div className="max-w-[800px] mx-auto px-4 sm:px-6 md:px-8 text-center">
-                    <AnimatedSection>
-                        <h2 className="text-2xl md:text-3xl font-bold mb-8">
-                            Reports Are Just the Beginning
-                        </h2>
-                        <p className="text-fg-muted mb-8">
-                            Ready to move from insight to action? Let&apos;s build your AI success story together.
-                        </p>
+            <Block title="Why these guides matter now">
+                <RuledList
+                    items={[
+                        { k: 'Pilots that stall', d: 'A stalled pilot costs time, budget and trust. The Implementation Guide shows where pilots go wrong and how to get one into production.' },
+                        { k: 'Rules that differ by market', d: 'Rules for AI differ from one market to the next. The Readiness Guide sets out what they commonly ask for and how to prepare.' },
+                    ]}
+                />
+            </Block>
 
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link href="/contact" className="w-full sm:w-auto">
-                                <button className="w-full sm:w-auto px-8 py-4 font-medium border-2 border-fg-strong text-fg hover:bg-fg-strong hover:text-fg-invert transition-all">
-                                    SCHEDULE STRATEGY CALL →
-                                </button>
-                            </Link>
-
-                            <Link href="/ai-center-of-excellence" className="w-full sm:w-auto">
-                                <button className="w-full sm:w-auto px-8 py-4 font-medium border-2 border-fg-strong text-fg hover:bg-fg-strong hover:text-fg-invert transition-all">
-                                    Explore AI Center of Excellence
-                                </button>
-                            </Link>
-                        </div>
-                    </AnimatedSection>
+            <Block title="From reading to doing" lead="If a guide describes a problem you have, we can start on one decision with your own data.">
+                <div className="flex flex-col sm:flex-row gap-3">
+                    <BookDemoButton />
+                    <SecondaryButton href="/ai-center-of-excellence/">See the AI centre of excellence</SecondaryButton>
                 </div>
-            </section>
+            </Block>
         </main>
     );
 }

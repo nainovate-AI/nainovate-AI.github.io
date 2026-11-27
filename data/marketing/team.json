@@ -1,18 +1,17 @@
 {
   "hero": {
-    "eyebrow": "Our Team",
-    "headingTop": "The people",
-    "headingAccent": "behind GenX.",
-    "intro": "A focused team building production-grade decision intelligence for enterprises and governments."
+    "eyebrow": "Team",
+    "headingTop": "The people building Nainovate.",
+    "headingAccent": "",
+    "intro": "A focused team building GenX and Nia, the AI decision platform for organisations in every sector. Engineering and product are in Hyderabad."
   },
   "homePreview": {
     "eyebrow": "Our Team",
     "headingTop": "The people",
     "headingAccent": "behind GenX.",
-    "intro": "A focused team building production-grade decision intelligence for enterprises and governments.",
+    "intro": "A focused team building production-grade decision intelligence, the AI decision platform for organisations in every sector.",
     "memberIds": [
-      "naveen-kumar",
-      "sandeep-kalmane"
+      "naveen-kumar"
     ],
     "ctaLabel": "Meet the team",
     "ctaHref": "/teams"
@@ -31,7 +30,7 @@
           "role": "Chief AI Officer (CAIO)",
           "image": "/images/team/naveen-kumar-2.jpg",
           "initials": "NK",
-          "bio": "Naveen Kumar is the Chief AI Officer at Nainovate, where he leads the vision, AI strategy and product development of GenX — the Intelligence Engine behind Nainovate's approach to AI transformation.",
+          "bio": "Naveen Kumar is the Chief AI Officer at Nainovate, where he leads the vision, AI strategy and product development of GenX, where agents are built, tested and published.",
           "focus": [
             "AI & Decision Intelligence",
             "Enterprise AI & Technology",
@@ -52,59 +51,27 @@
           }
         }
       ]
-    },
-    {
-      "id": "advisors",
-      "number": "02",
-      "eyebrow": "Advisors",
-      "headingTop": "Guidance from",
-      "headingAccent": "operators.",
-      "members": [
-        {
-          "id": "sandeep-kalmane",
-          "name": "Sandeep Kalmane",
-          "role": "Chief Business Advisor — Built Environment & Infrastructure",
-          "image": "/images/team/sandeep-kalmane.jpg",
-          "initials": "SK",
-          "links": {
-            "linkedin": "https://www.linkedin.com/in/sandeep-k-23bb4012/",
-            "email": "kalmane@nainovate.com"
-          },
-          "bio": "Sandeep Kalmane is a construction and project-management professional with more than two decades of experience across the Middle East, spanning project management, commercial management and end-to-end project delivery. His experience covers the full project lifecycle — from proposals and pre-construction through procurement, execution, project controls and handover.",
-          "focus": [
-            "Built Environment & Infrastructure",
-            "Sustainability & Renewable Energy",
-            "Project & Commercial Intelligence",
-            "India & Middle East"
-          ],
-          "detail": {
-            "background": "He leads a project management and advisory practice working across the built environment, infrastructure and sustainability-led sectors, including renewable energy. As Chief Business Advisor at Nainovate, Sandeep brings deep industry expertise, commercial perspective and market relationships to help shape GenX applications for the Built Environment and Infrastructure sectors and accelerate strategic business development across India and the Middle East.",
-            "owns": [],
-            "facts": []
-          }
-        }
-      ]
     }
   ],
   "engineering": {
     "id": "engineering",
-    "number": "03",
+    "number": "02",
     "eyebrow": "Engineering",
-    "headingTop": "Depth across the",
-    "headingAccent": "full stack.",
+    "headingTop": "Engineering across the full stack",
+    "headingAccent": "",
     "roles": [
       "AI & Agent Engineering",
       "Platform & Full-Stack Engineering",
-      "Data & Retrieval Engineering (Context)",
+      "Data & Retrieval Engineering",
       "DevOps & Cloud Infrastructure",
       "Product & UX Design",
-      "Security & Compliance Engineering"
+      "Security Engineering"
     ]
   },
   "howWeWork": {
-    "eyebrow": "How We Work",
-    "headingTop": "Built for scale.",
-    "headingAccent": "Serious execution.",
+    "eyebrow": "How we work",
+    "headingTop": "How we work",
+    "headingAccent": "",
     "principles": [
       {
         "number": "01",
@@ -124,31 +91,27 @@
     ]
   },
   "markets": {
-    "eyebrow": "Footprint",
-    "headingTop": "Built across",
-    "headingAccent": "markets.",
+    "eyebrow": "Where we are",
+    "headingTop": "Where we are",
+    "headingAccent": "",
     "locations": [
       {
         "name": "Hyderabad",
-        "note": "Engineering & Product"
+        "note": "Engineering and product"
       },
       {
-        "name": "Dubai",
-        "note": "Enterprise Deployments"
-      },
-      {
-        "name": "US",
-        "note": "Strategic Partnerships"
+        "name": "Oman",
+        "note": "Strategic partnership"
       }
     ]
   },
   "cta": {
-    "eyebrow": "Work With Us",
-    "headingTop": "Build enterprise AI",
-    "headingAccent": "that actually ships.",
-    "body": "Bring us a decision that is slow, manual or unauditable today. We will show you what GenX does with it in production.",
-    "ctaLabel": "Let's work together",
-    "ctaHref": "/contact",
-    "hiringNote": "Hiring selectively. If decision intelligence is the problem you want to work on, start a conversation."
+    "eyebrow": "Work with us",
+    "headingTop": "Work with us",
+    "headingAccent": "",
+    "body": "Bring us a decision that is slow, manual or hard to audit today. We will show you what Nainovate does with it on your own data.",
+    "ctaLabel": "Contact us",
+    "ctaHref": "/contact/",
+    "hiringNote": "We are hiring selectively. If decision intelligence is the problem you want to work on, write to us through the contact form."
   }
 }

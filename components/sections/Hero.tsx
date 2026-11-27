@@ -53,10 +53,10 @@ export function Hero() {
         {/* Stat strip */}
         <div className="mt-10 md:mt-14 grid grid-cols-2 md:grid-cols-4 border-t border-border pt-8 md:pt-10">
           {[
-            { n: '99.9%', l: 'Accuracy' },
-            { n: '50ms', l: 'Response Time' },
-            { n: '500+', l: 'Integrations' },
-            { n: '24/7', l: 'Availability' },
+            { n: '4', l: 'Languages' },
+            { n: '4', l: 'Ways to Deploy' },
+            { n: 'RBAC', l: 'Role-Based Access' },
+            { n: 'Audit', l: 'Every Action Traced' },
           ].map((s, i) => (
             <div
               key={i}

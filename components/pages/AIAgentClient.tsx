@@ -1,229 +1,145 @@
 'use client';
 
-import { Container } from '@/components/ui/Container';
-import { Section } from '@/components/ui/Section';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Reveal, RevealGroup, RevealItem } from '@/components/ui/Reveal';
-import { CTALink } from '@/components/ui/CTA';
+import {
+  Block,
+  BookDemoButton,
+  ButtonLink,
+  IllustrativeNote,
+  NextStep,
+  PageHero,
+  Screen,
+  Steps,
+} from '@/components/pages/kit/PageKit';
 
-const scenarios = [
+const SCENARIOS = [
   {
-    id: '01',
-    title: 'Doc-based question',
-    ticket: 'FD-2098',
-    customer: 'Account B — Buyer',
-    question: 'How do I export Product X compliance evidence as PDF?',
-    agent_reply:
-      'You can export from the Round Detail screen → tap the share icon → select "PDF with evidence". Full walk-through with screenshots is at docs.vendor.docs/exports/pdf. Would that answer your question?',
-    outcome: 'Resolved in 42 seconds. Zero handoff. KB article view logged.',
-    signals: ['KB match confidence 0.94', 'Similar tickets resolved 12', 'Deflection: yes'],
+    title: 'Answered from the delivery schedule',
+    ref: 'Enquiry 5112',
+    customer: 'Manager at Coastline Cafés',
+    question: 'What time is tomorrow’s delivery to our Marina café? We need someone there to receive it.',
+    reply:
+      'Tomorrow’s delivery to Coastline Cafés, Marina, is on the 07:00 to 09:00 slot of the Riverside DC morning route. The driver will call 20 minutes before arrival. Would you like us to note a contact name for the drop?',
+    outcome: 'Drafted from the delivery schedule, with the route as its source. A customer service agent sent it.',
+    signals: ['Matching route and slot found', 'Reply drafted, a person sends'],
   },
   {
-    id: '02',
-    title: 'Known issue',
-    ticket: 'FD-2101',
-    customer: 'Account H — End User',
-    question: 'App crashes when I open the Compliance tab on Android 14',
-    agent_reply:
-      'We are aware of this — tracked as INC-887. Fix ships in v3.8.2 (rolling out this week). As a workaround, force-stop and reopen the app; crash rate drops to <2% after that. You will be notified when v3.8.2 lands in your tenant.',
-    outcome: 'Deflected. Ticket auto-linked to INC-887. Customer notified on release.',
-    signals: ['Incident match INC-887', 'Fix version v3.8.2', 'Deflection: yes'],
+    title: 'A short delivery and a credit note',
+    ref: 'Enquiry 5115',
+    customer: 'Buyer at Greenleaf Grocers',
+    question: 'We were six cases of yoghurt short on Tuesday. Will we be credited, and when?',
+    reply:
+      'The proof of delivery for Tuesday shows 6 cases of yoghurt short. Under our short-delivery policy these are credited within 3 working days. A credit note has been prepared and is waiting for finance to approve it; you will see it on your next statement.',
+    outcome: 'Answered from the delivery record and the short-delivery policy. The credit note waits for finance to approve it.',
+    signals: ['Delivery record shows 6 cases short', 'Credit note drafted, not issued, until approved'],
   },
   {
-    id: '03',
-    title: 'New issue → auto-create',
-    ticket: 'FD-2104',
-    customer: 'Account A — End User',
-    question:
-      'Product X sync hangs at 87% every morning. 12 MB of evidence stuck on device. Reboot did not help.',
-    agent_reply:
-      'This looks new — no match in known issues or docs. Creating engineering ticket ENG-4412 for the sync module owner and setting priority P0. End User, I have logged the device details, network state, and the 12 MB payload for engineering. Support will get back within 4 hours.',
-    outcome: 'Escalated to L2 with full context. Watchlist wl_001 fires. Coordination initiative opens.',
-    signals: ['Novelty score 0.87', 'Priority P0', 'Auto-created ENG-4412', 'Deflection: no'],
+    title: 'A warm delivery',
+    ref: 'Enquiry 5120',
+    customer: 'Store manager at Harbour Mart',
+    question: 'Our morning dairy delivery has not arrived, and the driver called to say the truck was warm. What is happening?',
+    reply:
+      'Your delivery is shipment SH-2104. At 06:52 our dispatch team re-routed the truck to North DC for a temperature check, and the pallets are being tested before anything reaches your store. A replacement delivery is being arranged today, and your account manager, Meera K., will confirm the time.',
+    outcome: 'Drafted from the shipment record and the temperature-hold policy. The customer service lead checked it and sent it, and Meera K. was told.',
+    signals: ['Matches shipment SH-2104 on temperature hold', 'Account manager told'],
   },
   {
-    id: '04',
-    title: 'Feature request',
-    ticket: 'FD-2109',
-    customer: 'Account I — Buyer',
-    question: 'Can we get bulk-approve for round evidence? Manual approval takes hours.',
-    agent_reply:
-      'That is a feature request, not a bug — noted. I have logged it as FR-338 under "Round Evidence UX". Product reviews FRs weekly; you can track status at status.vendor.docs/fr/338. Would you like to add supporting context (screenshots, workflow) now?',
-    outcome: 'Routed to product board. Customer given a tracking link. No support cycle burned.',
-    signals: ['Intent: feature request', 'Product board: FR-338', 'Deflection: yes'],
+    title: 'An allergen question',
+    ref: 'Enquiry 5124',
+    customer: 'Head chef at Sunrise Hotels',
+    question: 'Does the frozen mango dessert contain nuts? We need the allergen sheet for our menu.',
+    reply:
+      'According to the product specification sheet, the frozen mango dessert contains milk and is made in a site that also handles tree nuts. The full allergen sheet is attached. Please check it against your menu labelling.',
+    outcome: 'Drafted from the product specification sheet. Allergen answers always go to a person to check before they are sent.',
+    signals: ['Specification sheet found', 'Allergen answer checked by a person'],
   },
 ];
 
-const steps = [
-  { num: '01', title: 'Intent + retrieval', body: 'Classify question intent. Retrieve KB, past tickets, incident registry, product roadmap. Confidence-scored candidates ranked.' },
-  { num: '02', title: 'Respond or escalate', body: 'If confidence > 0.75 and citation exists → answer with source. Below threshold → auto-create engineering ticket, escalate with full context.' },
-  { num: '03', title: 'Trace + coordinate', body: 'Every action logged in Trace & Audit. If pattern emerges, watchlist fires and Coordination Center opens a cross-team initiative.' },
+const HOW = [
+  { k: 'Understand and look up', d: 'The agent works out what is being asked and searches the documents, delivery records and policies it has been given.' },
+  { k: 'Answer or hand off', d: 'If it finds a source, it drafts the answer and shows the source, and a person sends it. If not, it hands the question to a person with the details already gathered.' },
+  { k: 'Wait for approval, then record', d: 'Anything that would change data, such as issuing a credit note, waits for a person to approve. Every answer and hand-off is kept in Trace and audit.' },
 ];
 
 export default function AIAgentClient() {
   return (
-    <main className="pt-20 bg-bg">
-      {/* Hero */}
-      <Section spacing="xl" className="relative overflow-hidden grain">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-40 right-1/4 w-[42vw] h-[42vw] rounded-full bg-fg-strong/[0.03] blur-[120px]" />
-        </div>
-        <Container size="wide" className="relative">
-          <div className="max-w-5xl">
-            <Reveal>
-              <Eyebrow tone="muted" withDot className="mb-8">
-                Feature 01 · AI Agent — Ask
-              </Eyebrow>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h1 className="text-h2 mb-10">
-                <span className="block text-fg-strong">L1 support.</span>
-                <span className="block text-gradient-aurora">No human.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-body-lg text-fg-mid max-w-3xl leading-relaxed">
-                Customer-facing chat embedded in the Incident Management Tool Help Center. Four canonical
-                scenarios — doc-based, known issue, new bug, feature request — resolved,
-                deflected, or escalated with full context in seconds.
-              </p>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
+    <main className="relative bg-bg overflow-hidden">
+      <PageHero
+        kicker="Ask and search"
+        title="Answers first, with the source. A person when it matters."
+        lead={
+          <p>
+            The AI agent answers questions from your documents, records and policies, and shows where each answer
+            came from. When it cannot answer, it hands over to a person with the context already gathered.
+          </p>
+        }
+        actions={
+          <>
+            <BookDemoButton />
+            <ButtonLink href="/platform/search-data-ai">How search works</ButtonLink>
+          </>
+        }
+        aside={
+          <Screen
+            kind="ask"
+            alt="Ask screen with a question box and suggested questions about customers at risk"
+            caption="Ask in Nia. Illustration with sample data."
+          />
+        }
+      />
 
-      {/* Scenarios */}
-      <Section spacing="lg">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Four scenarios</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">Every question</span>
-                  <span className="block text-gradient-aurora">falls into four shapes.</span>
-                </h2>
-              </Reveal>
-            </div>
-          </div>
-
-          <RevealGroup className="space-y-14 md:space-y-20">
-            {scenarios.map((s) => (
-              <RevealItem key={s.id}>
-                <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 border-t border-border-strong pt-10 md:pt-14">
-                  {/* Meta column */}
-                  <div className="lg:col-span-4">
-                    <div className="flex items-center gap-3 mb-6">
-                      <span className="text-eyebrow text-fg-faint tabular-nums">{s.id}</span>
-                      <span aria-hidden="true" className="h-px flex-1 bg-border" />
-                      <span className="text-eyebrow text-fg-mid">{s.ticket}</span>
-                    </div>
-                    <h3 className="text-h3 text-fg-strong mb-3">{s.title}</h3>
-                    <p className="text-body-sm text-fg-muted mb-10">{s.customer}</p>
-                    <p className="text-eyebrow text-fg-strong mb-4">Signals</p>
-                    <ul className="space-y-2.5">
-                      {s.signals.map((sig) => (
-                        <li key={sig} className="flex items-start gap-3 text-body-sm text-fg-mid">
-                          <span aria-hidden="true" className="text-fg-faint mt-2">·</span>
-                          <span>{sig}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Dialog + outcome */}
-                  <div className="lg:col-span-8 space-y-6">
-                    <div className="flex gap-4">
-                      <div className="w-10 h-10 rounded-full bg-surface-2 border border-border flex items-center justify-center text-body-sm font-medium text-fg-mid shrink-0">
-                        C
-                      </div>
-                      <div className="border border-border rounded-xl2 p-6 flex-1">
-                        <p className="text-eyebrow text-fg-mid mb-3">Customer</p>
-                        <p className="text-body-md text-fg-strong">{s.question}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-4">
-                      <div className="w-10 h-10 rounded-full bg-fg-strong text-fg-invert flex items-center justify-center text-body-sm font-medium shrink-0">
-                        AI
-                      </div>
-                      <div className="border border-border-active rounded-xl2 p-6 flex-1 bg-surface-2">
-                        <p className="text-eyebrow text-fg-mid mb-3">Nia AI Agent</p>
-                        <p className="text-body-md text-fg-strong leading-relaxed">{s.agent_reply}</p>
-                      </div>
-                    </div>
-
-                    <div className="border-l-2 border-fg-strong pl-6 mt-4">
-                      <p className="text-eyebrow text-fg-strong mb-3">Outcome</p>
-                      <p className="text-body-md text-fg-strong leading-relaxed">{s.outcome}</p>
-                    </div>
-                  </div>
-                </div>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
-
-      {/* Under the hood */}
-      <Section spacing="lg">
-        <Container size="wide">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-14 md:mb-20">
-            <div className="lg:col-span-7">
-              <Reveal>
-                <Eyebrow tone="muted" withDot className="mb-5">Under the hood</Eyebrow>
-              </Reveal>
-              <Reveal delay={0.05}>
-                <h2 className="text-h2">
-                  <span className="block text-fg-strong">Every reply</span>
-                  <span className="block text-fg-strong">lineage-linked.</span>
-                  <span className="block text-gradient-aurora">Every decision explainable.</span>
-                </h2>
-              </Reveal>
-            </div>
-          </div>
-          <RevealGroup className="grid md:grid-cols-3 gap-px bg-border border border-border rounded-xl2 overflow-hidden">
-            {steps.map((step) => (
-              <RevealItem key={step.num} className="group bg-bg p-8 md:p-10 transition-colors duration-500 hover:bg-bg-elevated">
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="text-eyebrow text-fg-faint tabular-nums">{step.num}</span>
-                  <span aria-hidden="true" className="h-px flex-1 bg-border" />
-                </div>
-                <h3 className="text-h4 text-fg-strong mb-3">{step.title}</h3>
-                <p className="text-body-md text-fg-mid leading-relaxed">{step.body}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
-      </Section>
-
-      {/* CTA */}
-      <Section spacing="xl" className="relative overflow-hidden grain">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -bottom-40 left-1/4 w-[38vw] h-[38vw] rounded-full bg-fg-strong/[0.03] blur-[120px]" />
-        </div>
-        <Container size="wide" className="relative">
-          <div className="max-w-4xl">
-            <Reveal>
-              <h2 className="text-h2 text-gradient-aurora mb-10">
-                Follow FD-2104 into <span className="text-fg-mid">the Signal Chain.</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <CTALink href="/decision-intelligence/signal-chain" variant="solid" size="lg" arrow>
-                  See what happens next
-                </CTALink>
-                <CTALink href="/decision-intelligence" variant="outline" size="lg" arrow>
-                  Back to overview
-                </CTALink>
+      <Block
+        title="Four kinds of customer question"
+        lead="A worked example from the customer service desk at Kestrel Foods, a fictional chilled and frozen food distributor. The same agent pattern works for any team with documents and a queue."
+      >
+        <ol className="border-t border-border">
+          {SCENARIOS.map(s => (
+            <li key={s.ref} className="grid gap-8 border-b border-border py-10 lg:grid-cols-[18rem_1fr] lg:gap-14">
+              <div>
+                <p className="text-[14px] tabular-nums text-fg-subtle">{s.ref}</p>
+                <h3 className="mt-2 font-display text-[22px] font-semibold text-fg-strong">{s.title}</h3>
+                <p className="mt-1 text-[15px] text-fg-mid">{s.customer}</p>
+                <ul className="mt-5 space-y-1.5 text-[14.5px] text-fg-mid">
+                  {s.signals.map(sig => (
+                    <li key={sig}>{sig}</li>
+                  ))}
+                </ul>
               </div>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
+              <div className="min-w-0 space-y-5">
+                <div>
+                  <p className="text-[13px] text-fg-subtle">Customer</p>
+                  <p className="mt-1 text-[16px] leading-relaxed text-fg-strong">{s.question}</p>
+                </div>
+                <div className="rounded-xl border border-border bg-bg-elevated p-5">
+                  <p className="text-[13px] text-fg-subtle">AI agent</p>
+                  <p className="mt-1 text-[16px] leading-relaxed text-fg-mid">{s.reply}</p>
+                </div>
+                <p className="text-[15px] text-fg-mid">
+                  <span className="text-fg-strong">Outcome: </span>
+                  {s.outcome}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-8">
+          <IllustrativeNote />
+        </div>
+      </Block>
+
+      <Block title="What the agent does with every question" side>
+        <Steps steps={HOW} />
+      </Block>
+
+      <NextStep
+        title="Follow SH-2104 into the signal chain."
+        lead="The warm delivery started as a signal at 06:40. See how a watchlist picked it up and a person approved the next step."
+        actions={
+          <>
+            <ButtonLink href="/decision-intelligence/signal-chain" solid>See the signal chain</ButtonLink>
+            <ButtonLink href="/decision-intelligence">Back to the overview</ButtonLink>
+          </>
+        }
+      />
     </main>
   );
 }

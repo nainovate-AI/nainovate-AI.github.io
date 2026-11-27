@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { CTALink } from '@/components/ui/CTA';
@@ -18,66 +17,62 @@ type LinkGroup = {
 
 const groups: LinkGroup[] = [
   {
-    heading: 'Solutions',
-    accent: '139, 92, 246',
-    items: [
-      { label: 'AI for Operations', href: '/solutions/operations' },
-      { label: 'AI for Engagement', href: '/solutions/engagement' },
-      { label: 'AI for Intelligence', href: '/solutions/intelligence' },
-      { label: 'AI CoE Services', href: '/ai-center-of-excellence' },
-    ],
-  },
-  {
-    heading: 'Decision Intelligence',
-    accent: '34, 211, 238',
-    items: [
-      { label: 'Overview', href: '/decision-intelligence' },
-      { label: 'AI Agent — Ask', href: '/decision-intelligence/ai-agent' },
-      { label: 'Signal → Action Chain', href: '/decision-intelligence/signal-chain' },
-      { label: 'Trace & Audit', href: '/decision-intelligence/trace-audit' },
-      { label: 'Coordination Center', href: '/decision-intelligence/coordination' },
-    ],
-  },
-  {
     heading: 'Platform',
-    accent: '236, 72, 153',
+    accent: '99, 102, 241',
     items: [
-      { label: 'GenX Platform', href: '/platform' },
-      { label: 'CORE — AI Engine', href: '/platform/core' },
-      { label: 'NIA — Interface', href: '/platform/nia' },
-      { label: 'FLOW — Automation', href: '/platform/flow' },
+      { label: 'How we work', href: '/how-we-work' },
+      { label: 'Platform overview', href: '/platform' },
+      { label: 'Nia for Decision Makers', href: '/platform/nia' },
+      { label: 'Signals and watchlists', href: '/decision-intelligence/signal-chain' },
+      { label: 'Ask and search', href: '/decision-intelligence/ai-agent' },
+      { label: 'Coordination', href: '/decision-intelligence/coordination' },
+      { label: 'Trace and audit', href: '/decision-intelligence/trace-audit' },
     ],
   },
   {
-    heading: 'Features',
-    accent: '16, 185, 129',
+    heading: 'For builders',
+    accent: '99, 102, 241',
     items: [
-      { label: 'AI Engineering Tools', href: '/platform/ai-engineering-tools' },
-      { label: 'Search + Data AI', href: '/platform/search-data-ai' },
-      { label: 'Security + Governance', href: '/platform/security-governance' },
-      { label: 'Development Tools', href: '/platform/development-tools' },
+      { label: 'GenX for AI Engineers', href: '/platform/ai-engineering-tools' },
+      { label: 'Agent engine', href: '/platform/core' },
+      { label: 'Workflows', href: '/platform/flow' },
+      { label: 'Search and data', href: '/platform/search-data-ai' },
+      { label: 'Development tools', href: '/platform/development-tools' },
       { label: 'Integrations', href: '/platform/integrations' },
+    ],
+  },
+  {
+    heading: 'By team',
+    accent: '99, 102, 241',
+    items: [
+      { label: 'Account management', href: '/solutions/customer-success' },
+      { label: 'Customer service', href: '/solutions/customer-support' },
+      { label: 'Sales', href: '/solutions/sales' },
+      { label: 'Operations and dispatch', href: '/solutions/delivery' },
+      { label: 'All solutions', href: '/solutions' },
+      { label: 'AI centre of excellence', href: '/ai-center-of-excellence' },
     ],
   },
   {
     heading: 'Company',
     accent: '99, 102, 241',
     items: [
-      { label: 'About Nainovate', href: '/about' },
-      { label: 'Teams', href: '/teams' },
-      { label: 'Leadership', href: '/teams#leadership' },
-      { label: 'Partners', href: '/about#partners' },
-      { label: 'Contact Us', href: '/contact' },
+      { label: 'About', href: '/about' },
+      { label: 'Team', href: '/teams' },
+      { label: 'Security', href: '/platform/security-governance' },
+      { label: 'Investors', href: '/investors' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
   {
     heading: 'Resources',
-    accent: '251, 146, 60',
+    accent: '99, 102, 241',
     items: [
-      { label: 'Reports & Research', href: '/reports' },
-      { label: 'Implementation Index', href: '/ai-implementation-index' },
-      { label: 'AI Readiness Report', href: '/ai-readiness-report-2025' },
-      { label: 'Try Demo', href: '/demo', badge: 'live' },
+      { label: 'Reports and research', href: '/reports' },
+      { label: 'AI implementation index', href: '/ai-implementation-index' },
+      { label: 'AI readiness report', href: '/ai-readiness-report-2025' },
+      { label: 'FAQ', href: '/faq' },
+      { label: 'Try the demo', href: '/demo', badge: 'live' },
     ],
   },
 ];
@@ -105,20 +100,20 @@ export function Footer() {
               Let&apos;s work together
             </Eyebrow>
             <p className="text-h2 leading-[1.1] tracking-[-0.02em]">
-              <span className="block text-fg-strong">Build enterprise AI</span>
-              <span className="block text-gradient-aurora">that actually ships.</span>
+              <span className="block text-fg-strong">See your own data</span>
+              <span className="block text-gradient-aurora">become decisions and actions.</span>
             </p>
           </div>
           <div className="lg:col-span-4 lg:pl-8 lg:border-l lg:border-border flex flex-col gap-6">
             <p className="text-body-lg text-fg-mid leading-relaxed">
-              Get answers and a customized quote for your projects.
+              A 30-minute demo on a workspace like yours. Bring one question you wish you could answer every morning.
             </p>
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
-              <CTALink href="/contact" variant="solid" size="md" arrow>
-                Contact Sales
+              <CTALink href="https://calendly.com/naveen-nainovate/30min" variant="solid" size="md" arrow>
+                Book a demo
               </CTALink>
               <GatedDemoLink href="/demo" variant="outline" size="md" arrow>
-                Try Demo
+                Try the demo
               </GatedDemoLink>
             </div>
           </div>
@@ -126,7 +121,7 @@ export function Footer() {
 
         {/* Link groups — accented per column */}
         <nav aria-label="Footer" className="py-14 md:py-20">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12">
             {groups.map((group) => (
               <div key={group.heading}>
                 <div className="flex items-center gap-2 mb-6">
@@ -140,11 +135,12 @@ export function Footer() {
                   />
                   <h3 className="text-eyebrow text-fg-strong">{group.heading}</h3>
                 </div>
-                <ul className="space-y-3">
+                <ul className="space-y-0 md:space-y-3">
                   {group.items.map((item) => {
                     const isDemo = item.href.startsWith('/demo');
+                    // 44 px tall on touch screens so a thumb hits one link, not its neighbour.
                     const linkClass =
-                      'group inline-flex items-center gap-2 text-body-sm text-fg-muted transition-colors duration-300';
+                      'group inline-flex min-h-[44px] md:min-h-0 items-center gap-2 text-body-sm text-fg-muted transition-colors duration-300';
                     const onEnter = (e: React.MouseEvent | React.FocusEvent) => {
                       (e.currentTarget as HTMLElement).style.color = `rgb(${group.accent})`;
                     };
@@ -205,29 +201,26 @@ export function Footer() {
                 src="/images/Nainovate_Dark_Mode.svg"
                 alt="Nainovate"
                 className="h-7 logo-dark"
+                loading="lazy"
               />
+              {/* 670 KB file, shown only in the light theme (off today). loading="lazy"
+                  means a hidden image is never downloaded. */}
               <img
                 src="/images/Nainovate_Genx_Light_Mode.svg"
-                alt="Nainovate"
+                alt="Nainovate GenX"
                 className="h-7 logo-light"
+                loading="lazy"
               />
             </div>
             <p className="text-body-sm text-fg-muted">
-              Enterprise AI agents that deliver results. <span className="text-gradient-indigo-cyan font-semibold">Built with GenX.</span>
+              The AI decision platform.
             </p>
           </div>
           <div className="flex items-center gap-6">
             {/* <ThemeToggle /> */}
             <p className="text-body-sm text-fg-muted">
-              © 2025 Nainovate. All rights reserved.
+              © {new Date().getFullYear()} Nainovate Technologies. All rights reserved.
             </p>
-            <motion.img
-              src="/images/team/naveen-kumar-qr.png"
-              alt="Nainovate QR Code"
-              className="w-14 h-14 bg-fg-strong p-1 rounded-md"
-              whileHover={{ scale: 1.06, rotate: 3 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-            />
           </div>
         </div>
       </Container>

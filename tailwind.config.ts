@@ -31,6 +31,8 @@ const config: Config = {
           DEFAULT: 'var(--brand)',
           hover: 'var(--brand-hover)',
           fg: 'var(--brand-fg)',
+          fill: 'var(--brand-fill)',
+          'fill-hover': 'var(--brand-fill-hover)',
           soft: 'var(--brand-soft)',
           2: 'var(--brand-2)',
           '2-soft': 'var(--brand-2-soft)',

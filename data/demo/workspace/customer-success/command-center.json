@@ -1,45 +1,45 @@
 {
-  "greeting": "Alex Morgan",
+  "greeting": "Meera K.",
   "summary": {
-    "headline": "3 critical risks detected across Customer Success and Finance",
-    "sub": "$1.2M revenue at risk. 2 actions recommended. 1 requires approval."
+    "headline": "Harbour Mart needs a renewal plan after yesterday's warm delivery",
+    "sub": "SH-2104 is handled: replacement delivered at 12:40 on Day 1 and credit note CN-0912 approved at 16:30. Store complaints rose from 2 to 9 last week. ₹56.2 crore of yearly sales sits with 9 at-risk accounts. Each action waits for your approval."
   },
   "actions": [
-    { "risk": "high", "title": "Executive outreach needed", "account": "Contoso Ltd", "metric": { "label": "Revenue at risk", "value": "$450K" }, "status": "Due today", "cta": "Approve" },
-    { "risk": "medium", "title": "Renewal intervention required", "account": "Fabrikam Inc", "metric": { "label": "Revenue at risk", "value": "$320K" }, "status": "Due in 2 days", "cta": "Auto-run" },
-    { "risk": "low", "title": "Pricing review opportunity", "account": "Adventure Works", "metric": { "label": "Potential impact", "value": "$180K" }, "status": "Due in 5 days", "cta": "Schedule" }
+    { "risk": "high", "title": "Start the Harbour Mart renewal plan", "account": "Harbour Mart", "metric": { "label": "Yearly sales", "value": "₹42 cr" }, "status": "Renewal in 5 months", "cta": "Approve" },
+    { "risk": "medium", "title": "Review repeated short deliveries", "account": "Greenleaf Grocers", "metric": { "label": "Short lines (30d)", "value": "14" }, "status": "Due in 2 days", "cta": "Approve" },
+    { "risk": "low", "title": "Quarterly review with Sunrise Hotels", "account": "Sunrise Hotels", "metric": { "label": "Yearly sales", "value": "₹3.1 cr" }, "status": "Due in 5 days", "cta": "Schedule" }
   ],
   "signals": [
-    { "icon": "⚠", "label": "At-risk accounts", "value": "12", "delta": "↑ 3 vs last 7 days", "tone": "down" },
-    { "icon": "$", "label": "Revenue at risk", "value": "$1.8M", "delta": "↑ 18% vs last 7 days", "tone": "down" },
-    { "icon": "◷", "label": "SLA breaches", "value": "6", "delta": "↑ 2 vs last 7 days", "tone": "down" },
-    { "icon": "⇗", "label": "Pipeline risk", "value": "$3.2M", "delta": "↑ 5% vs last 7 days", "tone": "down" }
+    { "icon": "⚠", "label": "At-risk accounts", "value": "9", "delta": "↑ 2 vs last 30 days", "tone": "down" },
+    { "icon": "₹", "label": "Sales at risk (yearly)", "value": "₹56.2 cr", "delta": "↑ 14% vs last 30 days", "tone": "down" },
+    { "icon": "◷", "label": "Harbour Mart store complaints", "value": "9", "delta": "↑ from 2 the week before", "tone": "down" },
+    { "icon": "⇗", "label": "Renewals in 6 months", "value": "7", "delta": "Harbour Mart in 5 months", "tone": "neutral" }
   ],
   "cfi": [
-    { "team": "Customer Success", "label": "At risk", "value": "12 accounts" },
-    { "team": "Sales", "label": "Impact", "value": "$1.8M" },
-    { "team": "Finance", "label": "Exposure", "value": "$1.2M" }
+    { "team": "Account management", "label": "At risk", "value": "9 accounts" },
+    { "team": "Operations", "label": "Truck R-14 door seal (MT-338)", "value": "Found Day 2" },
+    { "team": "Finance", "label": "Credit note CN-0912", "value": "₹1.9 lakh" }
   ],
   "workflows": {
-    "in_progress": 28,
-    "awaiting": 4,
-    "completed": 7,
+    "in_progress": 6,
+    "awaiting": 2,
+    "completed": 5,
     "list": [
-      { "name": "Renewal Intervention — Contoso Ltd", "status": "In progress", "tone": "blue" },
-      { "name": "Onboarding Optimization — Adventure Works", "status": "Awaiting approval", "tone": "yellow" },
-      { "name": "Executive Escalation — Wingtip Toys", "status": "In progress", "tone": "blue" }
+      { "name": "Harbour Mart renewal plan", "status": "Awaiting approval", "tone": "yellow" },
+      { "name": "Greenleaf Grocers short-delivery review", "status": "In progress", "tone": "blue" },
+      { "name": "SH-2104 same-day replacement", "status": "Completed", "tone": "green" }
     ]
   },
   "decisions": [
-    { "title": "Churn risk prevented — Contoso Ltd", "when": "2d ago", "impact": "$450K saved", "tone": "green" },
-    { "title": "Escalation resolved — Wingtip Toys", "when": "1d ago", "impact": "SLA restored", "tone": "green" },
-    { "title": "Renewal secured — Litware Inc", "when": "3d ago", "impact": "$120K", "tone": "green" }
+    { "title": "Called Harbour Mart about SH-2104 before stores noticed", "when": "Day 1 · 07:05", "impact": "Meera K.", "tone": "green" },
+    { "title": "Credit note CN-0912 approved — Harbour Mart", "when": "Day 1 · 16:30", "impact": "₹1.9 lakh", "tone": "green" },
+    { "title": "Delivery window moved — Coastline Cafés", "when": "Last week", "impact": "On time ↑", "tone": "neutral" }
   ],
   "watchlist": [
-    { "code": "NI", "name": "Contoso Ltd", "score": 35, "risk": "high" },
-    { "code": "CL", "name": "Fabrikam Inc", "score": 40, "risk": "high" },
-    { "code": "FM", "name": "Adventure Works", "score": 45, "risk": "high" },
-    { "code": "TT", "name": "Wingtip Toys", "score": 48, "risk": "medium" },
-    { "code": "WW", "name": "Litware Inc", "score": 58, "risk": "low" }
+    { "code": "HM", "name": "Harbour Mart", "score": 35, "risk": "high" },
+    { "code": "GG", "name": "Greenleaf Grocers", "score": 42, "risk": "high" },
+    { "code": "SH", "name": "Sunrise Hotels", "score": 45, "risk": "medium" },
+    { "code": "MF", "name": "Metro Fresh", "score": 47, "risk": "medium" },
+    { "code": "CC", "name": "Coastline Cafés", "score": 48, "risk": "medium" }
   ]
 }

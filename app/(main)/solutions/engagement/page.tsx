@@ -2,15 +2,16 @@ import { Metadata } from 'next';
 import EngagementPageClient from '@/components/pages/EngagementPageClient';
 
 export const metadata: Metadata = {
-  title: 'AI for Engagement - Customer Service & Support Automation | Nainovate',
-  description: 'Scale customer interactions with AI-powered service bots, citizen portals, and multi-channel support. 24/7 availability, instant responses.',
-  keywords: 'AI customer service, chatbot, citizen portal, multi-channel support, customer engagement AI, service automation',
+  title: 'Customer and citizen service',
+  description: 'Sourced answers from your documents and records, first-pass review of applications, and escalations every team can see. A person approves every change; every step is recorded.',
+  alternates: { canonical: '/solutions/engagement' },
   openGraph: {
-    title: 'AI for Engagement - Scale Customer Interactions',
-    description: 'Deliver exceptional customer experiences with intelligent AI agents. 24/7 support automation.'
+    images: ['/images/og-home.jpg'],
+    title: 'Customer and citizen service | Nainovate',
+    description: 'Sourced answers from your documents and records, first-pass review of applications, and escalations every team can see. A person approves every change; every step is recorded.',
   },
 };
 
-export default function EngagementPage() {
+export default function Page() {
   return <EngagementPageClient />;
 }

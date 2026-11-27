@@ -1,23 +1,24 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'AI Readiness Report 2025 — Enterprise Benchmarks',
+  title: 'AI Readiness Guide',
   description:
-    'Where does your organization stand on enterprise AI? Download the 2025 AI Readiness Report — cross-industry benchmarks on data, governance, talent, and production readiness.',
+    'Is your organisation ready to use AI responsibly? A practical checklist across strategy, data, technology, people and governance, with the compliance requirements to plan for.',
   keywords:
-    'AI readiness, AI benchmark, enterprise AI 2025, AI maturity, AI governance, AI data readiness, AI production',
+    'AI readiness, AI maturity, AI governance, AI compliance, AI data readiness, responsible AI',
+  alternates: { canonical: '/ai-readiness-report-2025' },
   openGraph: {
-    title: 'AI Readiness Report 2025 — Nainovate',
+    images: ['/images/og-home.jpg'],
+    title: 'AI Readiness Guide | Nainovate',
     description:
-      'Benchmark your enterprise AI maturity across data, governance, talent, and production readiness.',
-    images: ['/og-ai-readiness-report-2025.png'],
+      'A practical readiness checklist across strategy, data, technology, people and governance.',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'AI Readiness Report 2025 — Nainovate',
+    card: 'summary',
+    title: 'AI Readiness Guide | Nainovate',
     description:
-      'Enterprise AI maturity benchmarks. Download the free report.',
+      'A practical readiness checklist for using AI responsibly.',
   },
 };
 

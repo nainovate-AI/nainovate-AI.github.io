@@ -1,10 +1,18 @@
 import { Metadata } from 'next';
 import DecisionIntelligenceClient from '@/components/pages/DecisionIntelligenceClient';
 
+const DESCRIPTION =
+  'How Nia takes a signal from your data to a recorded decision: ask, watchlists, recommendations, human approval, coordination across teams, and trace and audit.';
+
 export const metadata: Metadata = {
-  title: 'Decision Intelligence — Explainable AI for Enterprise Support | Nainovate',
-  description: 'Turn every ticket, signal, and AI decision into explainable outcomes. Nia sits on the Incident Management Tool, CRM, and knowledge bases as a decision intelligence layer for support, success, sales, and delivery teams.',
-  keywords: 'decision intelligence, explainable AI, AI agent, support co-pilot, watchlists, recommendations, workflow, trace audit, coordination',
+  title: 'Decision intelligence',
+  description: DESCRIPTION,
+  alternates: { canonical: '/decision-intelligence' },
+  openGraph: {
+    title: 'Decision intelligence',
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
+  },
 };
 
 export default function DecisionIntelligencePage() {

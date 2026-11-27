@@ -1,60 +1,87 @@
 {
-  "useCases": {
-    "hr": {
-      "title": "HR Screening Assistant",
-      "problem": "Manual resume screening takes hours. HR teams spend 60% of time on repetitive tasks.",
-      "solution": "AI agent analyzes candidates against job requirements in seconds, providing match scores and recommendations.",
-      "features": [
-        "Automated resume parsing",
-        "Skills gap analysis",
-        "Interview scheduling",
-        "Candidate ranking",
-        "Compliance tracking",
-        "Onboarding automation"
-      ],
-      "industries": ["Technology", "Healthcare", "Manufacturing", "Retail"]
+  "schemaName": "Internal operations",
+  "kicker": "For HR, finance, administration and operations teams",
+  "title": "Take the reading and checking off your team’s desk.",
+  "lead": "Nainovate agents read documents, compare them against your rules and prepare the next step. Your people review and approve. Nothing changes in your systems without them, and every step is on record.",
+  "useCasesTitle": "Where operations teams start",
+  "useCasesLead": "Four common starting points. Each runs on the same platform and on your own data.",
+  "useCases": [
+    {
+      "id": "documents",
+      "name": "Document processing",
+      "title": "Invoices, contracts and forms read, checked and routed",
+      "fits": "Finance, procurement and administration",
+      "before": "Staff key in fields from scanned invoices and contracts, then chase approvals by email.",
+      "after": "An agent reads each document, including scans, pulls out the fields you need, checks them against the order or contract and sends it to the right review queue.",
+      "example": {
+        "title": "Review queue",
+        "question": "Check invoice INV-4471 against its purchase order.",
+        "answer": [
+          "Quantities match purchase order PO-2209. The unit price for item 3 is 6% above the agreed rate.",
+          "Suggested: hold payment for item 3 and ask the supplier for a corrected invoice. Waiting for approval from accounts."
+        ],
+        "footnote": "Illustrative. Documents and amounts are sample data."
+      }
     },
-    "boq": {
-      "title": "BOQ Generation",
-      "problem": "Creating Bills of Quantities from architectural drawings is time-consuming and error-prone.",
-      "solution": "AI extracts quantities from drawings and specifications, generating accurate BOQs in minutes.",
-      "features": [
-        "Drawing analysis",
-        "Quantity extraction",
-        "Material estimation",
-        "Cost calculation",
-        "Version tracking",
-        "Export to Excel/PDF"
-      ],
-      "industries": ["Construction", "Real Estate", "Engineering", "Architecture"]
+    {
+      "id": "screening",
+      "name": "Candidate screening",
+      "title": "Applications compared with the role, decided by the recruiter",
+      "fits": "HR and hiring managers",
+      "before": "Recruiters read every CV against the job description. Shortlists depend on who had time.",
+      "after": "An agent compares each application with the requirements you set and explains how it matches, point by point. The recruiter reviews the shortlist and makes the call.",
+      "example": {
+        "title": "Review queue",
+        "question": "How does applicant A-208 match the site engineer role?",
+        "answer": [
+          "Meets four of five requirements: civil engineering degree, six years on site, AutoCAD, safety training.",
+          "Not shown: experience with high-rise projects, which the role lists as preferred.",
+          "Ready for your review. No decision has been made."
+        ],
+        "footnote": "Illustrative. Applicant data is sample data."
+      }
     },
-    "document": {
-      "title": "Document Processing",
-      "problem": "Processing contracts, invoices, and reports manually is slow and inconsistent.",
-      "solution": "AI extracts key information from any document type, categorizes, and routes for approval.",
-      "features": [
-        "OCR & text extraction",
-        "Smart classification",
-        "Data validation",
-        "Approval workflows",
-        "Version control",
-        "Audit trails"
-      ],
-      "industries": ["Legal", "Finance", "Government", "Insurance"]
+    {
+      "id": "requests",
+      "name": "Requests and approvals",
+      "title": "Internal requests with the first check already done",
+      "fits": "Administration, IT and facilities",
+      "before": "Requests arrive by email and chat. Approvers ask for the same missing details again and again.",
+      "after": "Requests go into a review queue where an agent checks them against your policy and fills in the context. Approvers decide in one place, and each decision is recorded with who made it and when.",
+      "example": {
+        "title": "Review queue",
+        "question": "Summarise today’s purchase requests over the approval limit.",
+        "answer": [
+          "Four requests are over the limit. Two are within this quarter’s budget for their department.",
+          "One repeats an order placed last month. Suggested: approve two, query the repeat, and send one to finance."
+        ],
+        "footnote": "Illustrative. Requests are sample data."
+      }
     },
-    "search": {
-      "title": "Enterprise Search",
-      "problem": "Finding information across multiple systems wastes 20% of employee time.",
-      "solution": "AI-powered search understands context and intent, surfacing relevant information instantly.",
-      "features": [
-        "Natural language queries",
-        "Cross-system search",
-        "Semantic understanding",
-        "Personalized results",
-        "Access control",
-        "Usage analytics"
-      ],
-      "industries": ["Enterprise", "Healthcare", "Education", "Technology"]
+    {
+      "id": "search",
+      "name": "Company-wide search",
+      "title": "One question box over policies, documents and tables",
+      "fits": "Every team that hunts for information",
+      "before": "Policies, SOPs and reports live in shared drives and separate systems. Finding the current version means asking around.",
+      "after": "Ask & Search answers across your documents and tables in plain language, with sources, and only from what each person’s role allows them to see.",
+      "example": {
+        "title": "Ask",
+        "question": "What can I claim for an overnight regional sales visit?",
+        "answer": [
+          "Hotel up to the city limit in table 2 of the travel policy, a daily meal allowance, and actual train or taxi fares with receipts.",
+          "Flights need approval from your regional sales manager before booking.",
+          "Source: Company travel policy, revised April, section 3.2."
+        ],
+        "footnote": "Illustrative. Policy text is sample data."
+      }
     }
-  }
+  ],
+  "stepsTitle": "How a first project runs",
+  "steps": [
+    { "k": "Pick one process", "d": "The one where reading and checking takes the most hours. We map it with the people who do it." },
+    { "k": "Connect the documents and systems", "d": "Shared drives, scans, databases and any system with an API. Your systems stay the source of truth." },
+    { "k": "Build and test in GenX", "d": "The agent and its review queue are built in GenX by our engineers or yours, and tested on real past cases." },
+    { "k": "Your team works in Nia", "d": "Reviewers and approvers use Nia. Every step is recorded in Trace and audit." }
+  ]
 }

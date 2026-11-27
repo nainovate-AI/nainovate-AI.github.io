@@ -1,15 +1,17 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'AI Center of Excellence — Enterprise AI Governance & Strategy',
+  title: 'AI centre of excellence',
   description:
-    'Stand up an AI Center of Excellence with Nainovate. Governance, model risk management, cross-functional alignment, and production playbooks for enterprise AI.',
+    'Set up an AI centre of excellence with Nainovate: an operating model, standards every agent must meet, and the GenX and Nia platform to build and run agents on.',
   keywords:
     'AI Center of Excellence, AI CoE, enterprise AI governance, AI strategy, AI risk management, AI operating model',
+  alternates: { canonical: '/ai-center-of-excellence' },
   openGraph: {
-    title: 'AI Center of Excellence — Nainovate',
+    images: ['/images/og-home.jpg'],
+    title: 'AI centre of excellence | Nainovate',
     description:
-      'Build the governance backbone for enterprise AI. Playbooks, patterns, and cross-functional alignment.',
+      'One set of rules and one platform for every AI programme in your organisation.',
     type: 'website',
   },
 };

@@ -21,7 +21,7 @@ type AnchorProps = BaseProps & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'ch
 
 // Same visual size/shape everywhere — matches Hero Watch Demo + Schedule Demo.
 const base =
-  'group relative inline-flex items-center justify-center gap-2 font-semibold tracking-[0.14em] uppercase rounded-full transition-all duration-300 ease-out-quart select-none overflow-hidden isolate';
+  'group relative inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-300 ease-out-quart select-none overflow-hidden isolate';
 
 const sizeMap: Record<Size, string> = {
   sm: 'px-5 py-2.5 text-[11px]',
@@ -35,24 +35,7 @@ const linkSize: Record<Size, string> = {
   lg: 'text-body-lg',
 };
 
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="relative w-4 h-4 transition-transform duration-300 ease-out-quart group-hover:translate-x-0.5"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-function SolidBody({ children, arrow }: { children: ReactNode; arrow?: boolean }) {
+function SolidBody({ children }: { children: ReactNode }) {
   return (
     <>
       <span
@@ -61,16 +44,14 @@ function SolidBody({ children, arrow }: { children: ReactNode; arrow?: boolean }
         style={{ background: 'linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 35%, #6d28d9 70%, #3730a3 100%)' }}
       />
       <span className="relative">{children}</span>
-      {arrow && <ArrowIcon />}
     </>
   );
 }
 
-function OutlineBody({ children, arrow }: { children: ReactNode; arrow?: boolean }) {
+function OutlineBody({ children }: { children: ReactNode }) {
   return (
     <>
       <span className="relative">{children}</span>
-      {arrow && <ArrowIcon />}
     </>
   );
 }
@@ -103,13 +84,15 @@ function solidStyle(): React.CSSProperties {
 }
 
 export const CTA = forwardRef<HTMLButtonElement, ButtonProps>(function CTA(
+  // `arrow` is accepted from older call sites and dropped: buttons no longer carry an arrow.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   { variant = 'solid', size = 'md', arrow = false, fullWidth = false, className = '', children, ...rest },
   ref,
 ) {
   const cls = computeClasses(variant, size, fullWidth, className);
   const style = variant === 'solid' ? solidStyle() : undefined;
   const body =
-    variant === 'solid' ? <SolidBody arrow={arrow}>{children}</SolidBody> : <OutlineBody arrow={arrow}>{children}</OutlineBody>;
+    variant === 'solid' ? <SolidBody>{children}</SolidBody> : <OutlineBody>{children}</OutlineBody>;
 
   const btn = (
     <button ref={ref} className={cls} style={style} {...rest}>
@@ -127,6 +110,7 @@ export const CTA = forwardRef<HTMLButtonElement, ButtonProps>(function CTA(
 export function CTALink({
   variant = 'solid',
   size = 'md',
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   arrow = false,
   fullWidth = false,
   className = '',
@@ -138,7 +122,7 @@ export function CTALink({
   const style = variant === 'solid' ? solidStyle() : undefined;
   const isExternal = /^https?:\/\//.test(href);
   const body =
-    variant === 'solid' ? <SolidBody arrow={arrow}>{children}</SolidBody> : <OutlineBody arrow={arrow}>{children}</OutlineBody>;
+    variant === 'solid' ? <SolidBody>{children}</SolidBody> : <OutlineBody>{children}</OutlineBody>;
 
   const anchor = isExternal ? (
     <a href={href} className={cls} style={style} target="_blank" rel="noopener noreferrer" {...rest}>

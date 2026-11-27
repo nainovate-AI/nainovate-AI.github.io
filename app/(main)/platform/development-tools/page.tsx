@@ -1,13 +1,17 @@
 import { Metadata } from 'next';
 import DevelopmentToolsClient from '@/components/pages/DevelopmentToolsClient';
 
+const DESCRIPTION =
+  'Build agents in GenX forms, templates and pipelines; connect REST APIs and MCP servers where code helps; test and debug with the Playground, test suites, evaluations and activity logs.';
+
 export const metadata: Metadata = {
-  title: 'Development Tools - No-Code & Pro-Code Platform | Nainovate GenX',
-  description: 'Build AI agents your way. Visual drag-and-drop builder for business users. Comprehensive SDKs for developers. One unified platform with integrated testing and deployment.',
-  keywords: 'no-code AI platform, pro-code development, Python SDK, JavaScript SDK, visual workflow builder, AI agent development',
+  title: 'Development tools',
+  description: DESCRIPTION,
+  alternates: { canonical: '/platform/development-tools' },
   openGraph: {
-    title: 'Development Tools - GenX Platform',
-    description: 'Build AI agents with no-code simplicity or pro-code power. Or both.',
+    title: 'Development tools in GenX',
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
   },
 };
 

@@ -1,103 +1,75 @@
 import type { Metadata } from "next";
-import { HeroCinematic } from '@/components/sections/HeroCinematic/HeroCinematic';
-import { LensPicker } from '@/components/sections/LensPicker';
-import { Problem } from '@/components/sections/Problem';
-import { Features } from '@/components/sections/Features';
-import { Industries } from '@/components/sections/Industries';
-import { Category } from '@/components/sections/Category';
-import { Stats } from '@/components/sections/Stats';
-import { TeamPreview } from '@/components/sections/TeamPreview';
-import { CTA } from '@/components/sections/CTA';
-import { HomeBackdrop } from '@/components/ui/motion/HomeBackdrop';
+import { HomeHero, DecisionDemo } from '@/components/home/HomeHero';
+import { HowItWorks } from '@/components/home/HowItWorks';
+import { PlatformTour } from '@/components/home/PlatformTour';
+import { Sectors } from '@/components/home/Sectors';
+import { DeployYourWay } from '@/components/home/DeployAndInvest';
+import { HowToStart } from '@/components/home/StartAndFaq';
 import JsonLd from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Decision Intelligence Platform — Enterprise AI Agents & Explainable Automation',
-  description: 'Nainovate is the Decision Intelligence platform for enterprise. Connect signals, decisions, and actions across support, success, sales, and delivery. Build AI agents, orchestrate workflows, and trace every outcome — no code required.',
-  keywords: 'decision intelligence, enterprise AI, AI agents, explainable AI, GenX platform, NIA, AI workflow automation, no-code AI, signal chain, trace and audit, coordination center'
-};
+const TITLE = 'Nainovate | The AI Decision Platform';
+const DESCRIPTION =
+  'Nainovate is the AI decision layer on top of the systems you already run: command center, dashboards, search, watchlists, recommendations, workflow, coordination and a full audit trail. SaaS, dedicated, on-premises or local models.';
 
-//test comment for starting a publish
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: 'https://www.nainovate.ai/',
+    siteName: 'Nainovate',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: '/images/og-home.jpg', width: 1200, height: 630, alt: 'The Nainovate Command Center' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/images/og-home.jpg'],
+  },
+};
 
 export default function Home() {
   const homepageSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "url": "https://www.nainovate.ai",
-    "name": "Nainovate - Enterprise AI Platform",
-    "description": "Build production-ready AI agents in days with Nainovate's no-code platform",
+    "name": "Nainovate",
+    "description": DESCRIPTION,
     "publisher": {
       "@type": "Organization",
       "name": "Nainovate Technologies",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.nainovate.ai/images/Nainovate_Dark_mode.svg"
+        "url": "https://www.nainovate.ai/images/Nainovate_Dark_Mode.svg"
       }
-    },
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://www.nainovate.ai/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
     }
   };
 
-  // Updated schema with CORE/NIA/FLOW
-  const heroSchema = {
+  const productSchema = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Nainovate GenX Platform",
-    "description": "Enterprise AI platform with integrated CORE, NIA, and FLOW components",
-    "brand": {
-      "@type": "Brand",
-      "name": "Nainovate"
-    },
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "offerCount": "3",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "CORE - AI Engine",
-          "description": "Create intelligent AI agents"
-        },
-        {
-          "@type": "Offer",
-          "name": "NIA - Interface",
-          "description": "Deploy conversational AI"
-        },
-        {
-          "@type": "Offer",
-          "name": "FLOW - Automation Engine",
-          "description": "Orchestrate AI workflows"
-        }
-      ]
-    }
+    "@type": "SoftwareApplication",
+    "name": "Nainovate",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, on-premises",
+    "description": DESCRIPTION,
+    "brand": { "@type": "Brand", "name": "Nainovate" }
   };
-  
+
   return (
     <main className="relative bg-bg overflow-hidden">
       <JsonLd data={homepageSchema} />
-      <JsonLd data={heroSchema} />
-
-      {/* Global aurora backdrop — spans full page height, orbs distributed
-          at scroll milestones. Sits behind all sections. */}
-      <HomeBackdrop />
-
-      {/* Sections stack above backdrop */}
+      <JsonLd data={productSchema} />
       <div className="relative">
-        <HeroCinematic />
-        <LensPicker />
-        <Problem />
-        <Industries />
-        <Features />
-        <Category />
-        <Stats />
-        {/* Team sits after proof and before the CTA — supports the product,
-            never competes with it. Teaser only; depth lives on /teams. */}
-        <TeamPreview />
-        <CTA />
+        <HomeHero />
+        <DecisionDemo />
+        <HowItWorks />
+        <PlatformTour />
+        <Sectors />
+        <DeployYourWay />
+        <HowToStart />
       </div>
     </main>
   );
