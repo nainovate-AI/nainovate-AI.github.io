@@ -5,6 +5,14 @@ import { useCallback, useEffect, useState } from 'react';
 const STORAGE_KEY = 'nainovate:demo-access';
 const EXPIRY_DAYS = 30;
 
+/*
+ * Review copies only. A preview served from another domain (the trycloudflare
+ * link) cannot pass Turnstile, whose site key is bound to nainovate.ai, so the
+ * sign-up could never submit there. `NEXT_PUBLIC_DEMO_GATE_OFF=1` at build time
+ * opens the demos without the form. The GitHub Pages build never sets it.
+ */
+const GATE_OFF = process.env.NEXT_PUBLIC_DEMO_GATE_OFF === '1';
+
 export type DemoAccessRecord = {
   granted: boolean;
   email: string;
@@ -67,7 +75,7 @@ export function useDemoAccess() {
 
   return {
     ready,
-    hasAccess: !!record,
+    hasAccess: GATE_OFF || !!record,
     record,
     grantAccess,
     revokeAccess,
