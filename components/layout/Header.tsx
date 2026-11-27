@@ -11,8 +11,9 @@ const BOOK_DEMO = 'https://calendly.com/naveen-nainovate/30min';
 type Item = { name: string; href: string; note?: string };
 type Entry = { name: string; href?: string; items?: Item[] };
 
-/** Five entries and one action. Every older page stays reachable from here or the footer. */
+/** Six entries and one action. Every older page stays reachable from here or the footer. */
 const NAV: Entry[] = [
+  { name: 'Home', href: '/' },
   {
     name: 'Platform',
     items: [
@@ -42,6 +43,7 @@ const NAV: Entry[] = [
  * are. Pages reachable only from the footer still light up their nearest entry.
  */
 function sectionOf(path: string): string | null {
+  if (path === '/') return 'Home';
   if (path === '/platform/security-governance') return 'Security';
   if (path === '/investors') return 'Investors';
   if (path.startsWith('/solutions')) return 'Sectors';
