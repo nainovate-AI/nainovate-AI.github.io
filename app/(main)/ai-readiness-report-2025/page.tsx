@@ -203,7 +203,6 @@ export default function AIReadinessReport2025Page() {
                             lead="Talk to us about setting up governance for AI across your organisation, starting with one decision on your own data."
                         />
                         <div className="flex flex-col sm:flex-row gap-3 lg:justify-end">
-                            <BookDemoButton />
                             <Link href="/ai-center-of-excellence/" className={btnSecondary}>
                                 See the AI centre of excellence
                             </Link>

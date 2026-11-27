@@ -152,7 +152,6 @@ export default function AIImplementationIndexPage() {
                             lead="We pilot one decision on your own data, judged by your own team. Our engineers build it with you, or your engineers build it in GenX."
                         />
                         <div className="flex flex-col gap-3 lg:items-end">
-                            <BookDemoButton />
                             <Link href="/contact" className="-my-1 inline-flex min-h-[32px] items-center py-1 text-[15px] text-fg-mid underline decoration-border-strong underline-offset-4 hover:text-fg-strong transition-colors">
                                 Need help getting a pilot into production? Contact us
                             </Link>

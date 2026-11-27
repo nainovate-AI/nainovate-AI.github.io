@@ -1,6 +1,7 @@
 'use client';
 
 import { Block, BookDemoButton, LinkRows, NextStep, PageHero, RuledGrid, Steps } from '@/components/pages/kit/PageKit';
+import { SecondaryButton } from '@/components/pages/solutions/SolutionKit';
 
 /** The two ways a customer works with Nainovate (owner direction 2026-11-24:
  *  our engineers build for companies without an AI team; GenX for those with one). */
@@ -76,7 +77,7 @@ export default function HowWeWorkClient() {
       <NextStep
         title="Start with the decision that costs you most."
         lead="Tell us where decisions are late today. We will show you what a first project would look like."
-        actions={<BookDemoButton />}
+        actions={<SecondaryButton href="/contact/">Contact us</SecondaryButton>}
       />
     </main>
   );

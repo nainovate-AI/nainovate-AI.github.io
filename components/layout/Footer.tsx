@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { CTALink } from '@/components/ui/CTA';
-import { GatedDemoLink, useDemoGate } from '@/components/ui/DemoGate';
+import { useDemoGate } from '@/components/ui/DemoGate';
+import { TryDemoButton } from '@/components/pages/solutions/TryDemoButton';
 // import { ThemeToggle } from '@/components/ui/ThemeToggle';
 // ThemeToggle temporarily hidden — dark theme only for now.
 // Re-enable by uncommenting the import + <ThemeToggle /> below.
@@ -72,7 +73,6 @@ const groups: LinkGroup[] = [
       { label: 'AI implementation index', href: '/ai-implementation-index' },
       { label: 'AI readiness report', href: '/ai-readiness-report-2025' },
       { label: 'FAQ', href: '/faq' },
-      { label: 'Try the demo', href: '/demo', badge: 'live' },
     ],
   },
 ];
@@ -112,9 +112,10 @@ export function Footer() {
               <CTALink href="https://calendly.com/naveen-nainovate/30min" variant="solid" size="md" arrow>
                 Book a demo
               </CTALink>
-              <GatedDemoLink href="/demo" variant="outline" size="md" arrow>
-                Try the demo
-              </GatedDemoLink>
+              <TryDemoButton
+                label="or explore the demo yourself →"
+                className="inline-flex min-h-[44px] items-center text-[15px] text-fg-mid underline decoration-border-strong underline-offset-4 hover:text-fg-strong transition-colors"
+              />
             </div>
           </div>
         </div>

@@ -1,5 +1,4 @@
 import { Container } from '@/components/ui/Container';
-import { BOOK_DEMO } from './content';
 import { SectionHead } from './SectionHead';
 
 const START = [
@@ -20,9 +19,6 @@ export function HowToStart() {
               lead="Many AI projects stall because they start too big. We start with the decision that costs you most when it is late."
             />
             <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
-              <a href={BOOK_DEMO} target="_blank" rel="noopener noreferrer" className="liquid-glass liquid-glass-brand liquid-glass-press inline-flex justify-center rounded-full px-7 py-3.5 text-[15px] font-semibold text-white">
-                Book a demo
-              </a>
               <a href="/faq/" className="text-[15px] text-fg-mid underline decoration-border-strong underline-offset-4 hover:text-fg-strong">
                 Questions buyers ask first
               </a>

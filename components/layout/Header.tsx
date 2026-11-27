@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { useDemoGate } from '@/components/ui/DemoGate';
 
 const BOOK_DEMO = 'https://calendly.com/naveen-nainovate/30min';
 
@@ -60,7 +59,6 @@ export function Header() {
   const section = sectionOf(path);
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
-  const { requestDemo, gateModal } = useDemoGate();
   const navRef = useRef<HTMLDivElement>(null);
 
   // Close a dropdown on Escape or a click outside it.
@@ -128,9 +126,6 @@ export function Header() {
         </ul>
 
         <div className="hidden lg:flex items-center gap-4 shrink-0">
-          <button type="button" onClick={() => requestDemo('/demo')} className="text-[15px] text-fg-mid hover:text-fg-strong transition-colors">
-            Try the demo
-          </button>
           <a href={BOOK_DEMO} target="_blank" rel="noopener noreferrer" className="liquid-glass liquid-glass-brand liquid-glass-press rounded-full px-5 py-2.5 text-[14px] font-semibold text-white">
             Book a demo
           </a>
@@ -188,12 +183,10 @@ export function Header() {
             ))}
             <div className="flex flex-col gap-3 pt-2">
               <a href={BOOK_DEMO} target="_blank" rel="noopener noreferrer" className="rounded-full bg-brand-fill px-5 py-3 text-center text-[15px] font-semibold text-brand-fg">Book a demo</a>
-              <button type="button" onClick={() => { setMobile(false); requestDemo('/demo'); }} className="rounded-full border border-border-strong px-5 py-3 text-[15px] text-fg-strong">Try the demo</button>
             </div>
           </div>
         </div>
       )}
-      {gateModal}
     </header>
   );
 }
