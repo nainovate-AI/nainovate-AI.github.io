@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: '/platform' },
   openGraph: {
-    title: 'Nainovate: one intelligence platform, two powerful experiences',
+    title: 'Nainovate: one intelligence platform, two experiences',
     description: DESCRIPTION,
     images: ['/images/og-home.jpg'],
   },

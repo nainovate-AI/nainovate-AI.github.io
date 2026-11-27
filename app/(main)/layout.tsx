@@ -49,7 +49,7 @@ export default function RootLayout({
     "alternateName": "Nainovate",
     "url": "https://www.nainovate.ai",
     "logo": "https://www.nainovate.ai/images/Nainovate_Dark_Mode.svg",
-    "description": "The Enterprise AI Decision Platform. One intelligence platform, two experiences: GenX to build intelligence, Nia to put intelligence to work.",
+    "description": "The Enterprise AI Decision Platform. One intelligence platform, two experiences: GenX to build intelligence, Nia to apply intelligence.",
     "foundingDate": "2023",
     "address": {
       "@type": "PostalAddress",

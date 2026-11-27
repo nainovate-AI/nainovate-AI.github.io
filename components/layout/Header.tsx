@@ -18,7 +18,7 @@ const NAV: Entry[] = [
     name: 'Platform',
     items: [
       { name: 'How we work', href: '/how-we-work', note: 'We build it with you, or your engineers build it' },
-      { name: 'Nia for Decision Makers', href: '/platform/nia', note: 'Put intelligence to work' },
+      { name: 'Nia for Decision Makers', href: '/platform/nia', note: 'Apply intelligence' },
       { name: 'GenX for AI Engineers', href: '/platform/ai-engineering-tools', note: 'Build intelligence' },
       { name: 'Platform overview', href: '/platform', note: 'Everything the platform does' },
     ],

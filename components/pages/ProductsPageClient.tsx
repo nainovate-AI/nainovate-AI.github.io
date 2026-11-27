@@ -65,7 +65,7 @@ export default function ProductsPageClient() {
     <main className="relative bg-bg overflow-hidden">
       <PageHero
         kicker="Platform overview"
-        title="One intelligence platform. Two powerful experiences."
+        title="One intelligence platform. Two experiences."
         lead={
           <>
             <p>
@@ -74,7 +74,7 @@ export default function ProductsPageClient() {
               engineers or your own.
             </p>
             <p className="mt-3">
-              <strong className="font-semibold text-fg-strong">Nia puts intelligence to work.</strong> The decision
+              <strong className="font-semibold text-fg-strong">Nia applies intelligence.</strong> The decision
               experience for leaders to understand business signals, make informed decisions and coordinate action.
             </p>
           </>

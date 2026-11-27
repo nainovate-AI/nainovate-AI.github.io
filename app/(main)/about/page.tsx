@@ -27,7 +27,7 @@ const PRODUCTS = [
   },
   {
     k: 'Nia',
-    d: 'Put intelligence to work. The decision experience for leaders to understand business signals, make informed decisions and coordinate action: Command Center, dashboards, Ask & Search, watchlists, recommendations, review queues, coordination, and a full trace and audit of every decision.',
+    d: 'Apply intelligence. The decision experience for leaders to understand business signals, make informed decisions and coordinate action: Command Center, dashboards, Ask & Search, watchlists, recommendations, review queues, coordination, and a full trace and audit of every decision.',
     href: '/platform/nia/',
   },
 ];
@@ -110,7 +110,7 @@ export default function AboutPage() {
         }
       />
 
-      <Block title="One intelligence platform. Two powerful experiences." lead="GenX builds intelligence. Nia puts intelligence to work. Both are live today.">
+      <Block title="One intelligence platform. Two experiences." lead="GenX builds intelligence. Nia applies intelligence. Both are live today.">
         <RuledList items={PRODUCTS} />
       </Block>
 

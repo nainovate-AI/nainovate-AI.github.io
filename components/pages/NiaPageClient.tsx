@@ -61,7 +61,7 @@ export default function NiaPageClient() {
       <JsonLd data={niaSchema} />
 
       <PageHero
-        kicker="Nia: put intelligence to work"
+        kicker="Nia: apply intelligence"
         title="The workspace where your people make the decisions."
         lead={
           <p>
