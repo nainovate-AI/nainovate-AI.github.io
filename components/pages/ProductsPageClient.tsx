@@ -65,12 +65,12 @@ export default function ProductsPageClient() {
     <main className="relative bg-bg overflow-hidden">
       <PageHero
         kicker="Platform overview"
-        title="Two products on one platform: GenX to build, Nia to decide."
+        title="Build in GenX. Decide in Nia."
         lead={
           <p>
-            GenX is the platform where engineers build the intelligence: our forward-deployed engineers, or your own.
-            Nia is where your leaders use it, as a daily brief, dashboards, alerts and approvals over the systems you
-            already run.
+            Nainovate is the enterprise AI decision platform, with two products. GenX builds intelligence: our
+            forward-deployed engineers, or your own, build, test and publish agents on your data. Nia puts that
+            intelligence into decisions: a daily brief, dashboards, alerts and approvals over the systems you already run.
           </p>
         }
         actions={

@@ -7,7 +7,7 @@ import { DeployYourWay } from '@/components/home/DeployAndInvest';
 import { HowToStart } from '@/components/home/StartAndFaq';
 import JsonLd from '@/components/seo/JsonLd';
 
-const TITLE = 'Nainovate | The AI Decision Platform';
+const TITLE = 'Nainovate | The Enterprise AI Decision Platform';
 const DESCRIPTION =
   'Nainovate is the AI decision layer on top of the systems you already run: command center, dashboards, search, watchlists, recommendations, workflow, coordination and a full audit trail. SaaS, dedicated, on-premises or local models.';
 

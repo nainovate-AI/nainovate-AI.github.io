@@ -45,7 +45,7 @@ export default function AIEngineeringToolsClient() {
   return (
     <main className="relative bg-bg overflow-hidden">
       <PageHero
-        kicker="GenX, for our engineers and yours"
+        kicker="GenX: build intelligence"
         title="The workbench for the people who build your agents."
         lead={
           <p>

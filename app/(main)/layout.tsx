@@ -13,11 +13,11 @@ import JsonLd from '@/components/seo/JsonLd';
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.nainovate.ai'),
   title: {
-    default: 'Nainovate | The AI Decision Platform',
+    default: 'Nainovate | The Enterprise AI Decision Platform',
     template: '%s | Nainovate'
   },
   description: 'Nainovate is the AI decision layer on top of the systems you already run: command center, dashboards, search, watchlists, recommendations, workflow and a full audit trail. Built with you by our engineers, or by yours in GenX. SaaS, dedicated, on-premises or local models.',
-  keywords: 'AI decision platform, decision intelligence, AI agents, command center, watchlists, audit trail, on-premises AI, local models, GenX, Nia',
+  keywords: 'enterprise AI decision platform, AI decision platform, decision intelligence, AI agents, command center, watchlists, audit trail, on-premises AI, local models, GenX, Nia',
   authors: [{ name: 'Nainovate Technologies' }],
   openGraph: { siteName: 'Nainovate', type: 'website', images: ['/images/og-home.jpg'] },
   twitter: { card: 'summary_large_image' },
@@ -49,7 +49,7 @@ export default function RootLayout({
     "alternateName": "Nainovate",
     "url": "https://www.nainovate.ai",
     "logo": "https://www.nainovate.ai/images/Nainovate_Dark_Mode.svg",
-    "description": "The AI decision platform: an AI layer on top of the systems organisations already run",
+    "description": "The enterprise AI decision platform. Build intelligence in GenX; put it into decisions in Nia, on top of the systems organisations already run.",
     "foundingDate": "2023",
     "address": {
       "@type": "PostalAddress",

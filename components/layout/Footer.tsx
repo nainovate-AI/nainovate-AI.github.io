@@ -213,7 +213,7 @@ export function Footer() {
               />
             </div>
             <p className="text-body-sm text-fg-muted">
-              The AI decision platform.
+              The Enterprise AI Decision Platform.
             </p>
           </div>
           <div className="flex items-center gap-6">

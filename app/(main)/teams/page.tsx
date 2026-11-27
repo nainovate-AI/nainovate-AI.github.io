@@ -10,13 +10,13 @@ const team = teamData as TeamContent;
 export const metadata: Metadata = {
   title: 'Team',
   description:
-    'Meet the Nainovate team: the leadership and engineers building GenX and Nia, the AI decision platform for organisations in every sector.',
+    'Meet the Nainovate team: the leadership and engineers building GenX and Nia on Nainovate, the enterprise AI decision platform.',
   keywords: 'Nainovate team, Nainovate leadership, AI company Hyderabad',
   alternates: { canonical: '/teams' },
   openGraph: {
     images: ['/images/og-home.jpg'],
     title: 'The Nainovate team',
-    description: 'The leadership and engineers building the Nainovate AI decision platform.',
+    description: 'The leadership and engineers building Nainovate, the enterprise AI decision platform.',
   },
 };
 

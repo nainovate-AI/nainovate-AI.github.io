@@ -18,7 +18,7 @@ export function HomeHero() {
         <div className="mx-auto max-w-4xl text-center">
           <p className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[14px] text-fg-strong">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--decision)]" />
-            The AI decision platform
+            The Enterprise AI Decision Platform
           </p>
           <h1 className="mt-7 font-display text-[42px] leading-[1.02] sm:text-[60px] xl:text-[76px] font-semibold tracking-[-0.04em] text-fg-strong">
             Your systems hold the signals. We turn them into decisions.
