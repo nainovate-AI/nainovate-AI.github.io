@@ -65,13 +65,19 @@ export default function ProductsPageClient() {
     <main className="relative bg-bg overflow-hidden">
       <PageHero
         kicker="Platform overview"
-        title="Build in GenX. Decide in Nia."
+        title="One intelligence platform. Two powerful experiences."
         lead={
-          <p>
-            Nainovate is the enterprise AI decision platform, with two products. GenX builds intelligence: our
-            forward-deployed engineers, or your own, build, test and publish agents on your data. Nia puts that
-            intelligence into decisions: a daily brief, dashboards, alerts and approvals over the systems you already run.
-          </p>
+          <>
+            <p>
+              <strong className="font-semibold text-fg-strong">GenX builds intelligence.</strong> The engineering
+              environment to build, test, deploy and orchestrate intelligent agents, used by our forward-deployed
+              engineers or your own.
+            </p>
+            <p className="mt-3">
+              <strong className="font-semibold text-fg-strong">Nia puts intelligence to work.</strong> The decision
+              experience for leaders to understand business signals, make informed decisions and coordinate action.
+            </p>
+          </>
         }
         actions={
           <>

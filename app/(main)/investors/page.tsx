@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const WHY = [
-  { k: 'More than an agent builder', d: 'GenX builds intelligence and Nia puts it into decisions, so Nainovate covers the whole path: from engineering intelligence to applying it in an organisation’s decisions.' },
+  { k: 'More than an agent builder', d: 'GenX builds intelligence and Nia puts it to work, so Nainovate covers the whole path: from engineering intelligence to applying it in an organisation’s decisions.' },
   { k: 'A platform, not a project', d: 'One product set up per customer. A new sector is configuration and data, not a rebuild.' },
   { k: 'Built and running', d: 'GenX for the people who build agents, Nia for the people who decide. Both live today.' },
   { k: 'Sovereign by design', d: 'SaaS, dedicated, on-premises or local models. We can sell where data cannot leave the building.' },

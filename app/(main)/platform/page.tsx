@@ -3,14 +3,14 @@ import ProductsPageClient from '@/components/pages/ProductsPageClient';
 import JsonLd from '@/components/seo/JsonLd';
 
 const DESCRIPTION =
-  'Nainovate is the enterprise AI decision platform. GenX builds intelligence: AI engineers build, test and publish agents. Nia puts that intelligence into decisions: command center, dashboards, watchlists and approvals. SaaS, dedicated, on-premises or local models.';
+  'Nainovate, the Enterprise AI Decision Platform: one intelligence platform, two experiences. GenX: the engineering environment to build, test, deploy and orchestrate intelligent agents. Nia: the decision experience for leaders to understand business signals, make informed decisions and coordinate action. SaaS, dedicated, on-premises or local models.';
 
 export const metadata: Metadata = {
   title: 'Platform overview: GenX and Nia',
   description: DESCRIPTION,
   alternates: { canonical: '/platform' },
   openGraph: {
-    title: 'Nainovate: build in GenX, decide in Nia',
+    title: 'Nainovate: one intelligence platform, two powerful experiences',
     description: DESCRIPTION,
     images: ['/images/og-home.jpg'],
   },

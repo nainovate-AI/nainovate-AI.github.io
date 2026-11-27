@@ -22,12 +22,12 @@ export const metadata: Metadata = {
 const PRODUCTS = [
   {
     k: 'GenX',
-    d: 'Builds intelligence. Used by our engineers with you or by your own engineers. Connect data sources, build agents, watchlists and dashboards, test them on real data and publish them to a team.',
+    d: 'Build intelligence. The engineering environment to build, test, deploy and orchestrate intelligent agents, used by our engineers with you or by your own engineers. Connect data sources, build agents, watchlists and dashboards, test them on real data and publish them to a team.',
     href: '/platform/',
   },
   {
     k: 'Nia',
-    d: 'Puts intelligence into decisions. The workspace for decision makers: Command Center, dashboards, Ask & Search, watchlists, recommendations, review queues, coordination, and a full trace and audit of every decision.',
+    d: 'Put intelligence to work. The decision experience for leaders to understand business signals, make informed decisions and coordinate action: Command Center, dashboards, Ask & Search, watchlists, recommendations, review queues, coordination, and a full trace and audit of every decision.',
     href: '/platform/nia/',
   },
 ];
@@ -110,7 +110,7 @@ export default function AboutPage() {
         }
       />
 
-      <Block title="Build in GenX. Decide in Nia." lead="GenX builds intelligence; Nia puts it into decisions. One platform, both live today.">
+      <Block title="One intelligence platform. Two powerful experiences." lead="GenX builds intelligence. Nia puts intelligence to work. Both are live today.">
         <RuledList items={PRODUCTS} />
       </Block>
 
