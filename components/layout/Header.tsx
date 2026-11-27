@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { useDemoGate } from '@/components/ui/DemoGate';
@@ -36,7 +37,25 @@ const NAV: Entry[] = [
   },
 ];
 
+/**
+ * Which top-level entry the current page belongs to, so the menu shows where you
+ * are. Pages reachable only from the footer still light up their nearest entry.
+ */
+function sectionOf(path: string): string | null {
+  if (path === '/platform/security-governance') return 'Security';
+  if (path === '/investors') return 'Investors';
+  if (path.startsWith('/solutions')) return 'Sectors';
+  if (path.startsWith('/platform') || path === '/how-we-work' || path.startsWith('/decision-intelligence')) return 'Platform';
+  if (['/about', '/teams', '/reports', '/faq', '/contact'].includes(path) || path.startsWith('/ai-')) return 'Company';
+  return null;
+}
+
+const ACTIVE_BAR = 'after:absolute after:left-3 after:right-3 after:-bottom-[3px] after:h-[2px] after:rounded-full after:bg-brand';
+
 export function Header() {
+  const rawPath = usePathname() || '/';
+  const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+  const section = sectionOf(path);
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const { requestDemo, gateModal } = useDemoGate();
@@ -68,7 +87,7 @@ export function Header() {
                     aria-expanded={open === e.name}
                     aria-haspopup="true"
                     onClick={() => setOpen(open === e.name ? null : e.name)}
-                    className="flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] text-fg-mid hover:text-fg-strong transition-colors"
+                    className={`relative flex items-center gap-1 rounded-lg px-3 py-2 text-[15px] hover:text-fg-strong transition-colors ${section === e.name ? `text-fg-strong font-medium ${ACTIVE_BAR}` : 'text-fg-mid'}`}
                   >
                     {e.name}
                     <svg aria-hidden viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${open === e.name ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 4.5l3 3 3-3" /></svg>
@@ -78,8 +97,13 @@ export function Header() {
                       <ul className={`rounded-xl border border-border bg-bg-elevated shadow-2xl p-2 ${e.items.some(i => i.note) ? 'w-[560px] grid grid-cols-2 gap-1' : 'w-56'}`}>
                         {e.items.map(i => (
                           <li key={i.href}>
-                            <Link href={i.href} onClick={() => setOpen(null)} className="block rounded-lg px-3 py-2.5 hover:bg-surface-hover focus-visible:bg-surface-hover">
-                              <span className="block text-[14px] text-fg-strong">{i.name}</span>
+                            <Link
+                              href={i.href}
+                              onClick={() => setOpen(null)}
+                              aria-current={path === i.href ? 'page' : undefined}
+                              className={`block rounded-lg px-3 py-2.5 hover:bg-surface-hover focus-visible:bg-surface-hover ${path === i.href ? 'bg-surface-hover ring-1 ring-inset ring-border-strong' : ''}`}
+                            >
+                              <span className={`block text-[14px] ${path === i.href ? 'text-[#a5a8ff] font-medium' : 'text-fg-strong'}`}>{i.name}</span>
                               {i.note && <span className="mt-0.5 block text-[12.5px] leading-snug text-fg-subtle">{i.note}</span>}
                             </Link>
                           </li>
@@ -89,7 +113,11 @@ export function Header() {
                   )}
                 </>
               ) : (
-                <Link href={e.href!} className="block rounded-lg px-3 py-2 text-[15px] text-fg-mid hover:text-fg-strong transition-colors">
+                <Link
+                  href={e.href!}
+                  aria-current={section === e.name ? 'page' : undefined}
+                  className={`relative block rounded-lg px-3 py-2 text-[15px] hover:text-fg-strong transition-colors ${section === e.name ? `text-fg-strong font-medium ${ACTIVE_BAR}` : 'text-fg-mid'}`}
+                >
                   {e.name}
                 </Link>
               )}
@@ -126,17 +154,33 @@ export function Header() {
               <div key={e.name}>
                 {e.items ? (
                   <>
-                    <p className="text-[13px] text-fg-subtle">{e.name}</p>
+                    <p className={`text-[13px] ${section === e.name ? 'text-[#a5a8ff] font-medium' : 'text-fg-subtle'}`}>{e.name}</p>
                     <ul className="mt-2 space-y-1">
                       {e.items.map(i => (
                         <li key={i.href}>
-                          <Link href={i.href} onClick={() => setMobile(false)} className="block py-1.5 text-[17px] text-fg-strong">{i.name}</Link>
+                          <Link
+                            href={i.href}
+                            onClick={() => setMobile(false)}
+                            aria-current={path === i.href ? 'page' : undefined}
+                            className={`flex min-h-[44px] items-center gap-2 text-[17px] ${path === i.href ? 'text-[#a5a8ff] font-medium' : 'text-fg-strong'}`}
+                          >
+                            {path === i.href && <span aria-hidden className="h-4 w-[3px] rounded-full bg-brand" />}
+                            {i.name}
+                          </Link>
                         </li>
                       ))}
                     </ul>
                   </>
                 ) : (
-                  <Link href={e.href!} onClick={() => setMobile(false)} className="block text-[17px] text-fg-strong">{e.name}</Link>
+                  <Link
+                    href={e.href!}
+                    onClick={() => setMobile(false)}
+                    aria-current={section === e.name ? 'page' : undefined}
+                    className={`flex min-h-[44px] items-center gap-2 text-[17px] ${section === e.name ? 'text-[#a5a8ff] font-medium' : 'text-fg-strong'}`}
+                  >
+                    {section === e.name && <span aria-hidden className="h-4 w-[3px] rounded-full bg-brand" />}
+                    {e.name}
+                  </Link>
                 )}
               </div>
             ))}
