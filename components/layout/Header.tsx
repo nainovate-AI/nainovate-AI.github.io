@@ -56,7 +56,24 @@ const ACTIVE_BAR = 'after:absolute after:left-3 after:right-3 after:-bottom-[3px
 export function Header() {
   const rawPath = usePathname() || '/';
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
-  const section = sectionOf(path);
+  // On the home page, "Sectors" is a section of the page: light it up while
+  // that section fills the screen (or the URL points at it), "Home" otherwise.
+  const [onSectors, setOnSectors] = useState(false);
+  useEffect(() => {
+    if (path !== '/') { setOnSectors(false); return; }
+    const el = document.getElementById('sectors');
+    const fromHash = () => setOnSectors(window.location.hash === '#sectors');
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    if (!el) return () => window.removeEventListener('hashchange', fromHash);
+    // "In view" = the section crosses a line 40% down the screen.
+    const io = new IntersectionObserver(([entry]) => setOnSectors(entry.isIntersecting), {
+      rootMargin: '-40% 0px -60% 0px',
+    });
+    io.observe(el);
+    return () => { io.disconnect(); window.removeEventListener('hashchange', fromHash); };
+  }, [path]);
+  const section = path === '/' && onSectors ? 'Sectors' : sectionOf(path);
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
