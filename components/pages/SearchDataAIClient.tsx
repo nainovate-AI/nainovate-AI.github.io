@@ -83,7 +83,7 @@ export default function SearchDataAIClient() {
         </div>
       </Block>
 
-      <Block title="Ask & search in Nia">
+      <Block title="Ask and search in Nia">
         <Split
           visual={
             <Screen

@@ -16,10 +16,10 @@ const NAV: Entry[] = [
   {
     name: 'Platform',
     items: [
-      { name: 'How we work', href: '/how-we-work', note: 'We build it with you, or your engineers build it' },
+      { name: 'Platform overview', href: '/platform', note: 'One intelligence platform, two experiences' },
       { name: 'Nia for Decision Makers', href: '/platform/nia', note: 'Apply intelligence' },
       { name: 'GenX for AI Engineers', href: '/platform/ai-engineering-tools', note: 'Build intelligence' },
-      { name: 'Platform overview', href: '/platform', note: 'Everything the platform does' },
+      { name: 'How we work', href: '/how-we-work', note: 'We build it with you, or your engineers build it' },
     ],
   },
   { name: 'Sectors', href: '/#sectors' },
@@ -30,7 +30,7 @@ const NAV: Entry[] = [
     items: [
       { name: 'About', href: '/about' },
       { name: 'Team', href: '/teams' },
-      { name: 'Reports and research', href: '/reports' },
+      { name: 'Research and reports', href: '/reports' },
       { name: 'FAQ', href: '/faq' },
       { name: 'Contact', href: '/contact' },
     ],
@@ -163,13 +163,13 @@ export function Header() {
 
       {mobile && (
         <div className="lg:hidden border-t border-border bg-bg max-h-[calc(100vh-64px)] overflow-y-auto">
-          <div className="px-4 sm:px-6 py-6 space-y-6">
+          <div className="px-4 sm:px-6 py-6 space-y-0">
             {NAV.map(e => (
               <div key={e.name}>
                 {e.items ? (
                   <>
-                    <p className={`text-[13px] ${section === e.name ? 'text-[#a5a8ff] font-medium' : 'text-fg-subtle'}`}>{e.name}</p>
-                    <ul className="mt-2 space-y-1">
+                    <p className={`pt-3 text-[13px] ${section === e.name ? 'text-[#a5a8ff] font-medium' : 'text-fg-subtle'}`}>{e.name}</p>
+                    <ul className="mt-1 mb-2">
                       {e.items.map(i => (
                         <li key={i.href}>
                           <Link

@@ -28,6 +28,10 @@ export function useDemoGate() {
   const requestDemo = useCallback(
     (href: string) => {
       setPending(href);
+      // Remember the page the visitor came from, so closing the demo returns there.
+      try {
+        if (!window.location.pathname.startsWith('/demo')) sessionStorage.setItem('nainovate:demo-return', window.location.pathname);
+      } catch { /* storage blocked: closing falls back to the home page */ }
       if (!ready) {
         setOpen(true);
         return;

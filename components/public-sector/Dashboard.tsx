@@ -33,17 +33,14 @@ const IconFor = ({ name, className }: { name: string; className?: string }) => {
 };
 
 /* ── Close button (top-right of every widget) ───────────────────────── */
-function CloseX({ onClose }: { onClose: () => void }) {
-  return (
-    <button
-      onClick={onClose}
-      className="absolute top-2 right-2 w-6 h-6 rounded-md text-fg-strong/40 hover:text-fg-strong hover:bg-fg-strong/10 flex items-center justify-center transition-colors z-10"
-      aria-label="Remove widget"
-      title="Remove"
-    >
-      <X className="w-3.5 h-3.5" />
-    </button>
-  );
+/*
+ * Widgets used to carry a remove button. In a live demo that invited the
+ * presenter's audience to delete charts, so it is hidden; the Ask panel can
+ * still add and remove widgets.
+ */
+function CloseX(props: { onClose: () => void }) {
+  void props;
+  return null;
 }
 
 /* ── Mini sparkline ─────────────────────────────────────────────────── */
@@ -119,12 +116,12 @@ function KpiTile({
           <p className="text-2xl font-semibold text-fg-strong leading-tight break-words">{tile.value}</p>
         </div>
       </div>
-      <div className="mt-3 flex items-center gap-3 min-w-0">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
         <span className={`inline-flex items-center gap-1 text-xs shrink-0 ${isUp ? 'text-emerald-400' : 'text-amber-400'}`}>
           {isUp ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
           {tile.delta}
         </span>
-        <span className="text-xs text-fg-strong/50 min-w-0 truncate">{tile.deltaNote}</span>
+        <span className="text-xs text-fg-strong/60 min-w-0">{tile.deltaNote}</span>
         <div className="ml-auto w-24 shrink-0">
           <Sparkline values={tile.spark} color={tile.color} variant={isBar ? 'bar' : 'line'} />
         </div>
@@ -707,7 +704,7 @@ export default function PublicSectorDashboard() {
     <div className="w-full min-h-[calc(100vh-56px)]">
       <div className="p-4 md:p-6 overflow-y-auto">
         <div className="flex justify-end mb-3">
-          <span className="px-2.5 py-1 text-[11px] bg-surface-2 border border-fg-strong/10 rounded-full text-fg-muted">
+          <span className="text-[11px] font-medium px-2 py-0.5 rounded uppercase tracking-wider bg-surface-2 text-fg-muted">
             Demo · fictional data
           </span>
         </div>

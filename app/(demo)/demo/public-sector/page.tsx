@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import PublicSectorHub from '@/components/public-sector/PublicSectorHub';
 
 export const metadata: Metadata = {
-  title: 'Public Sector — Interactive Demo',
+  title: 'Public-sector demo | Nainovate',
   description: 'Explore the public-sector lens: citizen-facing Ask, dashboards, and permit workflows.',
   robots: { index: false, follow: false },
 };

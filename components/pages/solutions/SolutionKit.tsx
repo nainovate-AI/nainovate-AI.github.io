@@ -103,7 +103,7 @@ export function RuledList({ items }: { items: { k: ReactNode; d: ReactNode; href
         <div key={i} className="grid gap-2 sm:grid-cols-[16rem_1fr] border-b border-border py-6">
           <dt className="font-display text-[19px] font-semibold text-fg-strong">
             {it.href ? (
-              <Link href={it.href} className="-my-2 inline-block py-2 hover:text-brand transition-colors">{it.k}</Link>
+              <Link href={it.href} className="group -my-2 inline-block py-2 hover:text-brand transition-colors">{it.k} <span aria-hidden className="text-fg-subtle group-hover:text-brand transition-colors">→</span></Link>
             ) : (
               it.k
             )}

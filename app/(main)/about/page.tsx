@@ -27,17 +27,18 @@ const PRODUCTS = [
   },
   {
     k: 'Nia',
-    d: 'Apply intelligence. The decision experience for leaders to understand business signals, make informed decisions and coordinate action: Command Center, dashboards, Ask & Search, watchlists, recommendations, review queues, coordination, and a full trace and audit of every decision.',
+    d: 'Apply intelligence. The decision experience for leaders to understand business signals, make informed decisions and coordinate action: Command Center, dashboards, Ask and search, watchlists, recommendations, review queues, coordination, and a full trace and audit of every decision.',
     href: '/platform/nia/',
   },
 ];
 
 const SECTORS = [
   { k: 'Manufacturing', d: 'A packaging line slowing before shift end, flagged while there is still time to act.' },
-  { k: 'Distribution', d: 'Cold-chain temperature alerts ranked, with the next step recommended and approved by a person.' },
-  { k: 'Diagnostics', d: 'A report backlog spotted early, with the branches and tests behind it.' },
+  { k: 'Logistics', d: 'Cold-chain temperature alerts ranked, with the next step recommended and approved by a person.' },
+  { k: 'Healthcare', d: 'A report backlog spotted early, with the branches and tests behind it.' },
   { k: 'Financial services', d: 'Signs of repayment stress picked up before an account falls behind.' },
   { k: 'Retail', d: 'Stock-outs seen coming before the shelf is empty.' },
+  { k: 'Public services', d: 'Permit reviews with the first pass already done, and an officer making every decision.' },
 ];
 
 const PRINCIPLES = [
@@ -49,7 +50,7 @@ const PRINCIPLES = [
 ];
 
 const TIMELINE = [
-  { year: '2023', title: 'Founded', body: 'Started in Hyderabad to research and build the Nainovate platform and its builder, GenX.' },
+  { year: '2023', title: 'Founded', body: 'Started in Hyderabad to research and build the Nainovate platform, starting with GenX.' },
   { year: '2024', title: 'Tested with early pilot users', body: 'Finished GenX and tested it in pilots in several industries, shaping the product around real feedback.' },
   {
     year: '2025',
@@ -118,7 +119,7 @@ export default function AboutPage() {
         <RuledList items={SECTORS} />
       </Block>
 
-      <Block title="How we work">
+      <Block title="What we believe">
         <RuledList items={PRINCIPLES} />
       </Block>
 

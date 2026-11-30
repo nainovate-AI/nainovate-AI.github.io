@@ -35,7 +35,7 @@ export function HomeHero() {
             <a href={BOOK_DEMO} target="_blank" rel="noopener noreferrer" className="liquid-glass liquid-glass-brand liquid-glass-press inline-flex justify-center rounded-full px-7 py-3.5 text-[15px] font-semibold text-white">
               Book a demo
             </a>
-            <a href="#platform" className="liquid-glass liquid-glass-press inline-flex justify-center rounded-full px-7 py-3.5 text-[15px] font-medium text-fg-strong">
+            <a href="/platform/" className="liquid-glass liquid-glass-press inline-flex justify-center rounded-full px-7 py-3.5 text-[15px] font-medium text-fg-strong">
               See the platform
             </a>
           </div>
@@ -67,7 +67,8 @@ export function DecisionDemo() {
   return (
     <section className="relative py-20 md:py-28 border-y border-border bg-[var(--band)]">
       <Container size="wide">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] items-center">
+        {/* grid-cols-1 + min-w-0: a wide child must not widen the column past a phone screen. */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.25fr] items-center [&>*]:min-w-0">
           <div>
             <SectionHead
               title="Watch one decision happen."

@@ -1,7 +1,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useSafeReducedMotion } from './useSafeReducedMotion';
 import { Container } from '@/components/ui/Container';
 import { SectionHead } from './SectionHead';
 import { AskVisual, ChartVisual, CommandVisual, CoordVisual, QueueVisual, RecVisual, TraceVisual, WatchVisual } from '@/components/visuals/ProductVisuals';
@@ -20,7 +19,7 @@ export function PlatformTour() {
       <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 h-[520px] w-[620px] rounded-full blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(45,212,191,0.10), transparent)' }} />
       <Container size="wide" className="relative">
         <SectionHead
-          title="Eight capabilities. One decision platform."
+          title="Eight capabilities in Nia."
           lead="Each works on its own. Together they take a signal from your data all the way to a recorded decision."
         />
 
@@ -58,14 +57,10 @@ export function PlatformTour() {
 }
 
 function Tile({ name, line, className = '', children }: { name: string; line: string; className?: string; children: React.ReactNode }) {
-  const reduce = useSafeReducedMotion();
   return (
     <motion.article
-      whileHover={reduce ? undefined : { y: -4 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className={`group relative flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border md:w-auto md:shrink border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.06] ${className}`}
+      className={`group relative flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border md:w-auto md:shrink border-white/10 bg-white/[0.035] p-6 backdrop-blur-xl ${className}`}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: 'radial-gradient(60% 50% at 50% 0%, rgba(99,102,241,0.16), transparent 70%)' }} />
       <div className="relative">
         <h3 className="font-display text-[20px] font-semibold tracking-[-0.01em] text-fg-strong">{name}</h3>
         <p className="mt-1.5 max-w-md text-[14.5px] leading-snug text-fg-mid">{line}</p>

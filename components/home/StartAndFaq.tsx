@@ -1,10 +1,12 @@
 import { Container } from '@/components/ui/Container';
 import { SectionHead } from './SectionHead';
 
+// Same four steps as /how-we-work, shortened.
 const START = [
   { k: 'Pick one decision', d: 'We sit with the people who make it today and map the data behind it.' },
-  { k: 'Pilot it on your own data', d: 'A working command center on your systems, used by your team, before you commit further.' },
-  { k: 'Grow team by team', d: 'Add watchlists, workflows and teams on the same platform. No new project each time.' },
+  { k: 'Build it on your data', d: 'Agents built in GenX on your own systems and tested on real past cases.' },
+  { k: 'Your team uses it in Nia', d: 'A working pilot your team uses every day, before you commit further.' },
+  { k: 'Run it, or take it over', d: 'We run it as a managed service, or your team takes it over. Then the next decision.' },
 ];
 
 /** The low-risk first step a buyer needs to see before booking a call. */

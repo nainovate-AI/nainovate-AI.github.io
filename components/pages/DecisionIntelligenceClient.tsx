@@ -11,25 +11,19 @@ import {
   TryDemoButton,
 } from '@/components/pages/kit/PageKit';
 
+// The same six steps as the home page ("Keep your systems. Add the layer that decides.").
 const LOOP = [
   {
-    k: 'Ask',
+    k: 'Watch',
     d: (
       <>
-        People ask in plain language; the AI agent answers from documents, records and data, with sources, and
-        hands off to a person when it cannot. <a href="/decision-intelligence/ai-agent" className="text-fg-strong underline underline-offset-4 decoration-border-strong hover:decoration-fg-strong">See Ask in practice</a>
+        Watchlists check your data on a schedule and raise a signal when something drifts.{' '}
+        <a href="/decision-intelligence/signal-chain" className="text-fg-strong underline underline-offset-4 decoration-border-strong hover:decoration-fg-strong">Follow a signal</a>
       </>
     ),
   },
-  {
-    k: 'Watch and recommend',
-    d: (
-      <>
-        Watchlists check your data on a schedule and raise a signal. Each signal comes with a recommended next step
-        and the evidence behind it. <a href="/decision-intelligence/signal-chain" className="text-fg-strong underline underline-offset-4 decoration-border-strong hover:decoration-fg-strong">Follow a signal</a>
-      </>
-    ),
-  },
+  { k: 'Rank', d: 'Each signal is ranked by what it puts at risk, for whom and by when.' },
+  { k: 'Recommend', d: 'Every signal comes with a recommended next step and the evidence behind it.' },
   {
     k: 'Approve and act',
     d: 'A person approves the recommendation. Only then do the workflow steps that change data run.',
@@ -92,8 +86,12 @@ export default function DecisionIntelligenceClient() {
         }
       />
 
-      <Block title="The decision loop" lead="Five steps, the same in every sector. The pages below follow each one." side>
+      <Block title="The decision loop" lead="Six steps, the same in every sector." side>
         <Steps steps={LOOP} />
+        <p className="mt-8 text-[16px] leading-relaxed text-fg-mid">
+          Alongside the loop, people ask questions in plain language and get answers with their sources.{' '}
+          <a href="/decision-intelligence/ai-agent" className="text-fg-strong underline underline-offset-4 decoration-border-strong hover:decoration-fg-strong">See Ask in practice</a>
+        </p>
       </Block>
 
       <Block title="One example: a warm truck that concerns four teams">

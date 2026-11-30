@@ -71,8 +71,8 @@ export default function NiaPageClient() {
         }
         actions={
           <>
-            <TryDemoButton solid />
-            <BookDemoButton outline />
+            <BookDemoButton />
+            <TryDemoButton />
           </>
         }
         points={['English, Hindi, Telugu, Arabic', 'Approval before any change', 'Every decision audited']}

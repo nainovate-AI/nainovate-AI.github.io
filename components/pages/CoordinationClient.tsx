@@ -14,12 +14,12 @@ const INITIATIVES = [
   {
     id: 'INIT-2104',
     title: 'Recover shipment SH-2104 for Harbour Mart',
-    trigger: 'Watchlist wl_001 raised a signal on truck R-14',
+    trigger: 'Watchlist WAT-014 raised a signal on truck R-14',
     teams: ['Operations and dispatch', 'Quality', 'Account management', 'Finance'],
     status: 'Active',
     progress: 85,
     milestones: [
-      { d: '06:40', e: 'Watchlist wl_001 flags R-14 at 9 °C on SH-2104' },
+      { d: '06:40', e: 'Watchlist WAT-014 flags R-14 at 9 °C on SH-2104' },
       { d: '06:52', e: 'Priya S. approves the re-route to North DC and the hold' },
       { d: '07:05', e: 'Meera K. tells Harbour Mart and offers a same-day replacement' },
       { d: '10:15', e: 'Quality releases 31 pallets and writes off 7' },

@@ -1184,3 +1184,6 @@ html[data-theme="light"] .neural-network-container::before {
 @media (min-width: 3400px) {
   html { zoom: 2; }
 }
+
+/* No single word left alone on a heading's last line. */
+h1, h2, h3 { text-wrap: balance; }

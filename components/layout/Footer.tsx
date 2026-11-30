@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { CTALink } from '@/components/ui/CTA';
@@ -21,17 +22,25 @@ const groups: LinkGroup[] = [
     heading: 'Platform',
     accent: '99, 102, 241',
     items: [
-      { label: 'How we work', href: '/how-we-work' },
       { label: 'Platform overview', href: '/platform' },
+      { label: 'How we work', href: '/how-we-work' },
+      { label: 'Decision intelligence', href: '/decision-intelligence' },
+      { label: 'Security', href: '/platform/security-governance' },
+    ],
+  },
+  {
+    heading: 'Nia: apply intelligence',
+    accent: '99, 102, 241',
+    items: [
       { label: 'Nia for Decision Makers', href: '/platform/nia' },
-      { label: 'Signals and watchlists', href: '/decision-intelligence/signal-chain' },
+      { label: 'Signals and recommendations', href: '/decision-intelligence/signal-chain' },
       { label: 'Ask and search', href: '/decision-intelligence/ai-agent' },
-      { label: 'Coordination', href: '/decision-intelligence/coordination' },
+      { label: 'Coordination Center', href: '/decision-intelligence/coordination' },
       { label: 'Trace and audit', href: '/decision-intelligence/trace-audit' },
     ],
   },
   {
-    heading: 'For builders',
+    heading: 'GenX: build intelligence',
     accent: '99, 102, 241',
     items: [
       { label: 'GenX for AI Engineers', href: '/platform/ai-engineering-tools' },
@@ -51,7 +60,6 @@ const groups: LinkGroup[] = [
       { label: 'Sales', href: '/solutions/sales' },
       { label: 'Operations and dispatch', href: '/solutions/delivery' },
       { label: 'All solutions', href: '/solutions' },
-      { label: 'AI centre of excellence', href: '/ai-center-of-excellence' },
     ],
   },
   {
@@ -60,7 +68,6 @@ const groups: LinkGroup[] = [
     items: [
       { label: 'About', href: '/about' },
       { label: 'Team', href: '/teams' },
-      { label: 'Security', href: '/platform/security-governance' },
       { label: 'Investors', href: '/investors' },
       { label: 'Contact', href: '/contact' },
     ],
@@ -69,15 +76,18 @@ const groups: LinkGroup[] = [
     heading: 'Resources',
     accent: '99, 102, 241',
     items: [
-      { label: 'Reports and research', href: '/reports' },
-      { label: 'AI implementation index', href: '/ai-implementation-index' },
-      { label: 'AI readiness report', href: '/ai-readiness-report-2025' },
+      { label: 'Research and reports', href: '/reports' },
+      { label: 'AI implementation guide', href: '/ai-implementation-index' },
+      { label: 'AI readiness guide', href: '/ai-readiness-report-2025' },
+      { label: 'AI centre of excellence', href: '/ai-center-of-excellence' },
       { label: 'FAQ', href: '/faq' },
     ],
   },
 ];
 
 export function Footer() {
+  const rawPath = usePathname() || '/';
+  const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
   const { requestDemo, gateModal } = useDemoGate();
   return (
     <footer className="relative border-t border-border-strong overflow-hidden">
@@ -122,7 +132,7 @@ export function Footer() {
 
         {/* Link groups — accented per column */}
         <nav aria-label="Footer" className="py-14 md:py-20">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-12">
             {groups.map((group) => (
               <div key={group.heading}>
                 <div className="flex items-center gap-2 mb-6">
@@ -178,7 +188,8 @@ export function Footer() {
                         ) : (
                           <Link
                             href={item.href}
-                            className={linkClass}
+                            aria-current={path === item.href ? 'page' : undefined}
+                            className={path === item.href ? `${linkClass} !text-fg-strong font-medium` : linkClass}
                             onMouseEnter={onEnter}
                             onMouseLeave={onLeave}
                           >

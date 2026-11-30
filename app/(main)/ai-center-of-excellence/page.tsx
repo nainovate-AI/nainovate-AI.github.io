@@ -4,7 +4,7 @@ import { Block, BookDemoButton, PageHero, RuledList, SecondaryButton } from '@/c
 const PRINCIPLES = [
   { k: 'Workflows over agents', d: 'Design the end-to-end business workflow first, then decide where an agent helps inside it.' },
   { k: 'The right tool for each task', d: 'A clear rule for when to use an AI model, a rule, a query or a person, so tools are chosen on purpose.' },
-  { k: 'Fight “AI slop”', d: 'Every agent is tested on real past cases before anyone relies on it, and reviewed when its data or model changes.' },
+  { k: 'Keep answers trustworthy', d: 'Every agent is tested on real past cases before anyone relies on it, and reviewed when its data or model changes.' },
   { k: 'Agents as employees', d: 'Each agent has an owner, a defined job, permissions that follow a role, and a record of what it did.' },
   { k: 'One way to orchestrate', d: 'Shared patterns for connecting data, agents and approvals, so the tenth use case is quicker than the first.' },
   { k: 'Trust loops with users', d: 'People approve changes, give feedback on answers, and can see why the AI said what it said.' },
@@ -48,7 +48,7 @@ export default function AICenterOfExcellencePage() {
         }
         actions={
           <>
-            <BookDemoButton label="Book a call" />
+            <BookDemoButton />
             <SecondaryButton href="#principles">See the six principles</SecondaryButton>
           </>
         }

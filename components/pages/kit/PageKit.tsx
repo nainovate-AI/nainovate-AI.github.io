@@ -157,8 +157,8 @@ export function RuledList({ rows, wide = false }: { rows: Row[]; wide?: boolean 
         >
           <dt className="font-display text-[18px] font-semibold text-fg-strong">
             {r.href ? (
-              <Link href={r.href} className="-my-2 inline-block py-2 hover:text-brand transition-colors">
-                {r.k}
+              <Link href={r.href} className="group -my-2 inline-block py-2 hover:text-brand transition-colors">
+                {r.k} <span aria-hidden className="text-fg-subtle group-hover:text-brand transition-colors">→</span>
               </Link>
             ) : (
               r.k

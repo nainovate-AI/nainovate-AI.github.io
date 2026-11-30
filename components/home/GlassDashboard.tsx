@@ -212,7 +212,7 @@ function Feed({ reduce }: { reduce: boolean }) {
   }, [reduce]);
 
   return (
-    <div className={`${glass} p-3.5 md:p-4`}>
+    <div className={`${glass} min-w-0 p-3.5 md:p-4`}>
       <div className="flex items-center justify-between">
         <p className="text-[12.5px] font-medium text-white">Needs a decision</p>
         <span className="rounded-full bg-[var(--signal-soft)] px-2 py-0.5 text-[11px] text-[var(--signal)]">Live</span>

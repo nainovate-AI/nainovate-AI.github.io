@@ -14,7 +14,7 @@ import {
 
 /** GenX menu as it is in the product today: Data, Build, Test, Monitor, Resources. */
 const MENU = [
-  { k: 'Data', d: 'Documents for search, Tables for exact numbers, and Syncs that keep both fresh from your databases and apps.' },
+  { k: 'Data', d: 'Documents for search, tables for exact numbers, and syncs that keep both fresh from your databases and apps.' },
   { k: 'Build', d: 'Agents, each with one task, and Pipelines for multi-step processing of documents and data.' },
   { k: 'Test', d: 'Playground, test suites and evaluations, so an agent is proven before anyone relies on it.' },
   { k: 'Monitor', d: 'Activity for every run, performance, usage and cost, and feedback from the people using each agent.' },

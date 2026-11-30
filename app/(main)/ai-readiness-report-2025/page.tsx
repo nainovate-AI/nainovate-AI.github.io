@@ -24,7 +24,7 @@ export default function AIReadinessReport2025Page() {
     // What each pillar covers, what "ready" looks like, and the usual gap.
     const pillars = [
         {
-            id: 1, name: 'Strategy & leadership',
+            id: 1, name: 'Strategy and leadership',
             detail: 'A named executive owns AI, and every project is tied to a business decision it should improve. Ready organisations fund a short list of use cases with clear owners instead of many pilots with none. The usual gap: pilots started by enthusiasm, with no one accountable for taking them to production.',
         },
         {
@@ -48,7 +48,7 @@ export default function AIReadinessReport2025Page() {
     const requirements = [
         {
             requirement: 'Risk classification',
-            description: 'Automated categorization of AI systems by risk level',
+            description: 'Automated categorisation of AI systems by risk level',
             critical: ['EU AI Act', 'NIST Framework']
         },
         {
@@ -59,7 +59,7 @@ export default function AIReadinessReport2025Page() {
         {
             requirement: 'Data sovereignty',
             description: 'Local data storage and processing requirements',
-            critical: ['GCC frameworks', 'India localization']
+            critical: ['GCC frameworks', 'India localisation']
         },
         {
             requirement: 'Explainability',

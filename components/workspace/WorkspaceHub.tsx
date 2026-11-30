@@ -327,7 +327,7 @@ export default function WorkspaceHub() {
           className={`flex flex-col shrink-0 h-screen border-r transition-[width,transform] duration-300
             md:sticky md:top-0 md:overflow-hidden overflow-y-auto
             fixed inset-y-0 left-0 z-50
-            ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
+            ${mobileOpen ? 'translate-x-0' : '-translate-x-full max-md:invisible'}
             md:translate-x-0
             ${sidebarCollapsed ? 'md:w-16' : 'md:w-[260px]'}
             w-[min(85vw,260px)]`}
@@ -537,7 +537,7 @@ export default function WorkspaceHub() {
               type="button"
               onClick={() => router.push(closeHref)}
               className="text-fg-strong/60 hover:text-fg-strong p-1.5 rounded hover:bg-fg-strong/5 shrink-0"
-              title={closeHref === '/' ? 'Back to home' : 'Back to lens chooser'}
+              title={closeHref === '/' ? 'Back to home' : 'Back to choose a demo'}
               aria-label="Close workspace"
             >
               <X className="w-4 h-4" />

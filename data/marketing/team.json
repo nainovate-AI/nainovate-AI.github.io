@@ -32,7 +32,7 @@
           "initials": "NK",
           "bio": "Naveen Kumar is the Chief AI Officer at Nainovate, where he leads the vision, AI strategy and product development of GenX, where agents are built, tested and published.",
           "focus": [
-            "AI & Decision Intelligence",
+            "AI and Decision Intelligence",
             "Enterprise AI & Technology",
             "Product & Platform Strategy",
             "AI Transformation & Strategic Partnerships"
@@ -45,7 +45,7 @@
           "qrImage": "/images/team/naveen-kumar-qr.png",
           "bookingUrl": "https://calendly.com/naveen-nainovate/30min",
           "detail": {
-            "background": "With more than two decades of experience across enterprise technology, data and AI, Naveen has built and led technology and product initiatives across manufacturing, real estate, banking and retail. His experience spans enterprise platforms, data and AI systems, intelligent automation, product strategy, and taking technology from architecture and concept through deployment and adoption. At Nainovate, he brings together AI, technology, product and business strategy to help organizations move from AI experimentation to organizational capability — redesigning how they think, decide and operate, and embedding intelligence into real-world workflows and outcomes.",
+            "background": "With more than two decades of experience across enterprise technology, data and AI, Naveen has built and led technology and product initiatives across manufacturing, real estate, banking and retail. His experience spans enterprise platforms, data and AI systems, intelligent automation, product strategy, and taking technology from architecture and concept through deployment and adoption. At Nainovate, he brings together AI, technology, product and business strategy to help organisations move from AI experimentation to organisational capability — redesigning how they think, decide and operate, and embedding intelligence into real-world workflows and outcomes.",
             "owns": [],
             "facts": []
           }
@@ -60,17 +60,17 @@
     "headingTop": "Engineering across the full stack",
     "headingAccent": "",
     "roles": [
-      "AI & Agent Engineering",
-      "Platform & Full-Stack Engineering",
-      "Data & Retrieval Engineering",
-      "DevOps & Cloud Infrastructure",
-      "Product & UX Design",
+      "AI and Agent Engineering",
+      "Platform and Full-Stack Engineering",
+      "Data and Retrieval Engineering",
+      "DevOps and Cloud Infrastructure",
+      "Product and UX Design",
       "Security Engineering"
     ]
   },
   "howWeWork": {
-    "eyebrow": "How we work",
-    "headingTop": "How we work",
+    "eyebrow": "How the team works",
+    "headingTop": "How the team works",
     "headingAccent": "",
     "principles": [
       {

@@ -94,9 +94,9 @@ export function LiveDecision() {
   const pick = (n: number) => { setAuto(false); setI(n); setStep(reduce ? STEPS.length : 0); };
 
   return (
-    <div className="relative rounded-2xl border border-white/10 bg-bg shadow-[0_40px_120px_-30px_rgba(99,102,241,0.45)] ring-1 ring-brand/15">
+    <div className="relative min-w-0 rounded-2xl border border-white/10 bg-bg shadow-[0_40px_120px_-30px_rgba(99,102,241,0.45)] ring-1 ring-brand/15">
       <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3">
-        <div role="tablist" aria-label="Choose a sector" className="flex gap-1 overflow-x-auto">
+        <div role="tablist" aria-label="Choose a sector" className="flex min-w-0 gap-1 overflow-x-auto">
           {SCENARIOS.map((x, n) => (
             <button
               key={x.sector}

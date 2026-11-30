@@ -28,10 +28,10 @@ const EVIDENCE = [
 ];
 
 const TIMELINE = [
-  { t: '06:40', event: 'Watchlist wl_001 raises a signal on SH-2104', who: 'Watchlists' },
-  { t: '06:41', event: 'Recommendation rec_002 drafted with its evidence', who: 'Recommendations' },
-  { t: '06:52', event: 'Priya S., dispatch lead, approves rec_002', who: 'Person' },
-  { t: '06:52', event: 'Workflow wf_001 runs its six steps', who: 'Workflow' },
+  { t: '06:40', event: 'Watchlist WAT-014 raises a signal on SH-2104', who: 'Watchlists' },
+  { t: '06:41', event: 'Recommendation REC-221 drafted with its evidence', who: 'Recommendations' },
+  { t: '06:52', event: 'Priya S., dispatch lead, approves REC-221', who: 'Person' },
+  { t: '06:52', event: 'The re-route workflow runs its six steps', who: 'Workflow' },
   { t: '06:53', event: 'Initiative opened for the four teams involved', who: 'Coordination' },
   { t: '07:10', event: 'AI agent drafts a reply to the Harbour Mart store; Nisha P. checks and sends it', who: 'Ask' },
   { t: '10:15', event: 'Arjun M., quality lead, releases 31 pallets and writes off 7', who: 'Person' },

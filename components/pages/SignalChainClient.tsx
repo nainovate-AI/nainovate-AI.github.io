@@ -12,9 +12,9 @@ import {
 } from '@/components/pages/kit/PageKit';
 
 const CHAIN = [
-  { step: 'Watchlist', id: 'wl_001', title: 'Truck R-14 running warm on SH-2104' },
-  { step: 'Recommendation', id: 'rec_002', title: 'Re-route R-14 to North DC and hold the pallets' },
-  { step: 'Workflow', id: 'wf_001', title: 'Swap to R-09, quality hold, tell Harbour Mart' },
+  { step: 'Watchlist', id: 'WAT-014', title: 'Truck R-14 running warm on SH-2104' },
+  { step: 'Recommendation', id: 'REC-221', title: 'Re-route R-14 to North DC and hold the pallets' },
+  { step: 'Workflow', id: 'Re-route', title: 'Swap to R-09, quality hold, tell Harbour Mart' },
 ];
 
 const SIGNALS = [
@@ -107,7 +107,7 @@ export default function SignalChainClient() {
               k: 'Evidence',
               d: (
                 <span>
-                  Linked to watchlist <span className="font-mono">wl_001</span> and shipment{' '}
+                  Linked to watchlist <span className="font-mono">WAT-014</span> and shipment{' '}
                   <span className="font-mono">SH-2104</span>, with the telematics readings each signal came from.
                 </span>
               ),

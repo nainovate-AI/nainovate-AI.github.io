@@ -31,7 +31,7 @@ const PRODUCTS = [
     line: 'The workspace. Published agents show up here as a morning brief, dashboards, alerts and approvals.',
     items: [
       'Command Center and dashboards',
-      'Ask & search over documents and tables',
+      'Ask and search over documents and tables',
       'Watchlists, recommendations and review queues',
       'Coordination across teams, with a full audit trail',
     ],
@@ -43,10 +43,10 @@ const PRODUCTS = [
 const CAPABILITIES = [
   { k: 'Command Center', d: 'A daily brief per role: what changed, what is at risk, what needs a decision today.', href: '/platform/nia' },
   { k: 'Dashboards', d: 'Live views over SQL tables, ERP exports and spreadsheets, per team and per role.', href: '/platform/nia' },
-  { k: 'Ask & search', d: 'Plain-language questions across documents and tables, answered with their sources.', href: '/decision-intelligence/ai-agent' },
+  { k: 'Ask and search', d: 'Plain-language questions across documents and tables, answered with their sources.', href: '/decision-intelligence/ai-agent' },
   { k: 'Watchlists', d: 'Scheduled agents that check your data and raise a signal when something drifts.', href: '/decision-intelligence/signal-chain' },
   { k: 'Recommendations', d: 'A proposed next step for each signal, with the reason and the evidence behind it.', href: '/decision-intelligence/signal-chain' },
-  { k: 'Workflow', d: 'Review queues where AI does the first pass and a person makes the call.', href: '/platform/flow' },
+  { k: 'Workflows', d: 'Review queues where AI does the first pass and a person makes the call.', href: '/platform/flow' },
   { k: 'Coordination', d: 'Cross-team initiatives with owners, so everyone who must act sees the same problem.', href: '/decision-intelligence/coordination' },
   { k: 'Trace and audit', d: 'Every answer, action and approval recorded: what the AI saw, what it did, who agreed.', href: '/decision-intelligence/trace-audit' },
 ];
@@ -98,7 +98,7 @@ export default function ProductsPageClient() {
         </div>
       </section>
 
-      <Block title="Who uses what" lead="Builders and decision makers work in different products, on the same agents and the same audit trail.">
+      <Block title="Who uses what" lead="Builders work in GenX, decision makers in Nia: two experiences on the same agents and the same audit trail.">
         <div className="grid gap-12 lg:grid-cols-2">
           {PRODUCTS.map(p => (
             <div key={p.name} className="border-t border-border pt-6">
