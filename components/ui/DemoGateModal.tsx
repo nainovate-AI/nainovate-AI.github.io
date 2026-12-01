@@ -181,9 +181,9 @@ export function DemoGateModal({ open, onClose, onSuccess }: Props) {
         className="absolute inset-0 bg-bg/80 backdrop-blur-sm"
       />
 
-      {/* Modal card — pure black bg, elephant-grey input fills */}
+      {/* Modal card — page background (black, or white in the light theme), elephant input fills */}
       <div
-        style={{ background: '#000000' }}
+        style={{ background: 'var(--bg)' }}
         className="relative w-full max-w-[min(32rem,calc(100vw-2rem))] max-h-[calc(100vh-2rem)] overflow-y-auto border border-border-strong rounded-lg shadow-2xl"
       >
         <button

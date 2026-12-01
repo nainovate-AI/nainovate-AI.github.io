@@ -839,7 +839,7 @@ export default function PublicSectorAsk() {
 
   return (
     <div
-      className="theme-genx-decision flex flex-col h-[calc(100vh-56px)]"
+      className="theme-genx-decision dark-scope flex flex-col h-[calc(100vh-56px)]"
       style={{ background: 'var(--gd-bg)', color: 'var(--gd-fg)' }}
     >
       {/* Scrollable area */}

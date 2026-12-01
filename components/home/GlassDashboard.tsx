@@ -74,7 +74,7 @@ export function GlassDashboard() {
         onMouseLeave={() => { hv.set(0); mx.set(0); my.set(0); }}
         onMouseMove={onMove}
         style={reduce || !wide ? undefined : { rotateX: rotX, rotateY: rotY, scale, transformStyle: 'preserve-3d' }}
-        className="relative origin-bottom rounded-[22px] border border-white/15 bg-white/[0.05] p-2 shadow-[0_60px_160px_-40px_rgba(79,70,229,0.75)] backdrop-blur-2xl"
+        className="dark-scope relative origin-bottom rounded-[22px] border border-white/15 bg-white/[0.05] p-2 shadow-[0_60px_160px_-40px_rgba(79,70,229,0.75)] backdrop-blur-2xl"
         role="img"
         aria-label="Illustration of an operations view with sample data: today's summary, key numbers and signals waiting for a decision"
       >

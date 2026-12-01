@@ -64,7 +64,7 @@ export default function PublicSectorHub() {
 
   return (
     <main
-      className="theme-genx-decision min-h-screen"
+      className="theme-genx-decision dark-scope min-h-screen"
       style={{ background: 'var(--gd-bg)', color: 'var(--gd-fg)' }}
     >
       <div className="flex min-h-screen relative">

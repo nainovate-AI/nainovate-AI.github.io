@@ -309,7 +309,7 @@ export default function WorkspaceHub() {
 
   return (
     <main
-      className="theme-genx-decision min-h-screen"
+      className="theme-genx-decision dark-scope min-h-screen"
       style={{ background: 'var(--gd-bg)', color: 'var(--gd-fg)' }}
     >
       <div className="flex min-h-screen relative">
@@ -391,7 +391,7 @@ export default function WorkspaceHub() {
               transform + overflow-hidden). Mobile: centered overlay + backdrop.
               Desktop (md+): positioned via computed rect right of trigger button. */}
           {pickerOpen && typeof document !== 'undefined' && createPortal(
-            <div className="theme-genx-decision" data-picker-popover>
+            <div className="theme-genx-decision dark-scope" data-picker-popover>
               {/* Mobile backdrop only */}
               <div
                 className="md:hidden fixed inset-0 z-[100] bg-black/60"
@@ -747,7 +747,7 @@ function KpiTile({
   delta?: string;
   tone?: 'up' | 'down' | 'neutral';
 }) {
-  const deltaColor = tone === 'up' ? 'var(--gd-success)' : tone === 'down' ? 'var(--gd-danger)' : 'var(--gd-fg-muted)';
+  const deltaColor = tone === 'up' ? 'var(--gd-success-text)' : tone === 'down' ? 'var(--gd-danger-fg)' : 'var(--gd-fg-muted)';
   return (
     <Card className="p-5">
       <div className="flex items-center gap-2 mb-3">

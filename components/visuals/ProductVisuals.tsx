@@ -32,7 +32,7 @@ export function ProductVisual({ kind, label }: { kind: VisualKind; label: string
     <div className="relative" role="img" aria-label={label}>
       <div aria-hidden className="pointer-events-none absolute -inset-8 rounded-[40px] blur-3xl" style={{ background: 'radial-gradient(60% 60% at 30% 30%, rgba(99,102,241,0.30), transparent 70%), radial-gradient(50% 50% at 80% 80%, rgba(45,212,191,0.14), transparent 70%)' }} />
       <div className="relative rounded-[18px] border border-white/15 bg-white/[0.05] p-1.5 shadow-[0_40px_120px_-40px_rgba(79,70,229,0.7)] backdrop-blur-2xl">
-        <div className="overflow-hidden rounded-xl border border-white/10 bg-[rgba(8,9,20,0.7)]" aria-hidden>
+        <div className="dark-scope overflow-hidden rounded-xl border border-white/10 bg-[rgba(8,9,20,0.7)]" aria-hidden>
           <div className="flex items-center justify-between border-b border-white/10 px-4 h-10">
             <div className="flex gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-white/20" /><span className="h-2.5 w-2.5 rounded-full bg-white/20" /><span className="h-2.5 w-2.5 rounded-full bg-white/20" />

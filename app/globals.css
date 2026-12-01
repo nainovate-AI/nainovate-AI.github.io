@@ -187,10 +187,10 @@
 
     --fg: #0a0a0a;
     --fg-strong: #000000;
-    --fg-mid: rgba(10, 10, 10, 0.72);
-    --fg-muted: rgba(10, 10, 10, 0.58);
-    --fg-subtle: rgba(10, 10, 10, 0.46);
-    --fg-faint: rgba(10, 10, 10, 0.32);
+    --fg-mid: rgba(10, 10, 10, 0.76);
+    --fg-muted: rgba(10, 10, 10, 0.66);
+    --fg-subtle: rgba(10, 10, 10, 0.62);
+    --fg-faint: rgba(10, 10, 10, 0.42);
     --fg-invert: #ffffff;
 
     /* Stronger borders on light theme so cards read clearly */
@@ -249,10 +249,10 @@
 
       --fg: #0a0a0a;
       --fg-strong: #000000;
-      --fg-mid: rgba(10, 10, 10, 0.72);
-      --fg-muted: rgba(10, 10, 10, 0.58);
-      --fg-subtle: rgba(10, 10, 10, 0.46);
-      --fg-faint: rgba(10, 10, 10, 0.32);
+      --fg-mid: rgba(10, 10, 10, 0.76);
+      --fg-muted: rgba(10, 10, 10, 0.66);
+      --fg-subtle: rgba(10, 10, 10, 0.62);
+      --fg-faint: rgba(10, 10, 10, 0.42);
       --fg-invert: #ffffff;
 
       --border: #e5e7eb;
@@ -613,7 +613,7 @@ html[data-theme="light"] .grain::after { opacity: 0.05; mix-blend-mode: multiply
   --gd-border-active: rgba(255, 255, 255, 0.4);
 
   /* Brand accent */
-  --gd-primary: #6366f1;
+  --gd-primary: #5558ee; /* white text on it is 5.2:1 (the brighter #6366f1 was 4.47) */
   --gd-primary-fg: #ffffff;
   --gd-primary-soft: rgba(99, 102, 241, 0.14);
   --gd-primary-outline: rgba(99, 102, 241, 0.3);
@@ -1101,6 +1101,46 @@ html[data-theme="light"] .neural-network-container::before {
   /* A lifted band between black sections: indigo-tinted, so the page has depth, not one flat black. */
   --band: #0b0c17;
 }
+/* Light theme: deeper amber and green so they read as text on white (≥4.5:1), and a pale indigo band. */
+html[data-theme="light"] {
+  --signal: #92400e;
+  --signal-soft: rgba(217, 119, 6, 0.12);
+  --decision: #166534;
+  --decision-soft: rgba(22, 163, 74, 0.12);
+  --band: #f4f5fb;
+  --elephant: #f1f2f4;
+  /* Indigo as text on white: the deeper fill shade (5.2:1). */
+  --brand: #5558ee;
+}
+/* Product screens (illustrations of the app) stay dark in the light theme, like a
+   screenshot would: inside .dark-scope every token is the dark one again. */
+html[data-theme="light"] .dark-scope {
+  --bg: #000000;
+  --bg-elevated: #0a0a0a;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --fg: #ffffff;
+  --fg-strong: #ffffff;
+  --fg-mid: rgba(255, 255, 255, 0.7);
+  --fg-muted: rgba(255, 255, 255, 0.6);
+  --fg-subtle: rgba(255, 255, 255, 0.5);
+  --fg-faint: rgba(255, 255, 255, 0.4);
+  --fg-invert: #0a0a0a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --brand-soft: rgba(99, 102, 241, 0.14);
+  --signal: #f2b33d;
+  --signal-soft: rgba(242, 179, 61, 0.12);
+  --decision: #3dd68c;
+  --decision-soft: rgba(61, 214, 140, 0.12);
+  --tint-fg-4: rgba(255,255,255,0.04);
+  --tint-fg-8: rgba(255,255,255,0.08);
+  color-scheme: dark;
+  color: var(--fg);
+}
+/* Illustrations get an opaque dark panel; the demo app keeps its own black. */
+html[data-theme="light"] .dark-scope:not(.theme-genx-decision) { background-color: #0b0c17; }
 .font-display { font-family: var(--font-display), var(--font-inter), system-ui, sans-serif; }
 
 /* ---------------------------------------------------------------
