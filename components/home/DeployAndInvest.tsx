@@ -34,7 +34,7 @@ export function DeployYourWay() {
 
         {/* The full list lives on the Security page; the home page links to it to stay short. */}
         <p className="mt-12">
-          <Link href="/platform/security-governance/" className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-brand hover:underline underline-offset-4">
+          <Link href="/platform/security-governance/" className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[color:var(--brand-text)] hover:underline underline-offset-4">
             See the security built into the product today →
           </Link>
         </p>

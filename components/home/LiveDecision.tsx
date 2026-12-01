@@ -61,7 +61,7 @@ const DOT: Record<string, string> = {
 
 const PILL: Record<string, string> = {
   signal: 'bg-[var(--signal-soft)] text-[var(--signal)]',
-  brand: 'bg-brand-soft text-[#c7c9ff]',
+  brand: 'bg-brand-soft text-[color:var(--brand-pill)]',
   decision: 'bg-[var(--decision-soft)] text-[var(--decision)]',
 };
 

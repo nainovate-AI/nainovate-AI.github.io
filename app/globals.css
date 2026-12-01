@@ -1100,6 +1100,9 @@ html[data-theme="light"] .neural-network-container::before {
   --decision-soft: rgba(61, 214, 140, 0.12);
   /* A lifted band between black sections: indigo-tinted, so the page has depth, not one flat black. */
   --band: #0b0c17;
+  /* Indigo link text that stays readable on the band too (dark 6.0:1, light 5.2:1). */
+  --brand-text: #8b8ef5;
+  --brand-pill: #c7c9ff;
 }
 /* Light theme: deeper amber and green so they read as text on white (≥4.5:1), and a pale indigo band. */
 html[data-theme="light"] {
@@ -1111,6 +1114,8 @@ html[data-theme="light"] {
   --elephant: #f1f2f4;
   /* Indigo as text on white: the deeper fill shade (5.2:1). */
   --brand: #5558ee;
+  --brand-text: #5558ee;
+  --brand-pill: #4338ca;
 }
 /* Product screens (illustrations of the app) stay dark in the light theme, like a
    screenshot would: inside .dark-scope every token is the dark one again. */
