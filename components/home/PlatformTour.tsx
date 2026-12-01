@@ -14,7 +14,7 @@ import { AskVisual, ChartVisual, CommandVisual, CoordVisual, QueueVisual, RecVis
 
 export function PlatformTour() {
   return (
-    <section id="platform" className="dark-scope relative overflow-hidden py-20 md:py-28 border-t border-border bg-[var(--band)] scroll-mt-16">
+    <section id="platform" className="ink-adapt relative overflow-hidden py-20 md:py-28 border-t border-border bg-[var(--band)] scroll-mt-16">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[620px] rounded-full blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(99,102,241,0.18), transparent)' }} />
       <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 h-[520px] w-[620px] rounded-full blur-3xl" style={{ background: 'radial-gradient(closest-side, rgba(45,212,191,0.10), transparent)' }} />
       <Container size="wide" className="relative">
