@@ -10,7 +10,7 @@ const BOOK_DEMO = 'https://calendly.com/naveen-nainovate/30min';
 type Item = { name: string; href: string; note?: string };
 type Entry = { name: string; href?: string; items?: Item[] };
 
-/** Six entries and one action. Every older page stays reachable from here or the footer. */
+/** Seven entries and one action. Every older page stays reachable from here or the footer. */
 const NAV: Entry[] = [
   { name: 'Home', href: '/' },
   {
@@ -22,7 +22,17 @@ const NAV: Entry[] = [
       { name: 'How we work', href: '/how-we-work', note: 'We build it with you, or your engineers build it' },
     ],
   },
-  { name: 'Sectors', href: '/#sectors' },
+  {
+    name: 'Solutions',
+    items: [
+      { name: 'By sector', href: '/#sectors', note: 'Manufacturing, logistics, healthcare, finance, retail and public services' },
+      { name: 'All solutions by team', href: '/solutions', note: 'How each team uses the platform on its own data' },
+      { name: 'Account management', href: '/solutions/customer-success', note: 'Key accounts at risk, flagged before renewal' },
+      { name: 'Customer service', href: '/solutions/customer-support', note: 'Sourced draft replies a person approves' },
+      { name: 'Sales', href: '/solutions/sales', note: 'Account risk and a briefing before every meeting' },
+      { name: 'Operations and dispatch', href: '/solutions/delivery', note: 'Route and roster risk, raised before it hits a customer' },
+    ],
+  },
   { name: 'Security', href: '/platform/security-governance' },
   { name: 'Investors', href: '/investors' },
   {
@@ -45,7 +55,7 @@ function sectionOf(path: string): string | null {
   if (path === '/') return 'Home';
   if (path === '/platform/security-governance') return 'Security';
   if (path === '/investors') return 'Investors';
-  if (path.startsWith('/solutions')) return 'Sectors';
+  if (path.startsWith('/solutions')) return 'Solutions';
   if (path.startsWith('/platform') || path === '/how-we-work' || path.startsWith('/decision-intelligence')) return 'Platform';
   if (['/about', '/teams', '/reports', '/faq', '/contact'].includes(path) || path.startsWith('/ai-')) return 'Company';
   return null;
@@ -56,7 +66,7 @@ const ACTIVE_BAR = 'after:absolute after:left-3 after:right-3 after:-bottom-[3px
 export function Header() {
   const rawPath = usePathname() || '/';
   const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
-  // On the home page, "Sectors" is a section of the page: light it up while
+  // On the home page, the sectors section belongs to "Solutions": light it up while
   // that section fills the screen (or the URL points at it), "Home" otherwise.
   const [onSectors, setOnSectors] = useState(false);
   useEffect(() => {
@@ -73,7 +83,7 @@ export function Header() {
     io.observe(el);
     return () => { io.disconnect(); window.removeEventListener('hashchange', fromHash); };
   }, [path]);
-  const section = path === '/' && onSectors ? 'Sectors' : sectionOf(path);
+  const section = path === '/' && onSectors ? 'Solutions' : sectionOf(path);
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
@@ -91,7 +101,7 @@ export function Header() {
     <header className="fixed top-0 w-full z-50 liquid-glass-bar">
       <nav ref={navRef} aria-label="Main" className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-6">
         <Link href="/" className="flex min-h-[44px] items-center shrink-0" aria-label="Nainovate home">
-          <Image src="/images/Nainovate_Dark_Mode.svg" alt="Nainovate" width={150} height={40} className="h-7 w-auto" priority unoptimized />
+          <Image src="/images/Nainovate_Wordmark.svg" alt="Nainovate" width={118} height={16} className="h-4 w-auto" priority unoptimized />
         </Link>
 
         <ul className="hidden lg:flex items-center gap-1">

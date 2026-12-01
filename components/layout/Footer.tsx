@@ -210,9 +210,9 @@ export function Footer() {
           <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
             <div className="flex items-center gap-3">
               <img
-                src="/images/Nainovate_Dark_Mode.svg"
+                src="/images/Nainovate_Wordmark.svg"
                 alt="Nainovate"
-                className="h-7 logo-dark"
+                className="h-4 logo-dark"
                 loading="lazy"
               />
               {/* 670 KB file, shown only in the light theme (off today). loading="lazy"

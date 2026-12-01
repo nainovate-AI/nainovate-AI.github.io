@@ -21,7 +21,7 @@ const WAYS = [
 const STEPS = [
   { k: 'Pick one decision', d: 'The one that costs you most when it is late. Our engineer sits with the people who make it today and maps the data behind it.' },
   { k: 'Build it on your data', d: 'The agents are built in GenX on your own systems and tested on real past cases before anyone relies on them.' },
-  { k: 'Your team uses it in Nia', d: 'A working pilot, used by your team as a daily brief, alerts and approvals, before you commit further.' },
+  { k: 'Your team uses it in Nia', d: 'A working pilot in 2 to 4 weeks, used by your team as a daily brief, alerts and approvals, before you commit further.' },
   { k: 'Run it, or take it over', d: 'We keep it running as a managed service, or your team takes it over in GenX with our support. Then the next decision.' },
 ];
 

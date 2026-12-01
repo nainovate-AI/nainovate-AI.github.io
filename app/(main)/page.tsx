@@ -43,7 +43,7 @@ export default function Home() {
       "name": "Nainovate Technologies",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.nainovate.ai/images/Nainovate_Dark_Mode.svg"
+        "url": "https://www.nainovate.ai/images/Nainovate_Wordmark.svg"
       }
     }
   };

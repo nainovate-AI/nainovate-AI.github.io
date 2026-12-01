@@ -5,7 +5,7 @@ import { SectionHead } from './SectionHead';
 const START = [
   { k: 'Pick one decision', d: 'We sit with the people who make it today and map the data behind it.' },
   { k: 'Build it on your data', d: 'Agents built in GenX on your own systems and tested on real past cases.' },
-  { k: 'Your team uses it in Nia', d: 'A working pilot your team uses every day, before you commit further.' },
+  { k: 'Your team uses it in Nia', d: 'A working pilot in 2 to 4 weeks, used every day by your team before you commit further.' },
   { k: 'Run it, or take it over', d: 'We run it as a managed service, or your team takes it over. Then the next decision.' },
 ];
 
@@ -74,7 +74,7 @@ export const FAQ = [
   },
   {
     q: 'How long before we see something working?',
-    a: 'The pilot is built on your own data and judged by your own team. We agree its scope and timeline with you in the first conversation.',
+    a: 'Usually 2 to 4 weeks from access to your data to a working pilot your team uses every day. It is built on your own data and judged by your own team; we agree the exact scope and timeline with you in the first conversation.',
   },
 ];
 

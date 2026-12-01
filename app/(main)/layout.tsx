@@ -48,7 +48,7 @@ export default function RootLayout({
     "name": "Nainovate Technologies",
     "alternateName": "Nainovate",
     "url": "https://www.nainovate.ai",
-    "logo": "https://www.nainovate.ai/images/Nainovate_Dark_Mode.svg",
+    "logo": "https://www.nainovate.ai/images/Nainovate_Wordmark.svg",
     "description": "The Enterprise AI Decision Platform. One intelligence platform, two experiences: GenX to build intelligence, Nia to apply intelligence.",
     "foundingDate": "2023",
     "address": {
