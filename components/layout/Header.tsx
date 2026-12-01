@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const BOOK_DEMO = 'https://calendly.com/naveen-nainovate/30min';
 
@@ -101,7 +102,8 @@ export function Header() {
     <header className="fixed top-0 w-full z-50 liquid-glass-bar">
       <nav ref={navRef} aria-label="Main" className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-6">
         <Link href="/" className="flex min-h-[44px] items-center shrink-0" aria-label="Nainovate home">
-          <Image src="/images/Nainovate_Wordmark.svg" alt="Nainovate" width={118} height={16} className="h-4 w-auto" priority unoptimized />
+          <Image src="/images/Nainovate_Wordmark.svg" alt="Nainovate" width={118} height={16} className="h-4 w-auto logo-dark" priority unoptimized />
+          <Image src="/images/Nainovate_Wordmark_Light.svg" alt="Nainovate" width={118} height={16} className="h-4 w-auto logo-light" priority unoptimized />
         </Link>
 
         <ul className="hidden lg:flex items-center gap-1">
@@ -152,15 +154,18 @@ export function Header() {
           ))}
         </ul>
 
-        <div className="hidden lg:flex items-center gap-4 shrink-0">
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <ThemeToggle />
           <a href={BOOK_DEMO} target="_blank" rel="noopener noreferrer" className="liquid-glass liquid-glass-brand liquid-glass-press rounded-full px-5 py-2.5 text-[14px] font-semibold text-white">
             Book a demo
           </a>
         </div>
 
+        <div className="lg:hidden flex items-center gap-1 -mr-2">
+        <ThemeToggle />
         <button
           type="button"
-          className="lg:hidden -mr-2 p-2 text-fg-strong"
+          className="p-2 text-fg-strong"
           onClick={() => setMobile(m => !m)}
           aria-label={mobile ? 'Close menu' : 'Open menu'}
           aria-expanded={mobile}
@@ -169,6 +174,7 @@ export function Header() {
             {mobile ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
+        </div>
       </nav>
 
       {mobile && (

@@ -7,9 +7,6 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { CTALink } from '@/components/ui/CTA';
 import { useDemoGate } from '@/components/ui/DemoGate';
 import { TryDemoButton } from '@/components/pages/solutions/TryDemoButton';
-// import { ThemeToggle } from '@/components/ui/ThemeToggle';
-// ThemeToggle temporarily hidden — dark theme only for now.
-// Re-enable by uncommenting the import + <ThemeToggle /> below.
 
 type LinkGroup = {
   heading: string;
@@ -215,12 +212,10 @@ export function Footer() {
                 className="h-4 logo-dark"
                 loading="lazy"
               />
-              {/* 670 KB file, shown only in the light theme (off today). loading="lazy"
-                  means a hidden image is never downloaded. */}
               <img
-                src="/images/Nainovate_Genx_Light_Mode.svg"
-                alt="Nainovate GenX"
-                className="h-7 logo-light"
+                src="/images/Nainovate_Wordmark_Light.svg"
+                alt="Nainovate"
+                className="h-4 logo-light"
                 loading="lazy"
               />
             </div>
@@ -229,7 +224,6 @@ export function Footer() {
             </p>
           </div>
           <div className="flex items-center gap-6">
-            {/* <ThemeToggle /> */}
             <p className="text-body-sm text-fg-muted">
               © {new Date().getFullYear()} Nainovate Technologies. All rights reserved.
             </p>

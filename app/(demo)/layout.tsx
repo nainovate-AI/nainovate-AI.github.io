@@ -34,11 +34,9 @@ export default function DemoLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            // Theme switching disabled — force dark theme for demo routes.
-            // Restore by uncommenting the original detection line below and
-            // deleting the forced setAttribute line.
-            // __html: `(function(){try{var t=localStorage.getItem('nainovate-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme',window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`,
-            __html: `document.documentElement.setAttribute('data-theme','dark');`,
+            // The visitor's own choice (the header switch) wins; otherwise the
+            // system or browser setting. Runs before paint, so no flash.
+            __html: `(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('nainovate-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);d.style.colorScheme=t;})();`,
           }}
         />
       </head>
