@@ -191,17 +191,17 @@
     --surface-2: rgba(10, 10, 10, 0.05);
     --surface-hover: rgba(10, 10, 10, 0.08);
 
-    --fg: #0a0a0a;
-    --fg-strong: #000000;
-    --fg-mid: rgba(10, 10, 10, 0.76);
-    --fg-muted: rgba(10, 10, 10, 0.66);
-    --fg-subtle: rgba(10, 10, 10, 0.62);
-    --fg-faint: rgba(10, 10, 10, 0.42);
+    /* Own light palette, not a flipped dark one: indigo-ink type, lavender hairlines. */
+    --fg: #262842;
+    --fg-strong: #1b1940;
+    --fg-mid: rgba(27, 25, 64, 0.78);
+    --fg-muted: rgba(27, 25, 64, 0.68);
+    --fg-subtle: rgba(27, 25, 64, 0.64);
+    --fg-faint: rgba(27, 25, 64, 0.44);
     --fg-invert: #ffffff;
 
-    /* Stronger borders on light theme so cards read clearly */
-    --border: #e5e7eb;
-    --border-strong: rgba(10, 10, 10, 0.28);
+    --border: #e6e5f2;
+    --border-strong: rgba(27, 25, 64, 0.26);
     --border-active: rgba(10, 10, 10, 0.55);
 
     /* Brand kept for accent-critical surfaces (focus ring, demo workspace) */
@@ -1331,3 +1331,110 @@ html[data-theme="light"] .liquid-glass.hero-pill {
     0 10px 28px -10px rgba(99, 102, 241, 0.45);
   color: #3730a3;
 }
+
+/* =========================================================================
+   LIGHT MODE, ITS OWN DESIGN (sir, 2026-12-02: "effects and colours can be
+   thought separately instead of an exact translation").
+   Dark uses light glowing on black; light uses daylight colour washes and
+   coloured depth. Every rule below is light-only; the lt-* hook classes have
+   no dark styles.
+   ========================================================================= */
+.lt-aurora { display: none; }
+html[data-theme="light"] .hero-grid { display: none; }
+html[data-theme="light"] .lt-aurora {
+  display: block;
+  background:
+    radial-gradient(38% 55% at 18% 8%, rgba(91, 63, 214, 0.20), transparent 70%),
+    radial-gradient(40% 60% at 84% 4%, rgba(22, 129, 213, 0.18), transparent 70%),
+    radial-gradient(26% 36% at 62% 38%, rgba(251, 146, 60, 0.10), transparent 70%),
+    linear-gradient(180deg, #f6f4ff 0%, rgba(246, 244, 255, 0) 100%);
+}
+html[data-theme="light"] { --hero-glow: rgba(124, 92, 246, 0.16); --hero-glow-2: rgba(22, 129, 213, 0.12); }
+
+/* Headline: the logo's violet-to-blue, deepened to ink so it reads as text. */
+html[data-theme="light"] .lt-ink-title {
+  background: linear-gradient(100deg, #1b1940 0%, #2e1a8f 55%, #0f5fa8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Main button: solid logo gradient, white text (5.2:1 at the lighter end). */
+html[data-theme="light"] .liquid-glass-brand {
+  background: linear-gradient(100deg, #4c2fc9 0%, #1569b8 100%);
+  border-color: transparent;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 24px -10px rgba(76, 47, 201, 0.55), 0 4px 10px -6px rgba(21, 105, 184, 0.45);
+}
+html[data-theme="light"] .liquid-glass-brand.liquid-glass-press:hover {
+  background: linear-gradient(100deg, #4127b4 0%, #125ca3 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 14px 30px -10px rgba(76, 47, 201, 0.6), 0 6px 14px -6px rgba(21, 105, 184, 0.5);
+}
+
+/* Product console: a daylight app, not an inverted dark one. */
+html[data-theme="light"] {
+  --gdb-1: rgba(124, 92, 246, 0.30);
+  --gdb-2: rgba(22, 129, 213, 0.26);
+  --gdb-3: rgba(34, 197, 94, 0.16);
+  --gdb-4: rgba(251, 146, 60, 0.20);
+  --gd-trend: #15803d;
+}
+html[data-theme="light"] .lt-console.ink-frame {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(91, 63, 214, 0.16);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 50px 100px -40px rgba(46, 26, 143, 0.35),
+    0 24px 48px -24px rgba(15, 95, 168, 0.25),
+    0 0 0 1px rgba(27, 25, 64, 0.04);
+}
+html[data-theme="light"] .lt-console .lt-console-inner { background: #f8f8fd; border-color: #e6e5f2; }
+html[data-theme="light"] .lt-console .lt-topbar { background: #ffffff; border-color: #e6e5f2; }
+html[data-theme="light"] .lt-console .lt-topbar > div > span:nth-child(1) { background: #f87171; }
+html[data-theme="light"] .lt-console .lt-topbar > div > span:nth-child(2) { background: #fbbf24; }
+html[data-theme="light"] .lt-console .lt-topbar > div > span:nth-child(3) { background: #34d399; }
+html[data-theme="light"] .lt-console .lt-sidebar { background: #ffffff; border-color: #e6e5f2; }
+html[data-theme="light"] .lt-console .lt-sidebar .bg-white\/20 { background: #e4e3f1; }
+html[data-theme="light"] .lt-console .lt-sidebar .bg-white\/15 { background: #ecebf6; }
+html[data-theme="light"] .lt-console .lt-side-active { background: #efeaff; }
+html[data-theme="light"] .lt-console .lt-side-active .bg-indigo-300 { background: #5b3fd6; }
+html[data-theme="light"] .lt-console .lt-side-active .bg-white\/70 { background: #b8a9f0; }
+html[data-theme="light"] .lt-console .lt-brief {
+  background: #ffffff;
+  border-color: #e3defa;
+  box-shadow: inset 3px 0 0 #5b3fd6, 0 6px 18px -12px rgba(46, 26, 143, 0.35);
+}
+html[data-theme="light"] .lt-console .lt-brief-wash { background: linear-gradient(90deg, rgba(91, 63, 214, 0.10), rgba(22, 129, 213, 0.06) 55%, transparent); }
+html[data-theme="light"] .lt-console .lt-brief .text-indigo-200\/80 { color: #4c2fc9; }
+html[data-theme="light"] .lt-console .lt-brief .bg-white\/\[0\.06\] { background: #f5f3ff; border-color: #ddd6fe; color: #3b2a9a; }
+html[data-theme="light"] .lt-console .lt-kpi {
+  background: #ffffff;
+  border-color: #e6e5f2;
+  box-shadow: 0 6px 16px -12px rgba(27, 25, 64, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+html[data-theme="light"] .lt-console .lt-kpi::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; }
+html[data-theme="light"] .lt-console .lt-kpi-0::before { background: #d97706; }
+html[data-theme="light"] .lt-console .lt-kpi-1::before { background: #16a34a; }
+html[data-theme="light"] .lt-console .lt-kpi-2::before { background: #5b3fd6; }
+html[data-theme="light"] .lt-console .lt-kpi-3::before { background: #1681d5; }
+html[data-theme="light"] .lt-console .lt-panel { background: #ffffff; border-color: #e6e5f2; box-shadow: 0 6px 16px -12px rgba(27, 25, 64, 0.25); }
+html[data-theme="light"] .lt-console .lt-item-signal { background: #fffaf0; border-color: #fde7c2; box-shadow: inset 3px 0 0 #d97706; }
+html[data-theme="light"] .lt-console .lt-item-decision { background: #f0fbf4; border-color: #c9eed6; box-shadow: inset 3px 0 0 #16a34a; }
+html[data-theme="light"] .lt-console .lt-action { background: linear-gradient(100deg, #4c2fc9, #1569b8); }
+
+/* Sectors: a sky band, screenshots in a daylight frame, before and after as two tinted panels. */
+html[data-theme="light"] .lt-band-sky { background: linear-gradient(180deg, #f2f7fd 0%, #f8f7ff 100%); border-color: #e3ebf7; }
+html[data-theme="light"] .lt-browser {
+  border-color: #e0e4f2;
+  box-shadow: 0 40px 80px -36px rgba(46, 26, 143, 0.32), 0 18px 36px -20px rgba(15, 95, 168, 0.22);
+  --tw-ring-color: rgba(91, 63, 214, 0.10);
+}
+html[data-theme="light"] .lt-browser-bar { background: #ffffff; }
+html[data-theme="light"] .lt-dot-1 { background: #f87171; }
+html[data-theme="light"] .lt-dot-2 { background: #fbbf24; }
+html[data-theme="light"] .lt-dot-3 { background: #34d399; }
+html[data-theme="light"] .lt-before,
+html[data-theme="light"] .lt-after { border-radius: 14px; padding: 16px 18px; border: 1px solid; }
+html[data-theme="light"] .lt-before { background: #ffffff; border-color: #e6e5f2; }
+html[data-theme="light"] .lt-after { background: #f0fbf4; border-color: #c9eed6; box-shadow: inset 3px 0 0 #16a34a; }

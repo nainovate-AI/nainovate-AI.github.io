@@ -20,7 +20,7 @@ export function Sectors() {
   const rest = STORIES.filter(s => !s.image);
 
   return (
-    <section id="sectors" className="py-20 md:py-28 border-t border-border scroll-mt-16">
+    <section id="sectors" className="lt-band-sky py-20 md:py-28 border-t border-border scroll-mt-16">
       <Container size="wide">
         <SectionHead
           title="Wherever your data lives, we add the decision layer."
@@ -75,11 +75,11 @@ function BeforeAfter({ s }: { s: Story }) {
   return (
     <div>
       <dl className="grid gap-6 sm:grid-cols-2">
-        <div>
+        <div className="lt-before">
           <dt className="text-[14px] text-fg-subtle">Before</dt>
           <dd className="mt-1.5 text-[16px] leading-relaxed text-fg-mid">{s.before}</dd>
         </div>
-        <div>
+        <div className="lt-after">
           <dt className="text-[14px] text-[var(--decision)]">With Nainovate</dt>
           <dd className="mt-1.5 text-[16px] leading-relaxed text-fg-strong">{s.after}</dd>
           <dd className="mt-3">

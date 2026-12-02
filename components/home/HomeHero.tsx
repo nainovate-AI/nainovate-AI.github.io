@@ -13,13 +13,14 @@ export function HomeHero() {
         className="hero-glow pointer-events-none absolute left-1/2 top-0 h-[700px] w-[1200px] -translate-x-1/2 rounded-full blur-3xl"
       />
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
+      <div aria-hidden className="lt-aurora pointer-events-none absolute inset-x-0 top-0 h-[760px]" />
       <Container size="wide" className="relative z-10">
         <div className="mx-auto max-w-4xl text-center">
           <p className="liquid-glass hero-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[14px] text-fg-strong">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--decision)]" />
             The Enterprise AI Decision Platform
           </p>
-          <h1 className="mt-7 font-display text-[42px] leading-[1.02] sm:text-[60px] xl:text-[76px] font-semibold tracking-[-0.04em] text-fg-strong">
+          <h1 className="lt-ink-title mt-7 font-display text-[42px] leading-[1.02] sm:text-[60px] xl:text-[76px] font-semibold tracking-[-0.04em] text-fg-strong">
             Your systems hold the signals. We turn them into decisions.
           </h1>
           <p className="mx-auto mt-7 max-w-[40rem] text-[19px] leading-relaxed text-fg">
@@ -97,11 +98,11 @@ function Legend({ tone, label }: { tone: string; label: string }) {
 
 export function BrowserFrame({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`relative rounded-xl border border-white/10 bg-bg-elevated overflow-hidden shadow-[0_50px_140px_-30px_rgba(99,102,241,0.55)] ring-1 ring-brand/20 ${className}`}>
-      <div className="flex items-center gap-1.5 px-4 h-8 border-b border-border bg-surface">
-        <span className="h-2 w-2 rounded-full bg-fg-faint" />
-        <span className="h-2 w-2 rounded-full bg-fg-faint" />
-        <span className="h-2 w-2 rounded-full bg-fg-faint" />
+    <div className={`lt-browser relative rounded-xl border border-white/10 bg-bg-elevated overflow-hidden shadow-[0_50px_140px_-30px_rgba(99,102,241,0.55)] ring-1 ring-brand/20 ${className}`}>
+      <div className="lt-browser-bar flex items-center gap-1.5 px-4 h-8 border-b border-border bg-surface">
+        <span className="lt-dot-1 h-2 w-2 rounded-full bg-fg-faint" />
+        <span className="lt-dot-2 h-2 w-2 rounded-full bg-fg-faint" />
+        <span className="lt-dot-3 h-2 w-2 rounded-full bg-fg-faint" />
       </div>
       {children}
     </div>

@@ -62,10 +62,10 @@ export function GlassDashboard() {
     <div className="relative" style={{ perspective: '2200px' }}>
       {/* Colour behind the glass: without it, glass reads as grey */}
       <div aria-hidden className="pointer-events-none absolute inset-x-[-6%] -top-10 bottom-[-12%]">
-        <Blob className="left-[4%] top-[10%] h-[60%] w-[42%]" color="rgba(99,102,241,0.55)" delay={0} reduce={!!reduce} />
-        <Blob className="right-[2%] top-[0%] h-[55%] w-[40%]" color="rgba(168,85,247,0.45)" delay={2} reduce={!!reduce} />
-        <Blob className="left-[30%] bottom-[0%] h-[50%] w-[40%]" color="rgba(45,212,191,0.30)" delay={4} reduce={!!reduce} />
-        <Blob className="right-[18%] bottom-[8%] h-[30%] w-[22%]" color="rgba(242,179,61,0.28)" delay={1} reduce={!!reduce} />
+        <Blob className="left-[4%] top-[10%] h-[60%] w-[42%]" color="var(--gdb-1, rgba(99,102,241,0.55))" delay={0} reduce={!!reduce} />
+        <Blob className="right-[2%] top-[0%] h-[55%] w-[40%]" color="var(--gdb-2, rgba(168,85,247,0.45))" delay={2} reduce={!!reduce} />
+        <Blob className="left-[30%] bottom-[0%] h-[50%] w-[40%]" color="var(--gdb-3, rgba(45,212,191,0.30))" delay={4} reduce={!!reduce} />
+        <Blob className="right-[18%] bottom-[8%] h-[30%] w-[22%]" color="var(--gdb-4, rgba(242,179,61,0.28))" delay={1} reduce={!!reduce} />
       </div>
 
       <motion.div
@@ -74,11 +74,11 @@ export function GlassDashboard() {
         onMouseLeave={() => { hv.set(0); mx.set(0); my.set(0); }}
         onMouseMove={onMove}
         style={reduce || !wide ? undefined : { rotateX: rotX, rotateY: rotY, scale, transformStyle: 'preserve-3d' }}
-        className="ink-adapt ink-frame relative origin-bottom rounded-[22px] border border-white/15 bg-white/[0.05] p-2 shadow-[0_60px_160px_-40px_rgba(79,70,229,0.75)] backdrop-blur-2xl"
+        className="ink-adapt ink-frame lt-console relative origin-bottom rounded-[22px] border border-white/15 bg-white/[0.05] p-2 shadow-[0_60px_160px_-40px_rgba(79,70,229,0.75)] backdrop-blur-2xl"
         role="img"
         aria-label="Illustration of an operations view with sample data: today's summary, key numbers and signals waiting for a decision"
       >
-        <div className="rounded-2xl border border-white/10 bg-[rgba(8,9,20,0.55)] overflow-hidden">
+        <div className="lt-console-inner rounded-2xl border border-white/10 bg-[rgba(8,9,20,0.55)] overflow-hidden">
           <TopBar />
           <div className="grid grid-cols-1 md:grid-cols-[180px_1fr]">
             <Sidebar />
@@ -113,7 +113,7 @@ const glass = 'rounded-xl border border-white/10 bg-white/[0.045] backdrop-blur-
 
 function TopBar() {
   return (
-    <div className="flex items-center justify-between border-b border-white/10 px-4 h-11">
+    <div className="lt-topbar flex items-center justify-between border-b border-white/10 px-4 h-11">
       <div className="flex items-center gap-1.5">
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
         <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
@@ -129,9 +129,9 @@ function TopBar() {
 function Sidebar() {
   const widths = ['w-24', 'w-16', 'w-20', 'w-14', 'w-24', 'w-16', 'w-12'];
   return (
-    <div aria-hidden className="hidden md:block border-r border-white/10 py-4 px-3 space-y-1">
+    <div aria-hidden className="lt-sidebar hidden md:block border-r border-white/10 py-4 px-3 space-y-1">
       {widths.map((w, i) => (
-        <div key={i} className={`flex items-center gap-2.5 rounded-lg px-2 py-2.5 ${i === 0 ? 'bg-indigo-500/25' : ''}`}>
+        <div key={i} className={`flex items-center gap-2.5 rounded-lg px-2 py-2.5 ${i === 0 ? 'lt-side-active bg-indigo-500/25' : ''}`}>
           <span className={`h-3.5 w-3.5 shrink-0 rounded-[4px] ${i === 0 ? 'bg-indigo-300' : 'bg-white/20'}`} />
           <span className={`h-2 rounded-full ${w} ${i === 0 ? 'bg-white/70' : 'bg-white/15'}`} />
         </div>
@@ -142,8 +142,8 @@ function Sidebar() {
 
 function Brief() {
   return (
-    <div className={`${glass} relative overflow-hidden p-4 md:p-5`}>
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-indigo-500/20 via-fuchsia-500/10 to-transparent" />
+    <div className={`${glass} lt-brief relative overflow-hidden p-4 md:p-5`}>
+      <div aria-hidden className="lt-brief-wash absolute inset-0 bg-gradient-to-r from-indigo-500/20 via-fuchsia-500/10 to-transparent" />
       <div className="relative flex items-start gap-3">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-400 to-fuchsia-500 text-white text-[14px]">✦</span>
         <div className="min-w-0">
@@ -163,8 +163,8 @@ function Brief() {
 function Kpis({ reduce }: { reduce: boolean }) {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      {KPIS.map(k => (
-        <div key={k.label} className={`${glass} p-3.5`}>
+      {KPIS.map((k, i) => (
+        <div key={k.label} className={`${glass} lt-kpi lt-kpi-${i} p-3.5`}>
           <p className="text-[11.5px] text-white/55">{k.label}</p>
           <p className="mt-1.5 text-[20px] md:text-[24px] font-semibold tabular-nums text-white">
             {k.prefix}<Count to={k.value} decimals={k.decimals ?? 0} reduce={reduce} />{k.suffix}
@@ -212,7 +212,7 @@ function Feed({ reduce }: { reduce: boolean }) {
   }, [reduce]);
 
   return (
-    <div className={`${glass} min-w-0 p-3.5 md:p-4`}>
+    <div className={`${glass} lt-panel min-w-0 p-3.5 md:p-4`}>
       <div className="flex items-center justify-between">
         <p className="text-[12.5px] font-medium text-white">Needs a decision</p>
         <span className="rounded-full bg-[var(--signal-soft)] px-2 py-0.5 text-[11px] text-[var(--signal)]">Live</span>
@@ -227,7 +227,7 @@ function Feed({ reduce }: { reduce: boolean }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5"
+              className={`lt-item lt-item-${s.tone} flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5`}
             >
               <span className={`h-2 w-2 shrink-0 rounded-full ${s.tone === 'signal' ? 'bg-[var(--signal)] shadow-[0_0_0_4px_var(--signal-soft)]' : 'bg-[var(--decision)] shadow-[0_0_0_4px_var(--decision-soft)]'}`} />
               <div className="min-w-0 flex-1">
@@ -235,7 +235,7 @@ function Feed({ reduce }: { reduce: boolean }) {
                 <p className="text-[11px] text-white/60">{s.area} · {s.impact}</p>
               </div>
               {s.tone === 'signal' ? (
-                <span className="shrink-0 rounded-md bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white">{s.action}</span>
+                <span className="lt-action shrink-0 rounded-md bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white">{s.action}</span>
               ) : (
                 <span className="shrink-0 rounded-md bg-[var(--decision-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--decision)]">Approved</span>
               )}
@@ -252,21 +252,21 @@ function Trend({ reduce }: { reduce: boolean }) {
   const w = 300, h = 110;
   const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${(i / (pts.length - 1)) * w},${h - (p / 80) * h}`).join(' ');
   return (
-    <div className={`${glass} p-3.5 md:p-4 hidden lg:block`}>
+    <div className={`${glass} lt-panel p-3.5 md:p-4 hidden lg:block`}>
       <p className="text-[12.5px] font-medium text-white">Decisions on time</p>
       <p className="text-[11px] text-white/60">Last 12 weeks</p>
       <svg viewBox={`0 0 ${w} ${h}`} className="mt-3 w-full h-[110px]" preserveAspectRatio="none" aria-hidden>
         <defs>
           <linearGradient id="gd-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="rgb(61,214,140)" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="rgb(61,214,140)" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--gd-trend, rgb(61,214,140))" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="var(--gd-trend, rgb(61,214,140))" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={`${d} L${w},${h} L0,${h} Z`} fill="url(#gd-fill)" />
         <motion.path
           d={d}
           fill="none"
-          stroke="rgb(61,214,140)"
+          stroke="var(--gd-trend, rgb(61,214,140))"
           strokeWidth="2.2"
           initial={reduce ? false : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
