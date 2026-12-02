@@ -1170,7 +1170,7 @@ html[data-theme="light"] .ink-adapt .bg-\[rgba\(8\,9\,20\,0\.55\)\] { background
 html[data-theme="light"] .ink-adapt .border-white\/10 { border-color: rgba(10,10,10,0.09); }
 html[data-theme="light"] .ink-adapt .border-white\/15 { border-color: rgba(10,10,10,0.12); }
 html[data-theme="light"] .ink-adapt.ink-frame,
-html[data-theme="light"] .ink-adapt .ink-frame { box-shadow: 0 30px 80px -40px rgba(79,70,229,0.35), 0 0 0 1px rgba(10,10,10,0.04); }
+html[data-theme="light"] .ink-adapt .ink-frame { box-shadow: 0 40px 100px -40px rgba(79,70,229,0.55), 0 0 60px -20px rgba(139,92,246,0.35), 0 0 0 1px rgba(99,102,241,0.10); }
 /* Illustrations get an opaque dark panel; the demo app keeps its own black. */
 html[data-theme="light"] .dark-scope:not(.theme-genx-decision) { background-color: #0b0c17; }
 .font-display { font-family: var(--font-display), var(--font-inter), system-ui, sans-serif; }
@@ -1242,12 +1242,35 @@ html[data-theme="light"] .liquid-glass-brand {
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.35),
     inset 0 -2px 6px rgba(49,46,129,0.35),
-    0 10px 28px -10px rgba(79,70,229,0.55);
+    0 14px 34px -10px rgba(79,70,229,0.70),
+    0 0 28px -6px rgba(139,92,246,0.45);
 }
 html[data-theme="light"] .liquid-glass-brand:hover {
   background:
     radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,0.2), rgba(255,255,255,0) 60%),
     linear-gradient(180deg, #5558ee, #4338ca);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.35),
+    inset 0 -2px 6px rgba(49,46,129,0.35),
+    0 18px 44px -10px rgba(79,70,229,0.80),
+    0 0 36px -4px rgba(139,92,246,0.55);
+}
+/* Light theme: white glass pills (secondary buttons, badges) carry a soft lavender glow instead of a grey drop. */
+html[data-theme="light"] .liquid-glass:not(.liquid-glass-brand) {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,0.95), rgba(255,255,255,0.7) 60%),
+    linear-gradient(180deg, #ffffff, #f7f6ff);
+  border-color: rgba(99,102,241,0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    0 10px 30px -12px rgba(99,102,241,0.40),
+    0 0 22px -8px rgba(139,92,246,0.30);
+}
+html[data-theme="light"] .liquid-glass-press:not(.liquid-glass-brand):hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    0 14px 36px -12px rgba(99,102,241,0.50),
+    0 0 28px -6px rgba(139,92,246,0.38);
 }
 /* A full-width bar (the menu): no rim, a single bright top-and-bottom edge */
 .liquid-glass-bar {
