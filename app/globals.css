@@ -1469,3 +1469,5 @@ html[data-theme="light"] .lt-step-num {
   background-clip: text;
   color: transparent;
 }
+/* Small green text on a green tint (Approved, AI 92 %): the deeper shade of the same green, 6:1+. */
+html[data-theme="light"] .bg-\[var\(--decision-soft\)\]:not(.dark-scope *) { color: #166534; }
