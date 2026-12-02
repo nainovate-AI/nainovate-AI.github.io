@@ -15,7 +15,7 @@ export function HomeHero() {
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
       <Container size="wide" className="relative z-10">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[14px] text-fg-strong">
+          <p className="liquid-glass hero-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[14px] text-fg-strong">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--decision)]" />
             The Enterprise AI Decision Platform
           </p>
