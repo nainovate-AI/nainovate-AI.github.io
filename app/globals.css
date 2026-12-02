@@ -1439,7 +1439,9 @@ html[data-theme="light"] .lt-dot-3 { background: #34d399; }
 html[data-theme="light"] .lt-before,
 html[data-theme="light"] .lt-after { border-radius: 14px; padding: 16px 18px; border: 1px solid; }
 html[data-theme="light"] .lt-before { background: #ffffff; border-color: #e6e5f2; }
-html[data-theme="light"] .lt-after { background: #effaf4; border-color: #bfe6cf; box-shadow: inset 3px 0 0 #15803d; }
+/* "With Nainovate" is the brand promise, not an approval: purple, not green. Green stays for status only. */
+html[data-theme="light"] .lt-after { background: linear-gradient(180deg, #f5f3ff 0%, #f8f7ff 100%); border-color: #ddd6fe; box-shadow: inset 3px 0 0 #5b3fd6; }
+html[data-theme="light"] .lt-after > dt { color: #4c2fc9; }
 
 /* Inner pages, light only: alternate sections sit on a lavender band, so a long
    page has rhythm instead of one white sheet. */
