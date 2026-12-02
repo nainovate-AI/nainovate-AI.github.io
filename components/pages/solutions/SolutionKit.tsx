@@ -143,7 +143,7 @@ export function BeforeAfter({ before, after }: { before: string; after: string }
           <dd className="mt-1.5 text-[16px] leading-relaxed text-fg-mid">{before}</dd>
         </div>
         <div>
-          <dt className="text-[14px] text-[var(--decision)]">With Nainovate</dt>
+          <dt className="lt-brand-label text-[14px] text-[var(--decision)]">With Nainovate</dt>
           <dd className="mt-1.5 text-[16px] leading-relaxed text-fg-strong">{after}</dd>
           <dd className="mt-3">
             <TryDemoButton href="/demo/decision-nia" label="See it in the enterprise demo →" className="py-1.5 text-[14px] font-medium text-brand hover:underline underline-offset-4" />

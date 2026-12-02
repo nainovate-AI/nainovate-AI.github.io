@@ -1473,3 +1473,5 @@ html[data-theme="light"] .lt-step-num {
 }
 /* Small green text on a green tint (Approved, AI 92 %): the deeper shade of the same green, 6:1+. */
 html[data-theme="light"] .bg-\[var\(--decision-soft\)\]:not(.dark-scope *) { color: #166534; }
+/* Brand labels ("With Nainovate", "Suggested approach") are purple in light; green is for status only. */
+html[data-theme="light"] .lt-brand-label { color: #4c2fc9; }

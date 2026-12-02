@@ -92,7 +92,7 @@ export default function SalesSolutionClient() {
               </ul>
             </div>
             <div>
-              <p className="text-[14px] text-[var(--decision)]">Suggested approach</p>
+              <p className="lt-brand-label text-[14px] text-[var(--decision)]">Suggested approach</p>
               <p className="mt-3 text-[18px] leading-relaxed text-fg-strong">
                 Hold the expansion pitch until SH-2104 is closed. Open by acknowledging this morning&rsquo;s warm
                 delivery, the replacement and what is being done about truck R-14. Ask how the response has felt so far.
