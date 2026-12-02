@@ -31,7 +31,7 @@ export function ReportHero({ kicker, title, lead, actions }: { kicker: string; t
         </Link>
         <div className="mt-10 md:mt-14 max-w-4xl">
           <p className="text-[15px] text-fg-mid">{kicker}</p>
-          <h1 className="mt-5 font-display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[60px] font-semibold tracking-[-0.035em] text-fg-strong">
+          <h1 className="lt-ink-title mt-5 font-display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[60px] font-semibold tracking-[-0.035em] text-fg-strong">
             {title}
           </h1>
           <div className="mt-7 max-w-[40rem] text-[18px] leading-relaxed text-fg-mid">{lead}</div>

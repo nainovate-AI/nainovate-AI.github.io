@@ -22,9 +22,9 @@ import { SecurityToday } from '@/components/home/DeployAndInvest';
 export { SectionHead, BrowserFrame, BOOK_DEMO };
 
 const btnSolid =
-  'inline-flex justify-center rounded-full bg-brand-fill px-7 py-3.5 text-[15px] font-semibold text-brand-fg hover:bg-brand-fill-hover transition-colors';
+  'lt-btn inline-flex justify-center rounded-full bg-brand-fill px-7 py-3.5 text-[15px] font-semibold text-brand-fg hover:bg-brand-fill-hover transition-colors';
 const btnOutline =
-  'inline-flex justify-center rounded-full border border-border-strong px-7 py-3.5 text-[15px] font-medium text-fg-strong hover:bg-surface-hover transition-colors';
+  'lt-btn-outline inline-flex justify-center rounded-full border border-border-strong px-7 py-3.5 text-[15px] font-medium text-fg-strong hover:bg-surface-hover transition-colors';
 
 export function BookDemoButton({ outline = false }: { outline?: boolean }) {
   return (
@@ -78,7 +78,7 @@ export function PageHero({
   const text = (
     <div>
       <p className="text-[15px] text-fg-mid">{kicker}</p>
-      <h1 className="mt-5 max-w-4xl font-display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[60px] font-semibold tracking-[-0.035em] text-fg-strong">
+      <h1 className="lt-ink-title mt-5 max-w-4xl font-display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[60px] font-semibold tracking-[-0.035em] text-fg-strong">
         {title}
       </h1>
       <div className="mt-7 max-w-[40rem] text-[18px] leading-relaxed text-fg-mid">{lead}</div>
@@ -128,7 +128,7 @@ export function Block({
   side?: boolean;
 }) {
   return (
-    <section id={id} className="py-20 md:py-28 border-t border-border scroll-mt-16">
+    <section id={id} className="lt-block py-20 md:py-28 border-t border-border scroll-mt-16">
       <Container size="wide">
         {side ? (
           <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] items-start">
@@ -197,7 +197,7 @@ export function Steps({ steps }: { steps: { k: string; d: ReactNode }[] }) {
     <ol className="border-t border-border">
       {steps.map((s, i) => (
         <li key={s.k} className="grid grid-cols-[3rem_1fr] border-b border-border py-7">
-          <span className="font-display text-[22px] font-semibold tabular-nums text-fg-subtle">{i + 1}</span>
+          <span className="lt-step-num font-display text-[22px] font-semibold tabular-nums text-fg-subtle">{i + 1}</span>
           <div>
             <p className="font-display text-[22px] font-semibold text-fg-strong">{s.k}</p>
             <div className="mt-2 text-[16px] leading-relaxed text-fg-mid">{s.d}</div>
@@ -276,7 +276,7 @@ export function Tick() {
 /** Closing next step. The footer already carries the generic demo band, so this one is specific. */
 export function NextStep({ title, lead, actions }: { title: string; lead?: string; actions: ReactNode }) {
   return (
-    <section className="py-20 md:py-28 border-t border-border">
+    <section className="lt-block py-20 md:py-28 border-t border-border">
       <Container size="wide">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <SectionHead title={title} lead={lead} />

@@ -57,7 +57,7 @@ export function PageHero({
         <div className={aside ? 'grid gap-12 lg:gap-16 lg:grid-cols-[1.05fr_1fr] items-center' : ''}>
           <div className="max-w-4xl">
             <p className="text-[15px] text-fg-mid">{kicker}</p>
-            <h1 className="mt-5 font-display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[60px] font-semibold tracking-[-0.035em] text-fg-strong">
+            <h1 className="lt-ink-title mt-5 font-display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[60px] font-semibold tracking-[-0.035em] text-fg-strong">
               {title}
             </h1>
             <div className="mt-7 max-w-[40rem] text-[18px] leading-relaxed text-fg-mid">{lead}</div>
@@ -189,7 +189,7 @@ export function ExampleExchange({ title, question, answer, footnote }: { title: 
 /** Links to neighbouring pages, so a reader never hits a dead end. */
 export function RelatedLinks({ title = 'Related', links }: { title?: string; links: { label: string; href: string; d: string }[] }) {
   return (
-    <section className="py-16 md:py-20 border-t border-border">
+    <section className="lt-block py-16 md:py-20 border-t border-border">
       <Container size="wide">
         <h2 className="font-display text-[22px] font-semibold text-fg-strong">{title}</h2>
         <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3 border-t border-border">

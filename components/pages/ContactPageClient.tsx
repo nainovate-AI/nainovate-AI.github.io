@@ -201,7 +201,7 @@ export default function ContactPageClient() {
               <p className="text-[15px] text-fg-mid">Contact</p>
             </>
             <>
-              <h1 className="mt-5 font-display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[60px] font-semibold tracking-[-0.035em] text-fg-strong">
+              <h1 className="lt-ink-title mt-5 font-display text-[40px] leading-[1.04] sm:text-[52px] lg:text-[60px] font-semibold tracking-[-0.035em] text-fg-strong">
                 Talk to the team that builds Nainovate.
               </h1>
             </>
@@ -346,7 +346,7 @@ export default function ContactPageClient() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 md:py-28 border-t border-border">
+      <section className="lt-block py-20 md:py-28 border-t border-border">
         <Container size="wide">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <h2 className="font-display text-[34px] leading-[1.08] sm:text-[44px] font-semibold tracking-[-0.03em] text-fg-strong max-w-md">

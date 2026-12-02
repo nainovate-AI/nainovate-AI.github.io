@@ -27,7 +27,7 @@ export default function DemoChooserClient() {
           <p className="text-xs sm:text-sm font-medium tracking-widest text-fg-muted mb-3">
             Try the demo
           </p>
-          <h1 className="heading-primary mb-4 md:mb-6">
+          <h1 className="lt-ink-title heading-primary mb-4 md:mb-6">
             <span className="text-fg-strong">Choose a </span>
             <span className="text-gradient-aurora">demo.</span>
           </h1>

@@ -90,7 +90,7 @@ export default function AIImplementationIndexPage() {
             />
 
             {/* From pilot to production */}
-            <section className="py-20 md:py-28 border-t border-border bg-[var(--band)]">
+            <section className="lt-block py-20 md:py-28 border-t border-border bg-[var(--band)]">
                 <Container size="wide">
                     <SectionHead
                         title="From pilot to production"
@@ -144,7 +144,7 @@ export default function AIImplementationIndexPage() {
             </Block>
 
             {/* Final CTA */}
-            <section className="py-20 md:py-28 border-t border-border">
+            <section className="lt-block py-20 md:py-28 border-t border-border">
                 <Container size="wide">
                     <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
                         <SectionHead

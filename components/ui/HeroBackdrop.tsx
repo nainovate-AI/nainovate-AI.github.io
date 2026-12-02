@@ -14,6 +14,8 @@ export function HeroBackdrop({ align = 'left' }: { align?: 'left' | 'center' }) 
         }`}
       />
       <div aria-hidden className="hero-glow-2 pointer-events-none absolute -right-[200px] top-10 h-[520px] w-[760px] rounded-full blur-3xl" />
+      {/* Light theme only: daylight colour washes instead of the dot grid. */}
+      <div aria-hidden className="lt-aurora pointer-events-none absolute inset-x-0 top-0 h-[640px]" />
       <div aria-hidden className={`hero-grid pointer-events-none absolute inset-0 ${align === 'left' ? 'hero-grid-left' : ''}`} />
     </>
   );

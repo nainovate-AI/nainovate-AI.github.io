@@ -31,7 +31,7 @@ export default function FaqPage() {
           <div className="grid gap-8 lg:gap-12 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <p className="text-[15px] text-fg-mid">FAQ</p>
-              <h1 className="mt-4 font-display text-[40px] leading-[1.05] sm:text-[52px] font-semibold tracking-[-0.03em] text-fg-strong">
+              <h1 className="lt-ink-title mt-4 font-display text-[40px] leading-[1.05] sm:text-[52px] font-semibold tracking-[-0.03em] text-fg-strong">
                 Questions buyers ask first
               </h1>
               <p className="mt-6 max-w-md text-[18px] leading-relaxed text-fg-mid">

@@ -187,9 +187,10 @@
     /* True monochrome light theme — no color tint. Deep contrast, editorial. */
     --bg: #ffffff;
     --bg-elevated: #fafafa;
-    --surface: rgba(10, 10, 10, 0.03);
-    --surface-2: rgba(10, 10, 10, 0.05);
-    --surface-hover: rgba(10, 10, 10, 0.08);
+    /* Fills are lavender tints, not grey. */
+    --surface: rgba(91, 63, 214, 0.035);
+    --surface-2: rgba(91, 63, 214, 0.06);
+    --surface-hover: rgba(91, 63, 214, 0.09);
 
     /* Own light palette, not a flipped dark one: indigo-ink type, lavender hairlines. */
     --fg: #262842;
@@ -1114,9 +1115,10 @@ html[data-theme="light"] .neural-network-container::before {
 html[data-theme="light"] {
   --signal: #92400e;
   --signal-soft: rgba(217, 119, 6, 0.12);
-  --decision: #166534;
-  --decision-soft: rgba(22, 163, 74, 0.12);
-  --band: #f4f5fb;
+  /* One green in light mode: #15803d for text, ticks, edges and lines (4.9:1 on white). */
+  --decision: #15803d;
+  --decision-soft: rgba(21, 128, 61, 0.10);
+  --band: #f6f5ff;
   --elephant: #f1f2f4;
   /* Indigo as text on white: the deeper fill shade (5.2:1). */
   --brand: #5558ee;
@@ -1153,28 +1155,28 @@ html[data-theme="light"] .dark-scope {
 /* Light theme, inside illustrations (.ink-adapt): the components are written for
    dark; these remap their white-on-dark utilities to ink-on-light. Dark mode is
    untouched. Text on an indigo fill (buttons, chat bubbles) stays white. */
-html[data-theme="light"] .ink-adapt .text-white:not(.bg-indigo-600):not(.bg-indigo-500\/80) { color: #0a0a0a; }
+html[data-theme="light"] .ink-adapt .text-white:not(.bg-indigo-600):not(.bg-indigo-500\/80) { color: #1b1940; }
 html[data-theme="light"] .ink-adapt .bg-indigo-500\/80 { background-color: #5558ee; }
-html[data-theme="light"] .ink-adapt .text-white\/85 { color: rgba(10,10,10,0.84); }
-html[data-theme="light"] .ink-adapt .text-white\/80 { color: rgba(10,10,10,0.8); }
-html[data-theme="light"] .ink-adapt .text-white\/70 { color: rgba(10,10,10,0.72); }
+html[data-theme="light"] .ink-adapt .text-white\/85 { color: rgba(27,25,64,0.84); }
+html[data-theme="light"] .ink-adapt .text-white\/80 { color: rgba(27,25,64,0.8); }
+html[data-theme="light"] .ink-adapt .text-white\/70 { color: rgba(27,25,64,0.72); }
 html[data-theme="light"] .ink-adapt .text-white\/60,
-html[data-theme="light"] .ink-adapt .text-white\/55 { color: rgba(10,10,10,0.64); }
+html[data-theme="light"] .ink-adapt .text-white\/55 { color: rgba(27,25,64,0.64); }
 html[data-theme="light"] .ink-adapt .text-indigo-200\/80,
 html[data-theme="light"] .ink-adapt .text-\[\#a5a8ff\] { color: #4338ca; }
-html[data-theme="light"] .ink-adapt .bg-white\/10 { background-color: rgba(10,10,10,0.06); }
-html[data-theme="light"] .ink-adapt .bg-white\/15 { background-color: rgba(10,10,10,0.08); }
-html[data-theme="light"] .ink-adapt .bg-white\/20 { background-color: rgba(10,10,10,0.12); }
-html[data-theme="light"] .ink-adapt .bg-white\/70 { background-color: rgba(10,10,10,0.45); }
+html[data-theme="light"] .ink-adapt .bg-white\/10 { background-color: rgba(27,25,64,0.06); }
+html[data-theme="light"] .ink-adapt .bg-white\/15 { background-color: rgba(27,25,64,0.08); }
+html[data-theme="light"] .ink-adapt .bg-white\/20 { background-color: rgba(27,25,64,0.12); }
+html[data-theme="light"] .ink-adapt .bg-white\/70 { background-color: rgba(27,25,64,0.45); }
 html[data-theme="light"] .ink-adapt .bg-white\/\[0\.035\],
 html[data-theme="light"] .ink-adapt .bg-white\/\[0\.04\],
 html[data-theme="light"] .ink-adapt .bg-white\/\[0\.045\],
 html[data-theme="light"] .ink-adapt .bg-white\/\[0\.05\],
-html[data-theme="light"] .ink-adapt .bg-white\/\[0\.06\] { background-color: #ffffff; }
+html[data-theme="light"] .ink-adapt .bg-white\/\[0\.06\] { background-color: #ffffff; box-shadow: 0 6px 16px -12px rgba(27,25,64,0.25); }
 html[data-theme="light"] .ink-adapt .bg-\[rgba\(8\,9\,20\,0\.7\)\],
-html[data-theme="light"] .ink-adapt .bg-\[rgba\(8\,9\,20\,0\.55\)\] { background-color: #f6f7fb; }
-html[data-theme="light"] .ink-adapt .border-white\/10 { border-color: rgba(10,10,10,0.09); }
-html[data-theme="light"] .ink-adapt .border-white\/15 { border-color: rgba(10,10,10,0.12); }
+html[data-theme="light"] .ink-adapt .bg-\[rgba\(8\,9\,20\,0\.55\)\] { background-color: #f8f8fd; }
+html[data-theme="light"] .ink-adapt .border-white\/10 { border-color: #e6e5f2; }
+html[data-theme="light"] .ink-adapt .border-white\/15 { border-color: #dcdaf0; }
 html[data-theme="light"] .ink-adapt.ink-frame,
 html[data-theme="light"] .ink-adapt .ink-frame { box-shadow: 0 40px 100px -40px rgba(79,70,229,0.55), 0 0 60px -20px rgba(139,92,246,0.35), 0 0 0 1px rgba(99,102,241,0.10); }
 /* Illustrations get an opaque dark panel; the demo app keeps its own black. */
@@ -1374,7 +1376,7 @@ html[data-theme="light"] .liquid-glass-brand.liquid-glass-press:hover {
 html[data-theme="light"] {
   --gdb-1: rgba(124, 92, 246, 0.30);
   --gdb-2: rgba(22, 129, 213, 0.26);
-  --gdb-3: rgba(34, 197, 94, 0.16);
+  --gdb-3: rgba(21, 128, 61, 0.14);
   --gdb-4: rgba(251, 146, 60, 0.20);
   --gd-trend: #15803d;
 }
@@ -1415,12 +1417,12 @@ html[data-theme="light"] .lt-console .lt-kpi {
 }
 html[data-theme="light"] .lt-console .lt-kpi::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; }
 html[data-theme="light"] .lt-console .lt-kpi-0::before { background: #d97706; }
-html[data-theme="light"] .lt-console .lt-kpi-1::before { background: #16a34a; }
+html[data-theme="light"] .lt-console .lt-kpi-1::before { background: #15803d; }
 html[data-theme="light"] .lt-console .lt-kpi-2::before { background: #5b3fd6; }
 html[data-theme="light"] .lt-console .lt-kpi-3::before { background: #1681d5; }
 html[data-theme="light"] .lt-console .lt-panel { background: #ffffff; border-color: #e6e5f2; box-shadow: 0 6px 16px -12px rgba(27, 25, 64, 0.25); }
 html[data-theme="light"] .lt-console .lt-item-signal { background: #fffaf0; border-color: #fde7c2; box-shadow: inset 3px 0 0 #d97706; }
-html[data-theme="light"] .lt-console .lt-item-decision { background: #f0fbf4; border-color: #c9eed6; box-shadow: inset 3px 0 0 #16a34a; }
+html[data-theme="light"] .lt-console .lt-item-decision { background: #effaf4; border-color: #bfe6cf; box-shadow: inset 3px 0 0 #15803d; }
 html[data-theme="light"] .lt-console .lt-action { background: linear-gradient(100deg, #4c2fc9, #1569b8); }
 
 /* Sectors: a sky band, screenshots in a daylight frame, before and after as two tinted panels. */
@@ -1437,4 +1439,33 @@ html[data-theme="light"] .lt-dot-3 { background: #34d399; }
 html[data-theme="light"] .lt-before,
 html[data-theme="light"] .lt-after { border-radius: 14px; padding: 16px 18px; border: 1px solid; }
 html[data-theme="light"] .lt-before { background: #ffffff; border-color: #e6e5f2; }
-html[data-theme="light"] .lt-after { background: #f0fbf4; border-color: #c9eed6; box-shadow: inset 3px 0 0 #16a34a; }
+html[data-theme="light"] .lt-after { background: #effaf4; border-color: #bfe6cf; box-shadow: inset 3px 0 0 #15803d; }
+
+/* Inner pages, light only: alternate sections sit on a lavender band, so a long
+   page has rhythm instead of one white sheet. */
+html[data-theme="light"] section.lt-block:nth-of-type(even) {
+  background: linear-gradient(180deg, #f7f6ff 0%, #fafaff 100%);
+  border-color: #ebe9f8;
+}
+/* Every solid indigo button and pill: the logo gradient, as on the home page. */
+html[data-theme="light"] .rounded-full.bg-brand-fill:not(.dark-scope *) {
+  background: linear-gradient(100deg, #4c2fc9 0%, #1569b8 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 24px -12px rgba(76, 47, 201, 0.55);
+}
+html[data-theme="light"] .rounded-full.bg-brand-fill:not(.dark-scope *):hover {
+  background: linear-gradient(100deg, #4127b4 0%, #125ca3 100%);
+}
+/* Outline buttons: white with a lavender edge and soft depth, not a grey ring. */
+html[data-theme="light"] .lt-btn-outline {
+  background: #ffffff;
+  border-color: #dcd8f5;
+  box-shadow: 0 6px 16px -10px rgba(46, 26, 143, 0.30);
+}
+html[data-theme="light"] .lt-btn-outline:hover { background: #f5f3ff; border-color: #c9c2f2; }
+/* Step numbers carry the logo gradient. */
+html[data-theme="light"] .lt-step-num {
+  background: linear-gradient(180deg, #4c2fc9, #1569b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -195,7 +195,7 @@ export default function AIReadinessReport2025Page() {
             </Block>
 
             {/* Next step */}
-            <section className="py-20 md:py-28 border-t border-border">
+            <section className="lt-block py-20 md:py-28 border-t border-border">
                 <Container size="wide">
                     <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
                         <SectionHead
