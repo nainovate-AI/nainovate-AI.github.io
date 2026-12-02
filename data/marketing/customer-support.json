@@ -5,7 +5,7 @@
     { "t": "07:08", "who": "Customer", "what": "A Harbour Mart store manager calls: the morning dairy delivery has not arrived, and the driver said the truck was warm." },
     { "t": "07:10", "who": "AI agent", "what": "Matches the call to SH-2104 and drafts a reply from the shipment record and the temperature-hold policy, with both as sources." },
     { "t": "07:10", "who": "Customer service lead", "what": "Nisha P. checks the draft and sends it. Meera K., the account manager for Harbour Mart, sees the call in the coordinated response." },
-    { "t": "09:30", "who": "Customer service agent", "what": "Two more Harbour Mart stores on the same route call. The agent recognises the same shipment and drafts the same answer; the agent on the desk sends it." },
+    { "t": "09:30", "who": "Customer service agent", "what": "Two more Harbour Mart stores on the same route call. The AI recognises the same shipment and drafts the same answer; the service adviser on the desk sends it." },
     { "t": "12:40", "who": "Customer service agent", "what": "The replacement arrives on truck R-09. The agent drafts a confirmation for each store, and a person sends them." },
     { "t": "Next week", "who": "Customer service lead", "what": "The dashboard shows three warm-delivery complaints this month, all traced to truck R-14, whose door seal has been replaced (MT-338). The watchlist signal is closed and the full trace is kept." }
   ],

@@ -9,10 +9,10 @@
     {
       "id": "service-desk",
       "name": "Service desk answers",
-      "title": "Answers from your documents and past cases, ready for an agent to send",
+      "title": "Answers from your documents and past cases, ready for a person to send",
       "fits": "Customer service and service desks with a large knowledge base",
       "before": "Agents search policies, product sheets and old cases by hand. The same question gets a different answer depending on who picks it up.",
-      "after": "Ask and search answers from your documents and resolved cases, shows where each answer came from and drafts a reply. The agent checks it and sends it.",
+      "after": "Ask and search finds the answer in your documents and resolved cases, shows where it came from and drafts a reply. A service adviser checks it and sends it.",
       "example": {
         "title": "Ask",
         "question": "A Harbour Mart store says this morning’s dairy delivery has not arrived and the truck was warm. What do we tell them?",

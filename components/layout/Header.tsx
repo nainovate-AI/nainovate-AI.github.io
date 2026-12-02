@@ -26,7 +26,7 @@ const NAV: Entry[] = [
     name: 'Solutions',
     items: [
       { name: 'Account management', href: '/solutions/customer-success', note: 'Key accounts at risk, flagged before renewal' },
-      { name: 'Customer service', href: '/solutions/customer-support', note: 'Sourced draft replies a person approves' },
+      { name: 'Customer service', href: '/solutions/customer-support', note: 'Draft replies with sources, sent by a person' },
       { name: 'Sales', href: '/solutions/sales', note: 'Account risk and a briefing before every meeting' },
       { name: 'Operations and dispatch', href: '/solutions/delivery', note: 'Route and roster risk, raised before it hits a customer' },
       { name: 'By sector', href: '/#sectors', note: 'Manufacturing, logistics, healthcare, finance, retail and public services' },

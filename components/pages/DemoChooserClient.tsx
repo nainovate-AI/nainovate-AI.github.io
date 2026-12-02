@@ -28,8 +28,8 @@ export default function DemoChooserClient() {
             Try the demo
           </p>
           <h1 className="heading-primary mb-4 md:mb-6">
-            <span className="block text-fg-strong">Choose a</span>
-            <span className="block text-gradient-aurora">demo.</span>
+            <span className="text-fg-strong">Choose a </span>
+            <span className="text-gradient-aurora">demo.</span>
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-fg-muted max-w-3xl mb-8 md:mb-12 leading-relaxed">
             Both demos run in Nia, with fictional data. One shows a government permits
@@ -41,7 +41,7 @@ export default function DemoChooserClient() {
             <button
               type="button"
               onClick={() => requestDemo('/demo/public-sector')}
-              className="group text-left border border-border-strong rounded-lg p-6 md:p-8 hover:border-fg-strong transition-colors block bg-surface-2 cursor-pointer w-full"
+              className="group text-left border border-border-strong rounded-lg p-6 md:p-8 hover:border-fg-strong transition-colors flex flex-col justify-start items-start bg-surface-2 cursor-pointer w-full"
             >
               <p className="text-xs tracking-widest text-fg-muted uppercase mb-4">01 • PUBLIC SECTOR</p>
               <h2 className="text-2xl md:text-3xl font-bold mb-4 group-hover:text-fg-strong">Public sector</h2>
@@ -55,13 +55,13 @@ export default function DemoChooserClient() {
                 <p>· Analytics dashboard</p>
                 <p>· AI first pass, a person approves</p>
               </div>
-              <span className="text-sm text-fg-strong group-hover:underline">Open Public Sector demo →</span>
+              <span className="text-sm text-fg-strong group-hover:underline">Open the public-sector demo →</span>
             </button>
 
             <button
               type="button"
               onClick={() => requestDemo('/demo/decision-nia')}
-              className="group text-left border border-border-strong rounded-lg p-6 md:p-8 hover:border-fg-strong transition-colors block bg-surface-2 cursor-pointer w-full"
+              className="group text-left border border-border-strong rounded-lg p-6 md:p-8 hover:border-fg-strong transition-colors flex flex-col justify-start items-start bg-surface-2 cursor-pointer w-full"
             >
               <p className="text-xs tracking-widest text-fg-muted uppercase mb-4">02 • ENTERPRISE</p>
               <h2 className="text-2xl md:text-3xl font-bold mb-4 group-hover:text-fg-strong">Enterprise</h2>
@@ -76,7 +76,7 @@ export default function DemoChooserClient() {
                 <p>· Sales</p>
                 <p>· Operations</p>
               </div>
-              <span className="text-sm text-fg-strong group-hover:underline">Open Enterprise demo →</span>
+              <span className="text-sm text-fg-strong group-hover:underline">Open the enterprise demo →</span>
             </button>
           </div>
         </div>

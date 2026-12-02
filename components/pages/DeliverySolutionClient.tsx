@@ -57,7 +57,7 @@ export default function DeliverySolutionClient() {
         <ExamplePanel title="Operations portfolio">
           <p className="px-5 pt-4 text-[13px] text-fg-subtle md:hidden">Swipe sideways for every column.</p>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-[15px]">
+            <table className="w-full min-w-[760px] text-left text-[15px]">
               <thead>
                 <tr className="border-b border-border text-[13.5px] text-fg-subtle">
                   <th className="px-6 py-3 font-normal">Route or rollout</th>
@@ -70,7 +70,7 @@ export default function DeliverySolutionClient() {
               <tbody>
                 {portfolio.map(x => (
                   <tr key={x.p} className="border-b border-border last:border-0">
-                    <td className="px-6 py-4 text-fg-strong">{x.p}</td>
+                    <td className="px-6 py-4 text-fg-strong min-w-[11rem]">{x.p}</td>
                     <td className="px-6 py-4 text-fg-mid">{x.m}</td>
                     <td className="px-6 py-4 text-fg-mid tabular-nums whitespace-nowrap">{x.s}</td>
                     <td className={`px-6 py-4 whitespace-nowrap ${x.h === 'At risk' ? 'text-[var(--signal)]' : 'text-fg-mid'}`}>{x.h}</td>

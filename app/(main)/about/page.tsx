@@ -50,12 +50,12 @@ const PRINCIPLES = [
 ];
 
 const TIMELINE = [
-  { year: '2023', title: 'Founded', body: 'Started in Hyderabad to research and build the Nainovate platform, starting with GenX.' },
-  { year: '2024', title: 'Tested with early pilot users', body: 'Finished GenX and tested it in pilots in several industries, shaping the product around real feedback.' },
+  { year: '2023', title: 'Founded', body: 'Started in Hyderabad to research and build the Nainovate platform, beginning with GenX.' },
+  { year: '2024', title: 'Tested with early pilot users', body: 'Launched GenX and tested it in pilots in several industries, shaping the product around real feedback.' },
   {
     year: '2025',
     title: 'Partners and new markets',
-    body: 'Signed a memorandum of understanding with a strategic partner in Oman and began delivery work with partners in Oman.',
+    body: 'Signed a memorandum of understanding with a strategic partner in Oman and began delivery work there.',
   },
 ];
 

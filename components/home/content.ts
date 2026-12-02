@@ -30,7 +30,7 @@ export const STORIES: Story[] = [
     title: 'A cold-chain distributor that catches a warm truck while it can still be saved',
     who: 'Operations head, temperature-controlled distribution',
     before: 'Temperature logs were checked at delivery, after the stock was already lost.',
-    after: 'A warm truck is flagged within minutes, with a reroute to the nearest depot ready to approve.',
+    after: 'A warm truck is flagged within minutes, with a re-route to the nearest depot ready to approve.',
   },
   {
     sector: 'Healthcare',
@@ -65,7 +65,7 @@ export const STORIES: Story[] = [
 export const DEPLOYMENTS = [
   { name: 'SaaS', line: 'Hosted by us. Each organisation is kept separate from every other.' },
   { name: 'Dedicated', line: 'Your own single-tenant instance, in the region you choose.' },
-  { name: 'On-premises AI', line: 'The AI runs on your own GPUs through our worker nodes. The platform itself is hosted by Nainovate.' },
+  { name: 'AI on your own GPUs', line: 'The AI runs on your own GPUs through our worker nodes. The platform itself is hosted by Nainovate.' },
   { name: 'Your choice of model', line: 'Open models on your own GPUs, or leading commercial models with our key or yours.' },
 ];
 

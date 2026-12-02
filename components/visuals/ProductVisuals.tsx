@@ -215,10 +215,10 @@ function RecScreen() {
 export function QueueVisual() {
   return (
     <ul className="space-y-2">
-      {[['Permit · Plot 45', 92], ['Claim · #8812', 74], ['Vendor · Orion Ltd', 58]].map(([k, v]) => (
+      {[['Claim · CN-0912', 92], ['Invoice · INV-4471', 74], ['Supplier · Orion Dairy', 58]].map(([k, v]) => (
         <li key={k as string} className={`${glass} flex items-center justify-between px-3 py-2 text-[12px]`}>
           <span className="text-white/80">{k}</span>
-          <span className="rounded-full bg-[var(--decision-soft)] px-2 py-0.5 text-[11px] text-[var(--decision)]">AI {v}%</span>
+          <span className="rounded-full bg-[var(--decision-soft)] px-2 py-0.5 text-[11px] text-[var(--decision)]">Match {v}%</span>
         </li>
       ))}
     </ul>
@@ -235,8 +235,8 @@ function QueueScreen() {
       </div>
       <QueueVisual />
       <div className={`${glass} p-3.5 text-[12px] text-white/70`}>
-        <p className="text-white">First pass on Permit · Plot 45</p>
-        <p className="mt-1">All 12 documents present. Setback rule met. One drawing unsigned.</p>
+        <p className="text-white">First pass on claim CN-0912</p>
+        <p className="mt-1">Delivery log, temperature trace and store photos present. Matches SH-2104. One signature missing.</p>
         <div className="mt-3 flex gap-2"><span className="rounded-md bg-indigo-600 px-3 py-1 text-[11px] font-semibold text-white">Start review</span></div>
       </div>
     </div>
@@ -244,7 +244,7 @@ function QueueScreen() {
 }
 
 export function CoordVisual() {
-  const teams = [['Operations', 80, 'bg-indigo-400'], ['Supply', 55, 'bg-fuchsia-400'], ['Finance', 35, 'bg-teal-400']] as const;
+  const teams = [['Operations', 95, 'bg-indigo-400'], ['Quality', 85, 'bg-fuchsia-400'], ['Finance', 70, 'bg-teal-400']] as const;
   return (
     <ul className="space-y-3">
       {teams.map(([t, p, c]) => (
@@ -264,7 +264,7 @@ function CoordScreen() {
   return (
     <div className="space-y-4">
       <div className={`${glass} p-3.5`}>
-        <p className="text-[11px] text-[var(--signal)]">At risk · due Friday</p>
+        <p className="text-[11px] text-[var(--signal)]">Active · 85% done</p>
         <p className="mt-0.5 text-[13.5px] text-white">Recover shipment SH-2104 for Harbour Mart</p>
       </div>
       <CoordVisual />

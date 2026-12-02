@@ -36,11 +36,11 @@ export default function AIReadinessReport2025Page() {
             detail: 'A place to build, test and run AI that IT and security already approve: model access, connections to core systems, monitoring and a choice of cloud or on-premises. Ready organisations reuse one platform across use cases. The usual gap: every team builds its own stack, so nothing scales.',
         },
         {
-            id: 4, name: 'Talent & culture',
+            id: 4, name: 'Talent and culture',
             detail: 'The people who will use AI help shape it, and know when to trust it and when to overrule it. Ready organisations train decision makers, not only engineers, and reward using the new way of working. The usual gap: tools delivered to teams that were never asked what they needed.',
         },
         {
-            id: 5, name: 'Governance & ethics',
+            id: 5, name: 'Governance and ethics',
             detail: 'Clear rules for what AI may do on its own, what needs a person to approve, and how every decision is recorded and reviewed. Ready organisations can explain any AI decision to an auditor or a regulator. The usual gap: policies on paper with no record of what the AI actually did.',
         },
     ];
@@ -49,11 +49,11 @@ export default function AIReadinessReport2025Page() {
         {
             requirement: 'Risk classification',
             description: 'Automated categorisation of AI systems by risk level',
-            critical: ['EU AI Act', 'NIST Framework']
+            critical: ['EU AI Act', 'NIST AI RMF']
         },
         {
             requirement: 'Consent management',
-            description: 'User consent tracking and right to explanation',
+            description: 'Recording consent, and honouring its withdrawal',
             critical: ['GDPR', 'India DPDP']
         },
         {
@@ -64,7 +64,7 @@ export default function AIReadinessReport2025Page() {
         {
             requirement: 'Explainability',
             description: 'AI decision transparency and auditability',
-            critical: ['EU AI Act', 'US federal guidelines']
+            critical: ['EU AI Act', 'NIST AI RMF']
         },
         {
             requirement: 'Audit trails',

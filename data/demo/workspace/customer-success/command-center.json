@@ -6,8 +6,8 @@
   },
   "actions": [
     { "risk": "high", "title": "Start the Harbour Mart renewal plan", "account": "Harbour Mart", "metric": { "label": "Yearly sales", "value": "₹42 cr" }, "status": "Renewal in 5 months", "cta": "Approve" },
-    { "risk": "medium", "title": "Review repeated short deliveries", "account": "Greenleaf Grocers", "metric": { "label": "Short lines (30d)", "value": "14" }, "status": "Due in 2 days", "cta": "Approve" },
-    { "risk": "low", "title": "Quarterly review with Sunrise Hotels", "account": "Sunrise Hotels", "metric": { "label": "Yearly sales", "value": "₹3.1 cr" }, "status": "Due in 5 days", "cta": "Schedule" }
+    { "risk": "high", "title": "Review repeated short deliveries", "account": "Greenleaf Grocers", "metric": { "label": "Short lines (30d)", "value": "14" }, "status": "Due in 2 days", "cta": "Approve" },
+    { "risk": "medium", "title": "Quarterly review with Sunrise Hotels", "account": "Sunrise Hotels", "metric": { "label": "Yearly sales", "value": "₹3.1 cr" }, "status": "Due in 5 days", "cta": "Schedule" }
   ],
   "signals": [
     { "icon": "⚠", "label": "At-risk accounts", "value": "9", "delta": "↑ 2 vs last 30 days", "tone": "down" },

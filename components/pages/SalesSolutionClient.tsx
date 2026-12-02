@@ -7,13 +7,13 @@ type Row = {
   deal: string;
   stage: string;
   value: string;
-  health: number | string;
+  health: number | string | null;
   signals: string;
   rec: string;
 };
 
 const BRIEF = [
-  'Health 35, down from 42 this morning',
+  'Health 35, down from 42 a month ago',
   'Shipment SH-2104 ran warm at 06:40; pallets on quality hold, replacement going out on truck R-09',
   'Coordinated response with dispatch, quality and finance under way',
   'Three late or warm deliveries this month; store complaints up from 2 to 9 last week',
@@ -52,7 +52,7 @@ export default function SalesSolutionClient() {
                 <tr className="border-b border-border text-[13.5px] text-fg-subtle">
                   <th className="px-6 py-3 font-normal">Account and deal</th>
                   <th className="px-6 py-3 font-normal">Stage</th>
-                  <th className="px-6 py-3 font-normal text-right">Annual value</th>
+                  <th className="px-6 py-3 font-normal text-right whitespace-nowrap">Deal value</th>
                   <th className="px-6 py-3 font-normal">Health</th>
                   <th className="px-6 py-3 font-normal">Signals</th>
                   <th className="px-6 py-3 font-normal">Suggested next step</th>
@@ -61,12 +61,12 @@ export default function SalesSolutionClient() {
               <tbody>
                 {pipeline.map(r => (
                   <tr key={r.account} className="border-b border-border last:border-0 align-top">
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 min-w-[13rem]">
                       <p className="text-fg-strong">{r.account}</p>
                       <p className="text-[14px] text-fg-subtle">{r.deal}</p>
                     </td>
                     <td className="px-6 py-4 text-fg-mid whitespace-nowrap">{r.stage}</td>
-                    <td className="px-6 py-4 text-right tabular-nums text-fg-strong">{r.value}</td>
+                    <td className="px-6 py-4 text-right tabular-nums text-fg-strong whitespace-nowrap">{r.value}</td>
                     <td className={`px-6 py-4 tabular-nums ${typeof r.health === 'number' && r.health < 40 ? 'text-[var(--signal)]' : 'text-fg-mid'}`}>
                       {typeof r.health === 'number' ? r.health : 'New'}
                     </td>

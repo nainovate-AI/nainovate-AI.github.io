@@ -1,9 +1,9 @@
 {
   "kpiTiles": [
     {
-      "label": "Total Applications",
+      "label": "Applications this month",
       "value": "1,024",
-      "delta": "14.2%",
+      "delta": "12.0%",
       "deltaDir": "up",
       "deltaNote": "vs last month",
       "icon": "file",
@@ -165,7 +165,7 @@
   "byBuildingType": {
     "title": "Applications by Building Type",
     "total": 1024,
-    "totalLabel": "Total Applications",
+    "totalLabel": "Applications this month",
     "totalValue": 1024,
     "items": [
       {
@@ -202,7 +202,7 @@
   },
   "byDepartment": {
     "title": "Applications by Department",
-    "totalLabel": "Total Applications",
+    "totalLabel": "Applications this month",
     "totalValue": 1024,
     "items": [
       {
@@ -245,7 +245,7 @@
   },
   "byZone": {
     "title": "Applications by Zone",
-    "totalLabel": "Total Applications",
+    "totalLabel": "Applications this month",
     "totalValue": 1024,
     "items": [
       {
@@ -342,7 +342,7 @@
     "title": "Applications Summary",
     "tiles": [
       {
-        "label": "Total Applications",
+        "label": "Applications this month",
         "value": "1,024",
         "icon": "file",
         "color": "#3B82F6"

@@ -32,7 +32,7 @@
       "deal": "New customer",
       "stage": "Discovery",
       "value": "₹1.1 crore",
-      "health": 70,
+      "health": null,
       "signals": "Trial orders start next week",
       "rec": "Put the trial on the most reliable route."
     },

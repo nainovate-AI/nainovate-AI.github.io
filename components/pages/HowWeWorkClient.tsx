@@ -28,7 +28,7 @@ const STEPS = [
 const MODELS = [
   { k: 'Pilot project', d: 'One decision, built on your data and used by your team, with a clear scope and end.' },
   { k: 'Managed service', d: 'We build, run and improve the agents for you, month by month.' },
-  { k: 'Platform licence', d: 'GenX and Nia for your own engineers, with our engineers supporting them.' },
+  { k: 'Platform licence', d: 'GenX for your engineers and Nia for your teams, with our engineers supporting them.' },
 ];
 
 const YOURS = [

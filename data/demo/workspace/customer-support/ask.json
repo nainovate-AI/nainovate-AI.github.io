@@ -17,7 +17,7 @@
       { "code": "GG", "name": "Greenleaf Grocers — short delivery", "health": 42, "risk": "High", "arr": "₹4.2 cr/yr", "factors": ["6 cases short"], "owner": "Nisha P." },
       { "code": "MF", "name": "Metro Fresh — late delivery", "health": 47, "risk": "Repeat", "arr": "₹2.7 cr/yr", "factors": ["2nd late this week"], "owner": "Nisha P." },
       { "code": "CC", "name": "Coastline Cafés — delivery window", "health": 48, "risk": "Medium", "arr": "₹1.8 cr/yr", "factors": ["Repeat question"], "owner": "Nisha P." },
-      { "code": "SH", "name": "Sunrise Hotels — invoice query", "health": 45, "risk": "Low", "arr": "₹3.1 cr/yr", "factors": ["Price check"], "owner": "Nisha P." }
+      { "code": "SH", "name": "Sunrise Hotels — invoice query", "health": 45, "risk": "Medium", "arr": "₹3.1 cr/yr", "factors": ["Price check"], "owner": "Nisha P." }
     ],
     "reasoning": {
       "summary": "Ranked by time waiting, customer size, how serious the delivery problem is, and repeat calls.",

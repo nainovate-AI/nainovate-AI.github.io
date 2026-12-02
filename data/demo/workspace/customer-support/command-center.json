@@ -6,7 +6,7 @@
   },
   "actions": [
     { "risk": "high", "title": "Reply to Harbour Mart store follow-ups on SH-2104", "account": "Harbour Mart", "metric": { "label": "Store calls", "value": "4" }, "status": "Due within 1 hour", "cta": "Approve" },
-    { "risk": "medium", "title": "Credit for 6 short cases of yoghurt", "account": "Greenleaf Grocers", "metric": { "label": "Credit value", "value": "₹38,400" }, "status": "Draft ready", "cta": "Approve" },
+    { "risk": "high", "title": "Credit for 6 short cases of yoghurt", "account": "Greenleaf Grocers", "metric": { "label": "Credit value", "value": "₹38,400" }, "status": "Draft ready", "cta": "Approve" },
     { "risk": "low", "title": "Update the delivery-window reply", "account": "Coastline Cafés", "metric": { "label": "Similar calls (30d)", "value": "9" }, "status": "Draft ready", "cta": "Schedule" }
   ],
   "signals": [

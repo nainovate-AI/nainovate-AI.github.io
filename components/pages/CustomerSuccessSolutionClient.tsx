@@ -79,7 +79,7 @@ export default function CustomerSuccessSolutionClient() {
             <p className="text-[14px] text-fg-subtle">Health score, last 30 days</p>
             <div className="mt-5 flex gap-1 items-end h-32" aria-hidden>
               {healthTrend.map((v, i) => (
-                <div key={i} className="flex-1 min-w-0 rounded-t-sm bg-fg-subtle" style={{ height: `${v}%` }} />
+                <div key={i} className={`flex-1 min-w-0 rounded-t-sm ${i >= healthTrend.length - 7 ? 'bg-amber-400/80' : 'bg-indigo-400/60'}`} style={{ height: `${v}%` }} />
               ))}
             </div>
             <div className="mt-3 flex justify-between text-[13px] text-fg-subtle tabular-nums">
@@ -134,7 +134,7 @@ function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div>
       <p className="text-[13.5px] text-fg-subtle">{label}</p>
-      <p className="mt-1.5 font-display text-[20px] font-semibold text-fg-strong tabular-nums">{value}</p>
+      <p className="mt-1.5 font-display text-[20px] font-semibold text-fg-strong">{value}</p>
     </div>
   );
 }

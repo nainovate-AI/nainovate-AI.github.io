@@ -61,7 +61,7 @@ export default function AICenterOfExcellencePage() {
       <Block
         id="principles"
         title="Six principles every agent follows"
-        lead="Drawn from public lessons from early agentic AI programmes."
+        lead="Drawn from the public lessons of early agentic AI programmes."
       >
         <RuledList items={PRINCIPLES} />
       </Block>
