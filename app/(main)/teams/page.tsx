@@ -28,7 +28,7 @@ export default function TeamsPage() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Nainovate Technologies',
-    url: 'https://www.nainovate.ai',
+    url: 'https://nainovate.ai',
     employee: allMembers.map(member => ({
       '@type': 'Person',
       name: member.name,

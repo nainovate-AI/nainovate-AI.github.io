@@ -5,7 +5,7 @@ import { CustomCursor } from '@/components/ui/CustomCursor';
 import { DemoGuard } from '@/components/ui/DemoGuard';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.nainovate.ai'),
+  metadataBase: new URL('https://nainovate.ai'),
   title: 'Nainovate interactive demo',
   description: 'See Nia at work: ask questions, read dashboards and follow every decision in the trace. Demo with fictional data.',
   openGraph: {

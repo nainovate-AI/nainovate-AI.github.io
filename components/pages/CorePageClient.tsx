@@ -20,7 +20,7 @@ const coreSchema = {
   operatingSystem: 'Web',
   description:
     'Where our engineers or yours build agents in GenX: one task per agent, with its data, tools, model and prompt, tested before it is published to Nia.',
-  url: 'https://www.nainovate.ai/platform/core',
+  url: 'https://nainovate.ai/platform/core/',
 };
 
 const PARTS = [

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Questions buyers ask first',
   description: DESCRIPTION,
   alternates: { canonical: '/faq/' },
-  openGraph: { title: 'Questions buyers ask first | Nainovate', description: DESCRIPTION, url: 'https://www.nainovate.ai/faq/', images: ['/images/og-home.jpg'] },
+  openGraph: { title: 'Questions buyers ask first | Nainovate', description: DESCRIPTION, url: 'https://nainovate.ai/faq/', images: ['/images/og-home.jpg'] },
 };
 
 /** The FAQ, moved off the home page so the home page stays short. */

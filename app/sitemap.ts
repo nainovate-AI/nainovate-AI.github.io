@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 // Static export requires explicit force-static (Next 15).
 export const dynamic = 'force-static';
 
-const BASE_URL = 'https://www.nainovate.ai';
+const BASE_URL = 'https://nainovate.ai';
 
 /*
   Sitemap — enumerated from the app router tree.

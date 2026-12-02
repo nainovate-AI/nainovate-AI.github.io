@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    url: 'https://www.nainovate.ai/',
+    url: 'https://nainovate.ai/',
     siteName: 'Nainovate',
     title: TITLE,
     description: DESCRIPTION,
@@ -35,7 +35,7 @@ export default function Home() {
   const homepageSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "url": "https://www.nainovate.ai",
+    "url": "https://nainovate.ai",
     "name": "Nainovate",
     "description": DESCRIPTION,
     "publisher": {
@@ -43,7 +43,7 @@ export default function Home() {
       "name": "Nainovate Technologies",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.nainovate.ai/images/Nainovate_Wordmark.svg"
+        "url": "https://nainovate.ai/images/Nainovate_Wordmark.svg"
       }
     }
   };

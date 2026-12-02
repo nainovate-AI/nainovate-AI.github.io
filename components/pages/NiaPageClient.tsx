@@ -21,7 +21,7 @@ const niaSchema = {
   operatingSystem: 'Web',
   description:
     'Nia is the Nainovate workspace for decision makers: Command Center, dashboards, ask and search, watchlists, recommendations, review queues, coordination and a full audit trail.',
-  url: 'https://www.nainovate.ai/platform/nia',
+  url: 'https://nainovate.ai/platform/nia/',
   featureList: [
     'Command Center',
     'Dashboards',

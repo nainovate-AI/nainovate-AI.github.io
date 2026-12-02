@@ -11,7 +11,7 @@ import JsonLd from '@/components/seo/JsonLd';
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.nainovate.ai'),
+  metadataBase: new URL('https://nainovate.ai'),
   title: {
     default: 'Nainovate | The Enterprise AI Decision Platform',
     template: '%s | Nainovate'
@@ -47,8 +47,8 @@ export default function RootLayout({
     "@type": "Organization",
     "name": "Nainovate Technologies",
     "alternateName": "Nainovate",
-    "url": "https://www.nainovate.ai",
-    "logo": "https://www.nainovate.ai/images/Nainovate_Wordmark.svg",
+    "url": "https://nainovate.ai",
+    "logo": "https://nainovate.ai/images/Nainovate_Wordmark.svg",
     "description": "The Enterprise AI Decision Platform. One intelligence platform, two experiences: GenX to build intelligence, Nia to apply intelligence.",
     "foundingDate": "2023",
     "address": {

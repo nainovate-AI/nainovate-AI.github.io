@@ -36,12 +36,12 @@ export default function ContactPageClient() {
     mainEntity: {
       '@type': 'Organization',
       name: 'Nainovate Technologies',
-      url: 'https://www.nainovate.ai',
+      url: 'https://nainovate.ai',
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'Sales',
         email: 'info@nainovate.ai',
-        url: 'https://www.nainovate.ai/contact',
+        url: 'https://nainovate.ai/contact/',
         availableLanguage: ['English', 'Hindi'],
         areaServed: 'Global',
       },
