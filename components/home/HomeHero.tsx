@@ -40,7 +40,7 @@ export function HomeHero() {
             </a>
           </div>
           <ul className="mt-9 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[14.5px] text-fg-mid">
-            <li className="flex items-center gap-2"><Tick />Cloud or fully on-premises</li>
+            <li className="flex items-center gap-2"><Tick />Cloud, or AI on your own GPUs</li>
             <li className="flex items-center gap-2"><Tick />English, Hindi, Telugu, Arabic</li>
             <li className="flex items-center gap-2"><Tick />Every decision audited</li>
           </ul>

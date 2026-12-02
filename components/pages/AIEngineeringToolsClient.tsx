@@ -29,7 +29,7 @@ const TESTING = [
 
 const MODELS = [
   { k: 'Commercial models', d: 'Leading commercial model providers. Use our key or bring your own.' },
-  { k: 'Open models on your servers', d: 'Run open models locally so no data leaves your network.' },
+  { k: 'Open models on your GPUs', d: 'Run open models on your own GPUs through worker nodes, so no model provider sees your data.' },
   { k: 'Fine-tuning', d: 'Teach a model your domain from your own examples when prompting is not enough.' },
   { k: 'Usage and cost', d: 'See what each agent and model uses and what it costs.' },
 ];

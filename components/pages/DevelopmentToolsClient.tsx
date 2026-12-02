@@ -20,7 +20,7 @@ const NO_CODE = [
 const CODE = [
   { k: 'REST API sources', d: 'Point GenX at any system with a REST API and use it as a data source.' },
   { k: 'MCP servers', d: 'Give agents live tools from MCP servers while they work.' },
-  { k: 'Your own models', d: 'Run open models on your own servers, or use leading commercial model providers with our key or yours.' },
+  { k: 'Your own models', d: 'Run open models on your own GPUs, or use leading commercial model providers with our key or yours.' },
   { k: 'Public API and SDKs', d: 'Calling published agents from your own applications.', tag: 'On the roadmap' },
 ];
 

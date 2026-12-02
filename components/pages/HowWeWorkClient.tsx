@@ -34,7 +34,7 @@ const MODELS = [
 const YOURS = [
   { k: 'Your data', d: 'Your systems stay the source of truth.' },
   { k: 'Your decisions', d: 'AI does the first pass; a person with the right role decides, and every decision is on record.' },
-  { k: 'Your infrastructure', d: 'Our cloud, your own dedicated instance, or fully on-premises.' },
+  { k: 'Your infrastructure', d: 'Our cloud, your own dedicated instance, or the AI on your own GPUs.' },
 ];
 
 const LINKS = [

@@ -43,7 +43,7 @@ const SECTORS = [
 
 const PRINCIPLES = [
   { k: 'People decide', d: 'AI reads, analyses and suggests. Anything that changes data waits for a person to approve it, and every step is recorded.' },
-  { k: 'Your data stays yours', d: 'Each organisation is kept separate. Run it as SaaS, on a dedicated instance, on-premises, or with open models on your own servers.' },
+  { k: 'Your data stays yours', d: 'Each organisation is kept separate. Run it as SaaS, on a dedicated instance, or with the AI on your own GPUs.' },
   { k: 'Start with one decision', d: 'We begin with the decision that costs most when it is late, prove it on your data, then grow team by team.' },
   { k: 'One platform, not a project', d: 'Every organisation runs the same product, set up around their own data, people and language.' },
   { k: 'In your people’s language', d: 'Answers in English, Hindi, Telugu and Arabic.' },

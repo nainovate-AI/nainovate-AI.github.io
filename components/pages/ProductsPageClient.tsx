@@ -85,7 +85,7 @@ export default function ProductsPageClient() {
             <TryDemoButton />
           </>
         }
-        points={['SaaS, dedicated or on-premises', 'English, Hindi, Telugu, Arabic', 'Every decision audited']}
+        points={['SaaS, dedicated or AI on your GPUs', 'English, Hindi, Telugu, Arabic', 'Every decision audited']}
       />
 
       <section aria-label="The Nia workspace" className="pb-20 md:pb-28">

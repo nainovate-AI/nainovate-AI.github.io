@@ -3,7 +3,7 @@ import ProductsPageClient from '@/components/pages/ProductsPageClient';
 import JsonLd from '@/components/seo/JsonLd';
 
 const DESCRIPTION =
-  'Nainovate, the Enterprise AI Decision Platform: one intelligence platform, two experiences. GenX: the engineering environment to build, test, deploy and orchestrate intelligent agents. Nia: the decision experience for leaders to understand business signals, make informed decisions and coordinate action. SaaS, dedicated, on-premises or local models.';
+  'Nainovate, the Enterprise AI Decision Platform: one intelligence platform, two experiences. GenX: the engineering environment to build, test, deploy and orchestrate intelligent agents. Nia: the decision experience for leaders to understand business signals, make informed decisions and coordinate action. SaaS, a dedicated instance, or AI on your own GPUs.';
 
 export const metadata: Metadata = {
   title: 'Platform overview: GenX and Nia',
@@ -22,7 +22,7 @@ export default function ProductsPage() {
     '@type': 'SoftwareApplication',
     name: 'Nainovate platform',
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, on-premises',
+    operatingSystem: 'Web',
     description: DESCRIPTION,
     featureList: [
       'Command Center',

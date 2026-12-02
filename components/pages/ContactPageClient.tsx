@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'Where does our data go?',
-    a: 'Where you choose: our cloud with each organisation kept separate, a dedicated instance, on-premises, or open models on your own servers. Connection credentials are encrypted at rest and access follows each person’s role.',
+    a: 'Where you choose: our cloud with each organisation kept separate, a dedicated instance, or the AI running on your own GPUs through our worker nodes. Connection credentials are encrypted at rest and access follows each person’s role.',
   },
   {
     q: 'Can we try it before we commit?',

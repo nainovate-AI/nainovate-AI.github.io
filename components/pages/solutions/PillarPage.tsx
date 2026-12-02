@@ -20,7 +20,7 @@ const ALWAYS = [
   { k: 'A person approves changes', d: 'Agents can read and analyse on their own. Anything that changes a record waits for someone with the right role to approve it.' },
   { k: 'Every step on record', d: 'Trace and audit keeps what the agent saw, what it answered or proposed, and who approved it.' },
   { k: 'Your data stays separate', d: 'Each organisation is isolated, connection credentials are encrypted at rest, and access follows each person’s role.' },
-  { k: 'Runs where you need it', d: 'SaaS, a dedicated instance, on-premises, or open models on your own servers. Leading commercial models with our key or yours.' },
+  { k: 'Runs where you need it', d: 'SaaS, a dedicated instance, or open models on your own GPUs. Leading commercial models with our key or yours.' },
   { k: 'In your people’s language', d: 'Answers in English, Hindi, Telugu and Arabic.' },
 ];
 

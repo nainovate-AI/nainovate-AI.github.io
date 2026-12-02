@@ -27,7 +27,7 @@ const PARTS = [
   { k: 'Task', d: 'The one job the agent does, such as "answer stock questions" or "check each permit file". One task, one agent, so every answer has a clear owner.' },
   { k: 'Data', d: 'Documents it may search, tables it may query for exact numbers, and the syncs that keep both up to date.' },
   { k: 'Tools', d: 'What it may do beyond answering. Reads can run on their own; anything that changes data waits for a person to approve it.' },
-  { k: 'Model', d: 'Leading commercial models, with our key or yours, or open models on your own servers.' },
+  { k: 'Model', d: 'Leading commercial models, with our key or yours, or open models on your own GPUs.' },
   { k: 'Prompt', d: 'The instructions, kept in the prompt library so good prompts are reused rather than rewritten.' },
 ];
 

@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     default: 'Nainovate | The Enterprise AI Decision Platform',
     template: '%s | Nainovate'
   },
-  description: 'Nainovate is the AI decision layer on top of the systems you already run: command center, dashboards, search, watchlists, recommendations, workflow and a full audit trail. Built with you by our engineers, or by yours in GenX. SaaS, dedicated, on-premises or local models.',
-  keywords: 'enterprise AI decision platform, AI decision platform, decision intelligence, AI agents, command center, watchlists, audit trail, on-premises AI, local models, GenX, Nia',
+  description: 'Nainovate is the AI decision layer on top of the systems you already run: command center, dashboards, search, watchlists, recommendations, workflow and a full audit trail. Built with you by our engineers, or by yours in GenX. SaaS, a dedicated instance, or AI on your own GPUs.',
+  keywords: 'enterprise AI decision platform, AI decision platform, decision intelligence, AI agents, command center, watchlists, audit trail, AI on your own GPUs, local models, GenX, Nia',
   authors: [{ name: 'Nainovate Technologies' }],
   openGraph: { siteName: 'Nainovate', type: 'website', images: ['/images/og-home.jpg'] },
   twitter: { card: 'summary_large_image' },

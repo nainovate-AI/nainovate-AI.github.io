@@ -20,7 +20,7 @@ const WHY = [
   { k: 'More than an agent builder', d: 'GenX builds intelligence and Nia applies it, so Nainovate covers the whole path: from engineering intelligence to applying it in an organisation’s decisions.' },
   { k: 'A platform, not a project', d: 'One product set up per customer. A new sector is configuration and data, not a rebuild.' },
   { k: 'Built and running', d: 'GenX for the people who build agents, Nia for the people who decide. Both live today.' },
-  { k: 'Sovereign by design', d: 'SaaS, dedicated, on-premises or local models. We can sell where data cannot leave the building.' },
+  { k: 'Sovereign by design', d: 'SaaS, a dedicated instance, or the AI running on the customer’s own GPUs. We can sell where AI must run on local hardware.' },
 ];
 
 /** Moved off the home page so the home page speaks to buyers and stays short on a phone. */

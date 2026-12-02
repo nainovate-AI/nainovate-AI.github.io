@@ -65,8 +65,8 @@ export const STORIES: Story[] = [
 export const DEPLOYMENTS = [
   { name: 'SaaS', line: 'Hosted by us. Each organisation is kept separate from every other.' },
   { name: 'Dedicated', line: 'Your own single-tenant instance, in the region you choose.' },
-  { name: 'On-premises', line: 'The whole platform inside your data centre, on your hardware.' },
-  { name: 'Local models', line: 'Run open models on your own servers so no data leaves your network. Or bring your own provider key.' },
+  { name: 'On-premises AI', line: 'The AI runs on your own GPUs through our worker nodes. The platform itself is hosted by Nainovate.' },
+  { name: 'Your choice of model', line: 'Open models on your own GPUs, or leading commercial models with our key or yours.' },
 ];
 
 export const SECURITY_TODAY = [

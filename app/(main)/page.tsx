@@ -9,7 +9,7 @@ import JsonLd from '@/components/seo/JsonLd';
 
 const TITLE = 'Nainovate | The Enterprise AI Decision Platform';
 const DESCRIPTION =
-  'Nainovate is the AI decision layer on top of the systems you already run: command center, dashboards, search, watchlists, recommendations, workflow, coordination and a full audit trail. SaaS, dedicated, on-premises or local models.';
+  'Nainovate is the AI decision layer on top of the systems you already run: command center, dashboards, search, watchlists, recommendations, workflow, coordination and a full audit trail. SaaS, a dedicated instance, or AI on your own GPUs.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -53,7 +53,7 @@ export default function Home() {
     "@type": "SoftwareApplication",
     "name": "Nainovate",
     "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web, on-premises",
+    "operatingSystem": "Web",
     "description": DESCRIPTION,
     "brand": { "@type": "Brand", "name": "Nainovate" }
   };

@@ -13,13 +13,13 @@ export function DeployYourWay() {
       <Container size="wide">
         <SectionHead
           title="Your data, your rules, your infrastructure."
-          lead="Choose how close to your own network the platform runs. Every option is the same product."
+          lead="Choose where the platform and the AI run. Every option is the same product."
         />
 
         <div className="mt-14">
           <div className="hidden lg:flex justify-between text-[13px] text-fg-subtle">
             <span>Fastest to start</span>
-            <span>Data never leaves your network</span>
+            <span>AI on your own hardware</span>
           </div>
           <div aria-hidden className="hidden lg:block mt-3 h-px bg-gradient-to-r from-[var(--brand)] to-[var(--decision)]" />
           <ol className="mt-0 lg:mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

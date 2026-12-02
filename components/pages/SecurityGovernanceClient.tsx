@@ -15,7 +15,7 @@ import {
 const AREAS = [
   {
     k: 'Your data',
-    d: 'Each organisation’s data, agents and settings are kept separate. The credentials you give us to reach your systems are encrypted at rest. For stricter needs, run a dedicated single-tenant instance or the whole platform on your own servers.',
+    d: 'Each organisation’s data, agents and settings are kept separate. The credentials you give us to reach your systems are encrypted at rest. For stricter needs, run a dedicated single-tenant instance, or run the AI on your own GPUs.',
   },
   {
     k: 'Who can do what',

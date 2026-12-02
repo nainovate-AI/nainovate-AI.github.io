@@ -50,15 +50,15 @@ export const FAQ = [
   },
   {
     q: 'Where does our data go?',
-    a: 'Where you choose. Our cloud keeps each organisation separate; a dedicated instance is yours alone; on-premises runs inside your data centre. With local models, nothing leaves your network.',
+    a: 'Where you choose. Our cloud keeps each organisation separate, and a dedicated instance is yours alone. For on-premises AI, the models run on your own GPUs through our worker nodes, while the platform itself is hosted by Nainovate.',
   },
   {
     q: 'Which AI models does it use?',
-    a: 'Leading commercial models, with our key or yours, or open models on your own servers.',
+    a: 'Leading commercial models, with our key or yours, or open models on your own GPUs.',
   },
   {
     q: 'Is our data sent to the AI model provider?',
-    a: 'Only if you choose a commercial model. Then the question and the passages needed to answer it go to that provider to produce the answer. With open models on your own servers, nothing leaves your network. You choose the model for each agent.',
+    a: 'Only if you choose a commercial model. Then the question and the passages needed to answer it go to that provider to produce the answer. With open models on your own GPUs, no model provider sees your data. You choose the model for each agent.',
   },
   {
     q: 'Who can see what?',

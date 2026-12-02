@@ -12,7 +12,7 @@ type Headline = { number: number; label: string; sub: string; suffix?: string; a
 
 const headline: Headline[] = [
   { number: 4, label: 'Languages', sub: 'English, Hindi, Telugu, Arabic', accent: 'violet' },
-  { number: 4, label: 'Ways to Deploy', sub: 'SaaS, single-tenant, on-premises, your own models', accent: 'cyan' },
+  { number: 4, label: 'Ways to Deploy', sub: 'SaaS, single-tenant, AI on your GPUs, your own models', accent: 'cyan' },
   { number: 100, suffix: '%', label: 'Data Changes Approved', sub: 'Every action that changes data waits for a person', accent: 'pink' },
   { number: 100, suffix: '%', label: 'Actions Traced', sub: 'Every answer, action and approval recorded', accent: 'emerald' },
 ];
