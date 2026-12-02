@@ -25,12 +25,12 @@ const NAV: Entry[] = [
   {
     name: 'Solutions',
     items: [
-      { name: 'By sector', href: '/#sectors', note: 'Manufacturing, logistics, healthcare, finance, retail and public services' },
-      { name: 'All solutions by team', href: '/solutions', note: 'How each team uses the platform on its own data' },
       { name: 'Account management', href: '/solutions/customer-success', note: 'Key accounts at risk, flagged before renewal' },
       { name: 'Customer service', href: '/solutions/customer-support', note: 'Sourced draft replies a person approves' },
       { name: 'Sales', href: '/solutions/sales', note: 'Account risk and a briefing before every meeting' },
       { name: 'Operations and dispatch', href: '/solutions/delivery', note: 'Route and roster risk, raised before it hits a customer' },
+      { name: 'By sector', href: '/#sectors', note: 'Manufacturing, logistics, healthcare, finance, retail and public services' },
+      { name: 'All solutions', href: '/solutions', note: 'Every solution, by team and by kind of work' },
     ],
   },
   { name: 'Security', href: '/platform/security-governance' },
@@ -121,16 +121,16 @@ export function Header() {
                   </button>
                   {open === e.name && (
                     <div className="absolute left-0 top-full pt-2">
-                      <ul className={`rounded-xl border border-border bg-bg-elevated shadow-2xl p-2 ${e.items.some(i => i.note) ? 'w-[560px] grid grid-cols-2 gap-1' : 'w-56'}`}>
+                      <ul className={`rounded-xl border border-[color:var(--menu-border)] bg-[var(--menu-panel)] shadow-[var(--menu-shadow)] p-2 ${e.items.some(i => i.note) ? 'w-[560px] grid grid-cols-2 gap-1' : 'w-56'}`}>
                         {e.items.map(i => (
                           <li key={i.href}>
                             <Link
                               href={i.href}
                               onClick={() => setOpen(null)}
                               aria-current={path === i.href ? 'page' : undefined}
-                              className={`block rounded-lg px-3 py-2.5 hover:bg-surface-hover focus-visible:bg-surface-hover ${path === i.href ? 'bg-surface-hover ring-1 ring-inset ring-border-strong' : ''}`}
+                              className={`group block rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--menu-hover)] focus-visible:bg-[var(--menu-hover)] ${path === i.href ? 'bg-[var(--menu-current)] shadow-[inset_3px_0_0_var(--brand)]' : ''}`}
                             >
-                              <span className={`block text-[14px] ${path === i.href ? 'text-[#a5a8ff] font-medium' : 'text-fg-strong'}`}>{i.name}</span>
+                              <span className={`block text-[14px] transition-colors group-hover:text-[color:var(--menu-hover-text)] group-focus-visible:text-[color:var(--menu-hover-text)] ${path === i.href ? 'text-[color:var(--menu-hover-text)] font-medium' : 'text-fg-strong'}`}>{i.name}</span>
                               {i.note && <span className="mt-0.5 block text-[12.5px] leading-snug text-fg-subtle">{i.note}</span>}
                             </Link>
                           </li>
@@ -178,7 +178,7 @@ export function Header() {
               <div key={e.name}>
                 {e.items ? (
                   <>
-                    <p className={`pt-3 text-[13px] ${section === e.name ? 'text-[#a5a8ff] font-medium' : 'text-fg-subtle'}`}>{e.name}</p>
+                    <p className={`pt-3 text-[13px] ${section === e.name ? 'text-[color:var(--menu-hover-text)] font-medium' : 'text-fg-subtle'}`}>{e.name}</p>
                     <ul className="mt-1 mb-2">
                       {e.items.map(i => (
                         <li key={i.href}>
@@ -186,7 +186,7 @@ export function Header() {
                             href={i.href}
                             onClick={() => setMobile(false)}
                             aria-current={path === i.href ? 'page' : undefined}
-                            className={`flex min-h-[44px] items-center gap-2 text-[17px] ${path === i.href ? 'text-[#a5a8ff] font-medium' : 'text-fg-strong'}`}
+                            className={`flex min-h-[44px] items-center gap-2 text-[17px] ${path === i.href ? 'text-[color:var(--menu-hover-text)] font-medium' : 'text-fg-strong'}`}
                           >
                             {path === i.href && <span aria-hidden className="h-4 w-[3px] rounded-full bg-brand" />}
                             {i.name}
@@ -200,7 +200,7 @@ export function Header() {
                     href={e.href!}
                     onClick={() => setMobile(false)}
                     aria-current={section === e.name ? 'page' : undefined}
-                    className={`flex min-h-[44px] items-center gap-2 text-[17px] ${section === e.name ? 'text-[#a5a8ff] font-medium' : 'text-fg-strong'}`}
+                    className={`flex min-h-[44px] items-center gap-2 text-[17px] ${section === e.name ? 'text-[color:var(--menu-hover-text)] font-medium' : 'text-fg-strong'}`}
                   >
                     {section === e.name && <span aria-hidden className="h-4 w-[3px] rounded-full bg-brand" />}
                     {e.name}

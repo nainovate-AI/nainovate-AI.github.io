@@ -31,6 +31,14 @@
     --surface-2: rgba(255, 255, 255, 0.05);
     --surface-hover: rgba(255, 255, 255, 0.08);
 
+    /* Header dropdown menus: indigo tint instead of grey */
+    --menu-panel: #0d0e1a;
+    --menu-border: rgba(255, 255, 255, 0.10);
+    --menu-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(99, 102, 241, 0.06);
+    --menu-hover: rgba(99, 102, 241, 0.14);
+    --menu-current: rgba(99, 102, 241, 0.22);
+    --menu-hover-text: #c7c9ff;
+
     /* Modal / dialog input fill — warm charcoal, opaque */
     --elephant: #282826;        /* input fill inside dark modals */
 
