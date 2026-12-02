@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HeroBackdrop } from '@/components/ui/HeroBackdrop';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/ui/Container';
 import { TryDemoButton } from './TryDemoButton';
@@ -50,8 +51,9 @@ export function PageHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="relative pt-28 md:pt-36 pb-16 md:pb-24">
-      <Container size="wide">
+    <section className="relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24">
+      <HeroBackdrop />
+      <Container size="wide" className="relative">
         <div className={aside ? 'grid gap-12 lg:gap-16 lg:grid-cols-[1.05fr_1fr] items-center' : ''}>
           <div className="max-w-4xl">
             <p className="text-[15px] text-fg-mid">{kicker}</p>

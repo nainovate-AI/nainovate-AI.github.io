@@ -10,8 +10,7 @@ export function HomeHero() {
     <section className="relative overflow-hidden pt-28 md:pt-36 pb-20 md:pb-28">
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 h-[700px] w-[1200px] -translate-x-1/2 rounded-full blur-3xl"
-        style={{ background: 'radial-gradient(closest-side, rgba(99,102,241,0.22), transparent 75%)' }}
+        className="hero-glow pointer-events-none absolute left-1/2 top-0 h-[700px] w-[1200px] -translate-x-1/2 rounded-full blur-3xl"
       />
       <div aria-hidden className="hero-grid pointer-events-none absolute inset-0" />
       <Container size="wide" className="relative z-10">

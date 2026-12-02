@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { HeroBackdrop } from '@/components/ui/HeroBackdrop';
 import Script from 'next/script';
 import JsonLd from '@/components/seo/JsonLd';
 import { trackEvent } from '@/lib/analytics';
@@ -192,7 +193,8 @@ export default function ContactPageClient() {
       <JsonLd data={contactSchema} />
 
       {/* Hero */}
-      <section className="relative pt-28 md:pt-36 pb-12 md:pb-16">
+      <section className="relative overflow-hidden pt-28 md:pt-36 pb-12 md:pb-16">
+        <HeroBackdrop />
         <Container size="wide" className="relative">
           <div className="max-w-5xl">
             <>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroBackdrop } from '@/components/ui/HeroBackdrop';
 import { Container } from '@/components/ui/Container';
 import JsonLd from '@/components/seo/JsonLd';
 import { FAQ, FaqList } from '@/components/home/StartAndFaq';
@@ -24,8 +25,9 @@ export default function FaqPage() {
   return (
     <main className="relative bg-bg">
       <JsonLd data={schema} />
-      <section className="pt-28 md:pt-40 pb-20 md:pb-28">
-        <Container size="wide">
+      <section className="relative overflow-hidden pt-28 md:pt-40 pb-20 md:pb-28">
+        <HeroBackdrop />
+        <Container size="wide" className="relative">
           <div className="grid gap-8 lg:gap-12 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <p className="text-[15px] text-fg-mid">FAQ</p>

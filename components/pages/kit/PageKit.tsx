@@ -1,5 +1,6 @@
 'use client';
 import { ProductVisual, type VisualKind } from '@/components/visuals/ProductVisuals';
+import { HeroBackdrop } from '@/components/ui/HeroBackdrop';
 
 /**
  * Building blocks for the platform and decision-intelligence pages, in the
@@ -95,8 +96,9 @@ export function PageHero({
     </div>
   );
   return (
-    <section className="relative pt-28 md:pt-36 pb-16 md:pb-24">
-      <Container size="wide">
+    <section className="relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24">
+      <HeroBackdrop />
+      <Container size="wide" className="relative">
         {aside ? (
           <div className="grid gap-12 lg:gap-16 lg:grid-cols-[1.05fr_1fr] items-center">
             {text}

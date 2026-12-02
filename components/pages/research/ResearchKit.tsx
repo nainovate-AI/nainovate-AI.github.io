@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HeroBackdrop } from '@/components/ui/HeroBackdrop';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/ui/Container';
 
@@ -19,8 +20,9 @@ export const fieldClass =
 /** First screen: back link, kicker, title, lead and the next step. */
 export function ReportHero({ kicker, title, lead, actions }: { kicker: string; title: string; lead: ReactNode; actions: ReactNode }) {
   return (
-    <section className="relative pt-28 md:pt-32 pb-16 md:pb-24">
-      <Container size="wide">
+    <section className="relative overflow-hidden pt-28 md:pt-32 pb-16 md:pb-24">
+      <HeroBackdrop />
+      <Container size="wide" className="relative">
         <Link href="/reports" className="group -my-2 inline-flex items-center gap-2 py-2 text-[14px] text-fg-mid hover:text-fg-strong transition-colors">
           <svg aria-hidden className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
