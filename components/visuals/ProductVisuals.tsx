@@ -11,10 +11,18 @@ export type VisualKind =
 
 const glass = 'rounded-lg border border-white/10 bg-white/[0.05]';
 
+/*
+ * Titles say what the screen is for, never the product's menu names, and the
+ * navigation is drawn as shapes only: the site shows what the product does
+ * without revealing the application's layout (owner, 2026-12-03; same rule as
+ * the home hero, 2026-11-20).
+ */
 const SCREEN_NAME: Record<VisualKind, string> = {
-  'command-center': 'Command Center', dashboard: 'Dashboards', ask: 'Ask', watchlist: 'Watchlists',
-  recommendations: 'Recommendations', workflow: 'Workflow', coordination: 'Coordination', trace: 'Trace',
+  'command-center': 'Today’s operations', dashboard: 'This week’s numbers', ask: 'A question, answered with sources',
+  watchlist: 'Checks that run every morning', recommendations: 'A suggested next step', workflow: 'Cases waiting for review',
+  coordination: 'One response across teams', trace: 'Why it happened, and who agreed',
 };
+const NAV_WIDTHS = ['w-20', 'w-14', 'w-10', 'w-16', 'w-20', 'w-12', 'w-16', 'w-10'];
 const NAV: VisualKind[] = ['command-center', 'dashboard', 'ask', 'watchlist', 'recommendations', 'workflow', 'coordination', 'trace'];
 
 /** One screen, framed as the product, for pages that explain a capability. */
@@ -34,10 +42,10 @@ export function ProductVisual({ kind, label }: { kind: VisualKind; label: string
           </div>
           <div className="grid grid-cols-[44px_1fr] sm:grid-cols-[150px_1fr]">
             <div className="border-r border-white/10 py-3 px-1.5 sm:px-2.5 space-y-1">
-              {NAV.map(n => (
-                <div key={n} className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-[11.5px] ${n === kind ? 'bg-indigo-500/25 text-white' : 'text-white/60'}`}>
+              {NAV.map((n, i) => (
+                <div key={n} className={`flex items-center gap-2 rounded-md px-2 py-2 ${n === kind ? 'bg-indigo-500/25' : ''}`}>
                   <span className={`h-3 w-3 shrink-0 rounded-[3px] ${n === kind ? 'bg-indigo-300' : 'bg-white/20'}`} />
-                  <span className="hidden sm:inline truncate">{SCREEN_NAME[n]}</span>
+                  <span className={`hidden sm:block h-1.5 rounded-full ${NAV_WIDTHS[i]} ${n === kind ? 'bg-white/70' : 'bg-white/15'}`} />
                 </div>
               ))}
             </div>
