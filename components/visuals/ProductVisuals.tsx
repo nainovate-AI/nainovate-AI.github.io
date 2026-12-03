@@ -79,7 +79,7 @@ export function CommandVisual() {
         {[['Signals', '14'], ['Decided', '9'], ['Protected', '₹1.8 Cr']].map(([k, v]) => (
           <div key={k} className={`${glass} p-3`}>
             <p className="text-[11px] text-white/60">{k}</p>
-            <p className="mt-1 text-[18px] sm:text-[20px] font-semibold text-white tabular-nums">{v}</p>
+            <p className="mt-1 whitespace-nowrap text-[16px] sm:text-[20px] font-semibold text-white tabular-nums">{v}</p>
           </div>
         ))}
       </div>
@@ -88,10 +88,10 @@ export function CommandVisual() {
           <li key={r.t} className={`${glass} flex items-center gap-3 px-3 py-2.5 transition-transform duration-300 group-hover:translate-x-1`}>
             <span className={`h-2 w-2 shrink-0 rounded-full ${r.tone === 'signal' ? 'bg-[var(--signal)]' : 'bg-[var(--decision)]'}`} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] text-white">{r.t}</p>
+              <p className="text-[12.5px] leading-snug text-white sm:truncate">{r.t}</p>
               <p className="text-[11px] text-white/60">{r.s}</p>
             </div>
-            <span className={`rounded-md px-2.5 py-1 text-[11px] font-semibold ${r.tone === 'signal' ? 'bg-indigo-600 text-white' : 'bg-[var(--decision-soft)] text-[var(--decision)]'}`}>{r.a}</span>
+            <span className={`shrink-0 rounded-md px-2.5 py-1 text-[11px] font-semibold ${r.tone === 'signal' ? 'bg-indigo-600 text-white' : 'bg-[var(--decision-soft)] text-[var(--decision)]'}`}>{r.a}</span>
           </li>
         ))}
       </ul>
