@@ -1,4 +1,4 @@
-# Robots.txt for www.nainovate.ai
+# Robots.txt for nainovate.ai
 User-agent: *
 Allow: /
 
@@ -6,7 +6,7 @@ Allow: /
 Crawl-delay: 1
 
 # Sitemap location
-Sitemap: https://www.nainovate.ai/sitemap.xml
+Sitemap: https://nainovate.ai/sitemap.xml
 
 # Block development files
 Disallow: /.git
