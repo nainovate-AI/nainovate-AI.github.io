@@ -1361,17 +1361,6 @@ html[data-theme="light"] .lt-ink-title {
   color: transparent;
 }
 
-/* Main button: solid logo gradient, white text (5.2:1 at the lighter end). */
-html[data-theme="light"] .liquid-glass-brand {
-  background: linear-gradient(100deg, #4c2fc9 0%, #1569b8 100%);
-  border-color: transparent;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 24px -10px rgba(76, 47, 201, 0.55), 0 4px 10px -6px rgba(21, 105, 184, 0.45);
-}
-html[data-theme="light"] .liquid-glass-brand.liquid-glass-press:hover {
-  background: linear-gradient(100deg, #4127b4 0%, #125ca3 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 14px 30px -10px rgba(76, 47, 201, 0.6), 0 6px 14px -6px rgba(21, 105, 184, 0.5);
-}
-
 /* Product console: a daylight app, not an inverted dark one. */
 html[data-theme="light"] {
   --gdb-1: rgba(124, 92, 246, 0.30);
@@ -1423,7 +1412,6 @@ html[data-theme="light"] .lt-console .lt-kpi-3::before { background: #1681d5; }
 html[data-theme="light"] .lt-console .lt-panel { background: #ffffff; border-color: #e6e5f2; box-shadow: 0 6px 16px -12px rgba(27, 25, 64, 0.25); }
 html[data-theme="light"] .lt-console .lt-item-signal { background: #fffaf0; border-color: #fde7c2; box-shadow: inset 3px 0 0 #d97706; }
 html[data-theme="light"] .lt-console .lt-item-decision { background: #effaf4; border-color: #bfe6cf; box-shadow: inset 3px 0 0 #15803d; }
-html[data-theme="light"] .lt-console .lt-action { background: linear-gradient(100deg, #4c2fc9, #1569b8); }
 
 /* Sectors: a sky band, screenshots in a daylight frame, before and after as two tinted panels. */
 html[data-theme="light"] .lt-band-sky { background: linear-gradient(180deg, #f2f7fd 0%, #f8f7ff 100%); border-color: #e3ebf7; }
@@ -1449,14 +1437,7 @@ html[data-theme="light"] section.lt-block:nth-of-type(even) {
   background: linear-gradient(180deg, #f7f6ff 0%, #fafaff 100%);
   border-color: #ebe9f8;
 }
-/* Every solid indigo button and pill: the logo gradient, as on the home page. */
-html[data-theme="light"] .rounded-full.bg-brand-fill:not(.dark-scope *) {
-  background: linear-gradient(100deg, #4c2fc9 0%, #1569b8 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 10px 24px -12px rgba(76, 47, 201, 0.55);
-}
-html[data-theme="light"] .rounded-full.bg-brand-fill:not(.dark-scope *):hover {
-  background: linear-gradient(100deg, #4127b4 0%, #125ca3 100%);
-}
+/* Solid indigo buttons and pills keep the same purple as the dark theme (--brand-fill, white text 5.2:1). */
 /* Outline buttons: white with a lavender edge and soft depth, not a grey ring. */
 html[data-theme="light"] .lt-btn-outline {
   background: #ffffff;
