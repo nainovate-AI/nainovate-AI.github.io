@@ -1,0 +1,28 @@
+diff --git a/node_modules/next/dist/client/components/router-reducer/fetch-server-response.js b/node_modules/next/dist/client/components/router-reducer/fetch-server-response.js
+index 1b5e66b..09615d5 100644
+--- a/node_modules/next/dist/client/components/router-reducer/fetch-server-response.js
++++ b/node_modules/next/dist/client/components/router-reducer/fetch-server-response.js
+@@ -138,7 +138,8 @@ async function fetchServerResponse(url, options) {
+         const flightStream = postponed ? createUnclosingPrefetchStream(res.body) : res.body;
+         const response = await createFromNextReadableStream(flightStream);
+         if ((0, _appbuildid.getAppBuildId)() !== response.b) {
+-            return doMpaNavigation(res.url);
++            // Static export: res.url is the .txt payload; reload the page URL instead (deploy skew).
++            return doMpaNavigation(responseUrl.toString());
+         }
+         return {
+             flightData: (0, _flightdatahelpers.normalizeFlightData)(response.f),
+diff --git a/node_modules/next/dist/esm/client/components/router-reducer/fetch-server-response.js b/node_modules/next/dist/esm/client/components/router-reducer/fetch-server-response.js
+index 06c0976..10e48d5 100644
+--- a/node_modules/next/dist/esm/client/components/router-reducer/fetch-server-response.js
++++ b/node_modules/next/dist/esm/client/components/router-reducer/fetch-server-response.js
+@@ -117,7 +117,8 @@ if (typeof window !== 'undefined') {
+         const flightStream = postponed ? createUnclosingPrefetchStream(res.body) : res.body;
+         const response = await createFromNextReadableStream(flightStream);
+         if (getAppBuildId() !== response.b) {
+-            return doMpaNavigation(res.url);
++            // Static export: res.url is the .txt payload; reload the page URL instead (deploy skew).
++            return doMpaNavigation(responseUrl.toString());
+         }
+         return {
+             flightData: normalizeFlightData(response.f),
