@@ -186,7 +186,7 @@ export default function ContactPageClient() {
     'w-full px-0 py-3 bg-transparent border-b border-border focus:border-fg-strong outline-none transition-colors duration-300 text-body-md text-fg-strong placeholder:text-fg-faint';
 
   return (
-    <main className="pt-20 bg-bg">
+    <main className="relative bg-bg">
       {/* Turnstile is loaded only where a form uses it: here and in the demo-gate modal. */}
       <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" />
       <JsonLd data={faqSchema} />
